@@ -10,9 +10,9 @@ Compared with the user-provided `TradeKit-500-tool-roadmap.csv` by matching prop
 | Formula guide | 20 | 50 |
 | Template | 20 | 50 |
 
-The export has 144 tools and 165 canonical pages. Of the 356 roadmap rows without their own slug, four are covered by existing calculators as described below. The other 352 candidates remain under implementation or review and have no sitemap entry.
+The export has 144 tools and 165 canonical pages. Of the 356 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 337 candidates remain under implementation or review and have no sitemap entry.
 
-The supplied CSV records positive estimated monthly search volume for 128 unpublished rows. Four of those rows are already covered by canonical calculators, leaving 124 distinct positive-volume resources to build. Another 228 unpublished rows have blank volume estimates, not measured zero volume; they are excluded from the current volume-prioritized queue until evidence is available.
+The supplied CSV records positive estimated monthly search volume for 128 unpublished rows. Nineteen of those rows are already covered by canonical calculators, leaving 109 distinct positive-volume resources to build. Another 228 unpublished rows have blank volume estimates, not measured zero volume; they are excluded from the current volume-prioritized queue until evidence is available.
 
 ## Latest completed groups
 
@@ -31,3 +31,5 @@ The remaining candidates are not registered until their calculations or referenc
 Two phase 1 names are served by existing calculators instead of duplicate URLs: **Deck Board Calculator** by `/decking-calculator/` (board rows, stock lengths, waste and board cost), and **Paint Cost Calculator** by `/paint-calculator/` (paintable area, volume and estimated paint cost). Both canonical pages remain in the sitemap.
 
 Two phase 2 names use existing calculators: **Construction Labor Cost Calculator** is covered by `/labor-cost-calculator/` (wages, overtime and burden), and **Contractor Hourly Rate Calculator** by `/hourly-rate-calculator/` (annual costs and billable hours). Their duplicate proposed slugs are excluded from the sitemap.
+
+Fifteen more positive-volume roadmap names duplicate an existing calculation: area and wall area use `/square-footage-calculator/`; volume, tank volume and water tank volume use `/cubic-feet-calculator/`; concrete bag uses `/concrete-calculator/`; paint coverage uses `/paint-calculator/`; shingle and roof area use `/roofing-calculator/`; fence cost, fence post and fence picket use `/fence-calculator/`; flooring cost uses `/flooring-calculator/`; drywall cost uses `/drywall-calculator/`; and soil volume uses `/topsoil-calculator/`. The canonical pages already calculate these quantities, so the aliases do not create duplicate sitemap pages.

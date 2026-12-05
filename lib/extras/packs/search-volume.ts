@@ -2,7 +2,25 @@ import { count, n, pos, select } from "../../calc-fields";
 import type { Ctx } from "../../calc-ctx";
 import type { ExtraCalc } from "../types";
 
-export const covers: Record<string, string> = {};
+// These searched roadmap names are already calculated by a broader canonical
+// tool. Publishing a second copy would duplicate the same method and results.
+export const covers: Record<string, string> = {
+  area: "square-footage",
+  volume: "cubic-feet",
+  "concrete-bag": "concrete",
+  "tank-volume": "cubic-feet",
+  "paint-coverage": "paint",
+  shingle: "roofing",
+  "fence-cost": "fence",
+  "roof-area": "roofing",
+  "flooring-cost": "flooring",
+  "fence-post": "fence",
+  "water-tank-volume": "cubic-feet",
+  "fence-picket": "fence",
+  "drywall-cost": "drywall",
+  "wall-area": "square-footage",
+  "soil-volume": "topsoil",
+};
 
 const npl = {
   title: "National Physical Laboratory: dew point and relative humidity",
