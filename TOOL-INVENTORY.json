@@ -1,0 +1,2656 @@
+﻿{
+  "generatedFrom": "lib/registry.ts",
+  "tools": [
+    {
+      "name": "Drywall Calculator",
+      "category": "construction-calculators",
+      "url": "/drywall-calculator/",
+      "keyword": "drywall calculator",
+      "method": "For a rectangular room, wall area equals twice the sum of length and width, multiplied by height. For separate walls, add each width times height. Subtract openings, add the ceiling if selected, then multiply by 1 plus the waste rate. Divide by one sheet’s face area and round up to a whole sheet.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "paint-calculator",
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Fence Calculator",
+      "category": "construction-calculators",
+      "url": "/fence-calculator/",
+      "keyword": "fence calculator",
+      "method": "Break each run into uninterrupted stretches at gates and corners. Divide a stretch by the chosen spacing and round up to determine whole spans. A straight open stretch needs one more post than spans. Count a shared corner once. Calculate panels or pickets and rails along the fenced lengths, then apply the corresponding unit prices.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-calculator",
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Tile Calculator",
+      "category": "construction-calculators",
+      "url": "/tile-calculator/",
+      "keyword": "tile calculator",
+      "method": "Multiply the surface length by its width and add the waste allowance. Divide by the face area of one tile to get the minimum whole-tile count. Divide that count by the number of tiles per carton and round up for a full-box order.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "flooring-calculator",
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Flooring Calculator",
+      "category": "construction-calculators",
+      "url": "/flooring-calculator/",
+      "keyword": "flooring calculator",
+      "method": "Add the rectangular floor areas, apply the waste percentage, then divide the result by the coverage printed on one box. Round the box count up. Keep the measured floor area available for labor priced by installed area.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "carpet-calculator",
+        "labor-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Decking Calculator",
+      "category": "construction-calculators",
+      "url": "/decking-calculator/",
+      "keyword": "decking calculator",
+      "method": "The board face width and the gap together determine how many board rows fit across the deck. The deck length determines the decking needed along those rows. Apply the cutting allowance, convert the material quantity to stock boards and round the purchase up.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "material-cost-calculator",
+        "project-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Concrete Calculator",
+      "category": "construction-calculators",
+      "url": "/concrete-calculator/",
+      "keyword": "concrete calculator",
+      "method": "A rectangular section uses length × width × depth. A circular slab or column uses π × radius² × depth or height. Add the section volumes and the waste allowance. Divide by the manufacturer’s mixed yield per bag and round up, or apply a ready-mix price per unit volume.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "material-cost-calculator",
+        "labor-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Roofing Calculator",
+      "category": "construction-calculators",
+      "url": "/roofing-calculator/",
+      "keyword": "roofing calculator",
+      "method": "Multiply each horizontal projected area, including its overhang, by the pitch factor. For a rise of r units per 12 units of run, the factor is √(1 + (r/12)²). Add the sloped areas, then allow for waste and round up to whole bundles using their published coverage. One roofing square equals 100 sq ft.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "material-cost-calculator",
+        "project-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Paint Calculator",
+      "category": "construction-calculators",
+      "url": "/paint-calculator/",
+      "keyword": "paint calculator",
+      "method": "Multiply the room perimeter by the wall height and subtract the areas of openings. Multiply the paintable area by the number of coats, then divide by the coverage per gallon or liter to estimate liquid volume.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "drywall-calculator",
+        "labor-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Carpet Calculator",
+      "category": "construction-calculators",
+      "url": "/carpet-calculator/",
+      "keyword": "carpet calculator",
+      "method": "Multiply room length by width for installed floor area. Roll width determines the number of full-width strips needed across the room. Each strip consumes a length of roll, so the purchased area can exceed the installed area even before adding cutting waste.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "flooring-calculator",
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Material Cost Calculator",
+      "category": "construction-calculators",
+      "url": "/material-cost-calculator/",
+      "keyword": "material cost calculator",
+      "method": "For each line, multiply the measured quantity by 1 plus the waste rate, then multiply by unit price. Combine the item amounts and the entered shipping and tax charges to obtain the order total.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "project-cost-calculator",
+        "markup-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Gravel Calculator",
+      "category": "construction-calculators",
+      "url": "/gravel-calculator/",
+      "keyword": "gravel calculator",
+      "method": "Multiply each area by its layer depth in feet to get cubic feet, add the allowance for compaction and spillage, then divide by 27 for cubic yards. Multiply cubic feet by the density and divide by 2,000 to get short tons. Price the order by the ton or by the cubic yard and add any delivery fee.",
+      "references": [
+        {
+          "title": "Gravel (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gravel"
+        },
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "sand-calculator",
+        "concrete-calculator",
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Sand Calculator",
+      "category": "construction-calculators",
+      "url": "/sand-calculator/",
+      "keyword": "sand calculator",
+      "method": "Multiply each area by its depth in feet to find cubic feet, add the allowance, and divide by 27 to convert to cubic yards. Multiply the cubic feet by the density and divide by 2,000 to find short tons, then price by weight or volume.",
+      "references": [
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gravel-calculator",
+        "paver-calculator",
+        "cement-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Topsoil Calculator",
+      "category": "construction-calculators",
+      "url": "/topsoil-calculator/",
+      "keyword": "topsoil calculator",
+      "method": "Multiply each area by its depth in feet, add the settling allowance and divide by 27 to find cubic yards. Multiply cubic feet by the density and divide by 2,000 to find tons when the soil is sold by weight.",
+      "references": [
+        {
+          "title": "Topsoil (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Topsoil"
+        },
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "mulch-calculator",
+        "sod-calculator",
+        "gravel-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Mulch Calculator",
+      "category": "construction-calculators",
+      "url": "/mulch-calculator/",
+      "keyword": "mulch calculator",
+      "method": "Multiply each bed's area by the mulch depth in feet, add the allowance and divide by 27 for cubic yards. For bagged mulch, divide the cubic feet by the bag volume and round up to whole bags.",
+      "references": [
+        {
+          "title": "Mulch (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Mulch"
+        },
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "topsoil-calculator",
+        "sod-calculator",
+        "landscape-rock-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "River Rock Calculator",
+      "category": "construction-calculators",
+      "url": "/river-rock-calculator/",
+      "keyword": "river rock calculator",
+      "method": "Multiply each area by its depth in feet, add the allowance and divide by 27 for cubic yards. Multiply cubic feet by the density and divide by 2,000 to get tons, then price by weight or volume.",
+      "references": [
+        {
+          "title": "Gravel (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gravel"
+        },
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "landscape-rock-calculator",
+        "gravel-calculator",
+        "mulch-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Landscape Rock Calculator",
+      "category": "construction-calculators",
+      "url": "/landscape-rock-calculator/",
+      "keyword": "landscape rock calculator",
+      "method": "Multiply each area by its depth in feet, add the allowance and divide by 27 for cubic yards. Multiply cubic feet by the density and divide by 2,000 to find tons.",
+      "references": [
+        {
+          "title": "Gravel (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gravel"
+        },
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "river-rock-calculator",
+        "gravel-calculator",
+        "mulch-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Asphalt Calculator",
+      "category": "construction-calculators",
+      "url": "/asphalt-calculator/",
+      "keyword": "asphalt calculator",
+      "method": "Multiply each area by its compacted thickness in feet to get cubic feet, add the allowance, and multiply by the compacted density in pounds per cubic foot. Divide by 2,000 for short tons and multiply by the price per ton.",
+      "references": [
+        {
+          "title": "Asphalt concrete (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Asphalt_concrete"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gravel-calculator",
+        "concrete-slab-calculator",
+        "square-footage-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Concrete Slab Calculator",
+      "category": "construction-calculators",
+      "url": "/concrete-slab-calculator/",
+      "keyword": "concrete slab calculator",
+      "method": "Multiply each slab's area by its thickness in feet to find cubic feet, add the waste allowance and divide by 27 for cubic yards. For bagged mix, divide the cubic feet by the volume one bag yields and round up. An optional gravel sub-base is calculated the same way with its own thickness.",
+      "references": [
+        {
+          "title": "Concrete (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Concrete"
+        },
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-calculator",
+        "gravel-calculator",
+        "cement-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Cement Calculator",
+      "category": "construction-calculators",
+      "url": "/cement-calculator/",
+      "keyword": "cement calculator",
+      "method": "Find the wet concrete volume, then multiply by a dry-volume factor to allow for voids in the dry materials. Divide the dry volume between cement, sand and aggregate in proportion to the mix ratio. Convert the cement volume to bags using the bag weight and cement bulk density, then price each material.",
+      "references": [
+        {
+          "title": "Cement (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cement"
+        },
+        {
+          "title": "Concrete (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Concrete"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-slab-calculator",
+        "concrete-calculator",
+        "sand-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Paver Calculator",
+      "category": "construction-calculators",
+      "url": "/paver-calculator/",
+      "keyword": "paver calculator",
+      "method": "Add the paver size and the joint gap in each direction, multiply to get the footprint of one paver in square feet, then divide the paved area (plus waste) by that footprint and round up. The base and bedding sand are the area times each depth, divided by 12 and 27 to give cubic yards.",
+      "references": [
+        {
+          "title": "Paver (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Paver"
+        },
+        {
+          "title": "Square foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Square_foot"
+        },
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gravel-calculator",
+        "sand-calculator",
+        "concrete-slab-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Sod Calculator",
+      "category": "construction-calculators",
+      "url": "/sod-calculator/",
+      "keyword": "sod calculator",
+      "method": "Multiply the roll length by the roll width to get the area one roll covers. Divide the lawn area, increased by the trimming allowance, by that roll area and round up to whole rolls. Pallets are the ordered area divided by the grower's pallet coverage, rounded up.",
+      "references": [
+        {
+          "title": "Sod (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Sod"
+        },
+        {
+          "title": "Square foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Square_foot"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "topsoil-calculator",
+        "mulch-calculator",
+        "square-footage-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Wallpaper Calculator",
+      "category": "construction-calculators",
+      "url": "/wallpaper-calculator/",
+      "keyword": "wallpaper calculator",
+      "method": "Divide the room perimeter by the roll width and round up to get the number of drops. Each drop is the wall height plus the trim allowance, rounded up to a whole pattern repeat. Divide the roll length by the drop length and round down to get drops per roll, then divide drops by drops per roll, add the spare allowance and round up.",
+      "references": [
+        {
+          "title": "Wallpaper (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Wallpaper"
+        },
+        {
+          "title": "Inch (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inch"
+        },
+        {
+          "title": "Foot (unit) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Foot_(unit)"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "paint-calculator",
+        "drywall-calculator",
+        "square-footage-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Plywood Calculator",
+      "category": "construction-calculators",
+      "url": "/plywood-calculator/",
+      "keyword": "plywood calculator",
+      "method": "Multiply the sheet length by the sheet width to get the area of one sheet. Divide the surface area, increased by the waste allowance, by that sheet area and round up to whole sheets. The leftover area is the sheet area bought minus the surface area.",
+      "references": [
+        {
+          "title": "Plywood (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Plywood"
+        },
+        {
+          "title": "Square foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Square_foot"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "drywall-calculator",
+        "flooring-calculator",
+        "siding-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Siding Calculator",
+      "category": "construction-calculators",
+      "url": "/siding-calculator/",
+      "keyword": "siding calculator",
+      "method": "Add the wall areas (length × height) and gable areas (½ × base × rise), then subtract the openings. One piece covers its exposure in feet times its length. Divide the net area, increased by the allowance, by that coverage and round up. Squares are the net area divided by 100 ft².",
+      "references": [
+        {
+          "title": "Siding (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Siding"
+        },
+        {
+          "title": "Square foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Square_foot"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roofing-calculator",
+        "paint-calculator",
+        "insulation-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Insulation Calculator",
+      "category": "construction-calculators",
+      "url": "/insulation-calculator/",
+      "keyword": "insulation calculator",
+      "method": "Add the area of every surface, subtract the openings, increase by the waste allowance, divide by the area one package covers and round up. The thickness for a target R-value is the target divided by the product's R-value per inch.",
+      "references": [
+        {
+          "title": "Thermal insulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermal_insulation"
+        },
+        {
+          "title": "R-value (insulation) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/R-value_(insulation)"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "drywall-calculator",
+        "square-footage-calculator",
+        "siding-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Baseboard Calculator",
+      "category": "construction-calculators",
+      "url": "/baseboard-calculator/",
+      "keyword": "baseboard calculator",
+      "method": "Add 2 × (length + width) for every room, subtract the width of each doorway, increase the remaining length by the waste allowance, then divide by the stock piece length and round up. Rectangular rooms have four inside corners.",
+      "references": [
+        {
+          "title": "Baseboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Baseboard"
+        },
+        {
+          "title": "Linear foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Linear_foot"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "flooring-calculator",
+        "paint-calculator",
+        "linear-feet-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Gutter Calculator",
+      "category": "construction-calculators",
+      "url": "/gutter-calculator/",
+      "keyword": "gutter calculator",
+      "method": "For each run, divide its length by the section length and round up for sections, divide by the maximum run per downspout and round up (minimum one) for downspouts, and divide by the hanger spacing, round up and add one for hangers. Every run has two end caps. Sections are increased by the waste allowance and rounded up.",
+      "references": [
+        {
+          "title": "Rain gutter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rain_gutter"
+        },
+        {
+          "title": "Linear foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Linear_foot"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roofing-calculator",
+        "siding-calculator",
+        "linear-feet-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Stud Calculator",
+      "category": "construction-calculators",
+      "url": "/stud-calculator/",
+      "keyword": "stud calculator",
+      "method": "For each wall, divide the length by the stud spacing, round up and add one stud for the end. Add the extra studs at corners and openings, increase by the waste allowance and round up. Plates are the total wall length times the plate rows, increased by the allowance, divided by the plate piece length and rounded up.",
+      "references": [
+        {
+          "title": "Inch (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inch"
+        },
+        {
+          "title": "Linear foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Linear_foot"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "drywall-calculator",
+        "plywood-calculator",
+        "insulation-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Concrete Block Calculator",
+      "category": "construction-calculators",
+      "url": "/concrete-block-calculator/",
+      "keyword": "concrete block calculator",
+      "method": "Add the wall areas and subtract the openings. One block covers its face length times its face height (including the mortar joint) in square feet. Divide the net area, increased by the allowance, by that face area and round up. Mortar bags are the block count divided by the blocks one bag lays, rounded up.",
+      "references": [
+        {
+          "title": "Concrete masonry unit: nominal sizes (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Concrete_masonry_unit"
+        },
+        {
+          "title": "Square foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Square_foot"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-calculator",
+        "cement-calculator",
+        "square-footage-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Square Footage Calculator",
+      "category": "construction-calculators",
+      "url": "/square-footage-calculator/",
+      "keyword": "square footage calculator",
+      "method": "Find the area of each shape (length × width for a rectangle, π × (diameter ÷ 2)² for a circle, ½ × base × height for a triangle), multiply by the number of identical shapes, add the Add shapes and subtract the Subtract shapes. Divide square feet by 9 for square yards, by 43,560 for acres, or multiply by 0.09290304 for square meters.",
+      "references": [
+        {
+          "title": "Square foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Square_foot"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        },
+        {
+          "title": "Acre: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Acre"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cubic-feet-calculator",
+        "linear-feet-calculator",
+        "cost-per-square-foot-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Cubic Feet Calculator",
+      "category": "construction-calculators",
+      "url": "/cubic-feet-calculator/",
+      "keyword": "cubic feet calculator",
+      "method": "A box is length × width × height. A cylinder is π × (diameter ÷ 2)² × height, a cone is one third of the matching cylinder, and a sphere is 4⁄3 × π × (diameter ÷ 2)³. Multiply by the number of identical items and by the fill percentage. Divide cubic feet by 27 for cubic yards.",
+      "references": [
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "Cylinder: volume and surface formulas (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cylinder"
+        },
+        {
+          "title": "Cone: volume formula (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cone"
+        },
+        {
+          "title": "Sphere: volume formula (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Sphere"
+        },
+        {
+          "title": "Gallon: US liquid gallon definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gallon"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cubic-yards-calculator",
+        "square-footage-calculator",
+        "pool-volume-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Cubic Yards Calculator",
+      "category": "construction-calculators",
+      "url": "/cubic-yards-calculator/",
+      "keyword": "cubic yards calculator",
+      "method": "Multiply each area by its depth in feet to get cubic feet, add the waste allowance, then divide by 27 to get cubic yards. Divide the yards by the truck capacity and round up for the number of loads. Cost is yards × price per yard plus loads × the delivery fee.",
+      "references": [
+        {
+          "title": "Cubic yard: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cubic_yard"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        },
+        {
+          "title": "Square foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Square_foot"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cubic-feet-calculator",
+        "concrete-calculator",
+        "gravel-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Linear Feet Calculator",
+      "category": "construction-calculators",
+      "url": "/linear-feet-calculator/",
+      "keyword": "linear feet calculator",
+      "method": "To add lengths, multiply each piece length by its count and sum. To convert area to linear feet, divide the area by the strip width in feet (width in inches ÷ 12). To go back, multiply linear feet by that same width. Then divide the length plus waste by the stock length and round up for pieces.",
+      "references": [
+        {
+          "title": "Linear foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Linear_foot"
+        },
+        {
+          "title": "Foot (unit) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Foot_(unit)"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "square-footage-calculator",
+        "baseboard-calculator",
+        "feet-and-inches-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Feet and Inches Calculator",
+      "category": "construction-calculators",
+      "url": "/feet-and-inches-calculator/",
+      "keyword": "feet and inches calculator",
+      "method": "Convert each measurement to inches (feet × 12 + inches + fraction), do the arithmetic in inches, round to the nearest 1/16 inch, then split the result back into whole feet, whole inches and a fraction. Metric follows from 1 inch = 25.4 mm.",
+      "references": [
+        {
+          "title": "Inch (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inch"
+        },
+        {
+          "title": "Foot (unit) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Foot_(unit)"
+        },
+        {
+          "title": "NIST Special Publication 811: Guide for the Use of the International System of Units",
+          "url": "https://www.nist.gov/pml/special-publication-811"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "linear-feet-calculator",
+        "square-footage-calculator",
+        "board-foot-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Board Foot Calculator",
+      "category": "construction-calculators",
+      "url": "/board-foot-calculator/",
+      "keyword": "board foot calculator",
+      "method": "One board foot is 144 cubic inches. Multiply thickness in inches by width in inches by length in feet and divide by 12 to get board feet per piece. Multiply by the number of boards, add your waste allowance and multiply by the price per board foot.",
+      "references": [
+        {
+          "title": "Board foot: definition and use (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Board_foot"
+        },
+        {
+          "title": "Dimensional lumber: nominal and actual sizes (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Dimensional_lumber"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "linear-feet-calculator",
+        "stud-calculator",
+        "decking-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Pool Volume Calculator",
+      "category": "construction-calculators",
+      "url": "/pool-volume-calculator/",
+      "keyword": "pool volume calculator",
+      "method": "Find the surface area (length × width for a rectangle, π ÷ 4 × length × width for an oval, π × (diameter ÷ 2)² for a round pool). Multiply by the average of the shallow and deep depths to get cubic feet, then multiply by 7.4805 for US gallons. Divide gallons by the flow rate for minutes to fill.",
+      "references": [
+        {
+          "title": "Swimming pool (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Swimming_pool"
+        },
+        {
+          "title": "Ellipse: area formula (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ellipse"
+        },
+        {
+          "title": "Gallon: US liquid gallon definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gallon"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cubic-feet-calculator",
+        "pipe-volume-calculator",
+        "concrete-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Roof Pitch Calculator",
+      "category": "construction-calculators",
+      "url": "/roof-pitch-calculator/",
+      "keyword": "roof pitch calculator",
+      "method": "Pitch is rise divided by run, usually written as inches of rise per 12 inches of run. The angle is the arctangent of that ratio, the percent slope is the ratio × 100, and the slope factor √(1 + ratio²) turns a horizontal run into the length along the slope.",
+      "references": [
+        {
+          "title": "Roof pitch: slope notation and angles (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Roof_pitch"
+        },
+        {
+          "title": "Slope: gradient, angle and percent (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Slope"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roofing-calculator",
+        "gutter-calculator",
+        "square-footage-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Pipe Volume Calculator",
+      "category": "construction-calculators",
+      "url": "/pipe-volume-calculator/",
+      "keyword": "pipe volume calculator",
+      "method": "Use the inside diameter (outside diameter minus twice the wall). The bore volume is π × (inside diameter ÷ 2)² × length. Multiply cubic feet by 7.4805 for US gallons, by 28.3168 for liters, and by the density for the weight of the contents.",
+      "references": [
+        {
+          "title": "Cylinder: volume and surface formulas (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cylinder"
+        },
+        {
+          "title": "Pipe (fluid conveyance): inside and outside diameter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pipe_(fluid_conveyance)"
+        },
+        {
+          "title": "Properties of water: density (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Properties_of_water"
+        },
+        {
+          "title": "Gallon: US liquid gallon definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gallon"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cubic-feet-calculator",
+        "pool-volume-calculator",
+        "linear-feet-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Angle Conversion Calculator",
+      "category": "construction-calculators",
+      "url": "/angle-conversion-calculator/",
+      "keyword": "angle conversion calculator",
+      "method": "Express each unit using the shared reference unit, then divide the source-unit factor by the target-unit factor. The radian relationships use π; displayed decimals are approximations.",
+      "references": [
+        {
+          "title": "NIST Guide to the SI, Appendix B: conversion factors",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "angle-conversion-chart",
+        "roof-pitch-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Length Conversion Calculator",
+      "category": "construction-calculators",
+      "url": "/length-conversion-calculator/",
+      "keyword": "length conversion calculator",
+      "method": "Express each unit using the shared reference unit, then divide the source-unit factor by the target-unit factor. Feet are international feet; the historical US survey foot is not an option.",
+      "references": [
+        {
+          "title": "NIST Guide to the SI, Appendix B: conversion factors",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "feet-to-meters-chart",
+        "linear-feet-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Weight Conversion Calculator",
+      "category": "construction-calculators",
+      "url": "/weight-conversion-calculator/",
+      "keyword": "weight conversion calculator",
+      "method": "Express each unit using the shared reference unit, then divide the source-unit factor by the target-unit factor. These are mass units, not pound-force or force conversion.",
+      "references": [
+        {
+          "title": "NIST Guide to the SI, Appendix B: conversion factors",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "pounds-to-kilograms-chart",
+        "gravel-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Pressure Conversion Calculator",
+      "category": "construction-calculators",
+      "url": "/pressure-conversion-calculator/",
+      "keyword": "pressure conversion calculator",
+      "method": "Express each unit using the shared reference unit, then divide the source-unit factor by the target-unit factor. Unit conversion does not establish safe operating pressure or equipment ratings.",
+      "references": [
+        {
+          "title": "NIST Guide to the SI, Appendix B: conversion factors",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "pressure-conversion-chart",
+        "pipe-volume-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Speed Conversion Calculator",
+      "category": "construction-calculators",
+      "url": "/speed-conversion-calculator/",
+      "keyword": "speed conversion calculator",
+      "method": "Express each unit using the shared reference unit, then divide the source-unit factor by the target-unit factor. Uses the international mile and foot; it does not model acceleration.",
+      "references": [
+        {
+          "title": "NIST Guide to the SI, Appendix B: conversion factors",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "feet-to-meters-chart",
+        "linear-feet-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Flow Rate Conversion Calculator",
+      "category": "construction-calculators",
+      "url": "/flow-rate-conversion-calculator/",
+      "keyword": "flow rate conversion calculator",
+      "method": "Express each unit using the shared reference unit, then divide the source-unit factor by the target-unit factor. US liquid gallons are used; actual flow depends on the system and conditions.",
+      "references": [
+        {
+          "title": "NIST Guide to the SI, Appendix B: conversion factors",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gallons-to-liters-chart",
+        "pipe-volume-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Temperature Conversion Calculator",
+      "category": "construction-calculators",
+      "url": "/temperature-conversion-calculator/",
+      "keyword": "temperature conversion calculator",
+      "method": "Convert the source reading to kelvin, then convert kelvin to the target scale. Fahrenheit and Celsius require zero offsets, so they cannot be converted by multiplication alone.",
+      "references": [
+        {
+          "title": "NIST SI Units: exact temperature conversion",
+          "url": "https://www.nist.gov/pml/owm/si-units-temperature"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "temperature-conversion-chart",
+        "paint-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Dew Point Calculator",
+      "category": "construction-calculators",
+      "url": "/dew-point-calculator/",
+      "keyword": "dew point calculator",
+      "method": "Use the Magnus saturation-vapour-pressure equation over water: eₛ(T) = 611.2 exp[17.62T/(243.12+T)] Pa. Actual vapour pressure is RH/100 × eₛ(T). Invert the same equation for dew point.",
+      "references": [
+        {
+          "title": "National Physical Laboratory: dew point and relative humidity",
+          "url": "https://www.npl.co.uk/resources/q-a/dew-point-and-relative-humidity"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "temperature-conversion-calculator",
+        "insulation-calculator",
+        "paint-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Gear Ratio Calculator",
+      "category": "construction-calculators",
+      "url": "/gear-ratio-calculator/",
+      "keyword": "gear ratio calculator",
+      "method": "For two directly meshing external gears, ratio = driven teeth ÷ driver teeth = driver RPM ÷ driven RPM. Driven RPM = driver RPM × driver teeth ÷ driven teeth.",
+      "references": [
+        {
+          "title": "South African Department of Basic Education: gear ratio and speed",
+          "url": "https://www.education.gov.za/Portals/0/Documents/Manuals/Digital%20Content/Grade%207-9%20Technology/Grade%208%20Technology_Learner%20Book.pdf?ver=2018-06-11-115458-000"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "rpm-calculator",
+        "angle-conversion-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "RPM Calculator",
+      "category": "construction-calculators",
+      "url": "/rpm-calculator/",
+      "keyword": "rpm calculator",
+      "method": "Revolutions per second = RPM/60; angular speed = 2π × RPM/60 rad/s; seconds per turn = 60/RPM; rim speed = π × diameter × RPM/60 in matching length per second.",
+      "references": [
+        {
+          "title": "NIST Guide to the SI: angle and time units",
+          "url": "https://www.nist.gov/pml/special-publication-811"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gear-ratio-calculator",
+        "speed-conversion-calculator",
+        "angle-conversion-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Watts to Amps Calculator",
+      "category": "construction-calculators",
+      "url": "/watts-to-amps-calculator/",
+      "keyword": "watts to amps calculator",
+      "method": "DC: I = P/V. Single-phase AC: I = P/(V × PF). Balanced three-phase AC: line current I = P/(√3 × line-to-line V × PF). P is real input power in watts.",
+      "references": [
+        {
+          "title": "OpenStax College Physics 2e: electric power and energy",
+          "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+        },
+        {
+          "title": "Schneider Electric Electrical Installation Guide: single- and three-phase active power",
+          "url": "https://www.electrical-installation.org/enwiki/Definition_of_reactive_power"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "electricity-cost-calculator",
+        "voltage-divider-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Voltage Divider Calculator",
+      "category": "construction-calculators",
+      "url": "/voltage-divider-calculator/",
+      "keyword": "voltage divider calculator",
+      "method": "Unloaded: Vout = Vin × R2/(R1+R2). Loaded: replace R2 with R2||RL = R2×RL/(R2+RL), then Vout = Vin × (R2||RL)/(R1+R2||RL).",
+      "references": [
+        {
+          "title": "OpenStax College Physics 2e: resistors in series and parallel",
+          "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "watts-to-amps-calculator",
+        "electricity-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Slope Calculator",
+      "category": "construction-calculators",
+      "url": "/slope-calculator/",
+      "keyword": "slope calculator",
+      "method": "Gradient = vertical rise ÷ horizontal run. Grade (%) = 100 × gradient. Angle (°) = arctan(gradient) × 180/π. Sloped length = √(rise² + run²).",
+      "references": [
+        {
+          "title": "US Geological Survey: determining percent and angle of slope",
+          "url": "https://www.usgs.gov/educational-resources/determine-percent-slope-and-angle-slope"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roof-pitch-calculator",
+        "linear-feet-calculator",
+        "angle-conversion-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Markup Calculator",
+      "category": "business-calculators",
+      "url": "/markup-calculator/",
+      "keyword": "markup calculator",
+      "method": "Selling price equals cost × (1 + markup rate). To work backward from a selling price, subtract cost to find profit and divide profit by cost for markup. Profit margin uses selling price as its denominator.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "profit-margin-calculator",
+        "project-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Profit Margin Calculator",
+      "category": "business-calculators",
+      "url": "/profit-margin-calculator/",
+      "keyword": "profit margin calculator",
+      "method": "Gross profit equals revenue minus cost. Divide gross profit by revenue for gross margin and by cost for markup. For a target margin below 100%, required selling price equals cost divided by 1 minus the desired margin rate.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "markup-calculator",
+        "hourly-rate-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Labor Cost Calculator",
+      "category": "business-calculators",
+      "url": "/labor-cost-calculator/",
+      "keyword": "labor cost calculator",
+      "method": "Direct wages combine regular hours at the base wage and overtime hours at the selected overtime rate across the crew. Add employer costs, benefits and overhead to get total labor cost. Divide total cost by all crew-hours worked for the effective hourly cost.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "hourly-rate-calculator",
+        "project-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Hourly Rate Calculator",
+      "category": "business-calculators",
+      "url": "/hourly-rate-calculator/",
+      "keyword": "hourly rate calculator",
+      "method": "Add desired annual income and annual business expenses for the revenue target. Billable hours equal working weeks × hours per week × billable utilization. Divide the revenue target by billable hours for the required hourly rate.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "freelance-rate-calculator",
+        "labor-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Freelance Rate Calculator",
+      "category": "business-calculators",
+      "url": "/freelance-rate-calculator/",
+      "keyword": "freelance rate calculator",
+      "method": "Build an annual revenue target from income, business expenses and the selected reserve and profit assumptions. Divide by the billable hours available after time off. The daily rate scales the hourly rate to a working day, and the monthly revenue target spreads annual revenue across twelve months.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "hourly-rate-calculator",
+        "profit-margin-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Project Cost Calculator",
+      "category": "business-calculators",
+      "url": "/project-cost-calculator/",
+      "keyword": "project cost calculator",
+      "method": "Add materials, labor, equipment, subcontractors and transportation for direct cost. Include overhead and contingency to build the project cost, then multiply by 1 plus the markup rate for a suggested selling price. Estimated profit equals selling price minus project cost.",
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "material-cost-calculator",
+        "markup-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Cost Per Square Foot Calculator",
+      "category": "business-calculators",
+      "url": "/cost-per-square-foot-calculator/",
+      "keyword": "cost per square foot calculator",
+      "method": "To find the cost per area, add materials, labor and other costs, add the contingency percentage, then divide by the area. To find a total, multiply the cost per area by the area and add the contingency. A square meter is 10.7639 square feet, so a rate per m² is the rate per ft² divided by 0.09290304.",
+      "references": [
+        {
+          "title": "Square foot: definition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Square_foot"
+        },
+        {
+          "title": "Cost estimate: methods and contingency (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cost_estimate"
+        },
+        {
+          "title": "NIST: Conversion factors for US customary and SI units",
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "square-footage-calculator",
+        "project-cost-calculator",
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Discount Calculator",
+      "category": "business-calculators",
+      "url": "/discount-calculator/",
+      "keyword": "discount calculator",
+      "method": "Multiply original price by the percentage divided by 100, then subtract the saving.",
+      "references": [
+        {
+          "title": "Percentage: definition and calculations",
+          "url": "https://en.wikipedia.org/wiki/Percentage"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "markup-calculator",
+        "sales-tax-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Sales Tax Calculator",
+      "category": "business-calculators",
+      "url": "/sales-tax-calculator/",
+      "keyword": "sales tax calculator",
+      "method": "Multiply the taxable subtotal by the entered rate divided by 100, then add tax.",
+      "references": [
+        {
+          "title": "Percentage: definition and calculations",
+          "url": "https://en.wikipedia.org/wiki/Percentage"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "discount-calculator",
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Commission Calculator",
+      "category": "business-calculators",
+      "url": "/commission-calculator/",
+      "keyword": "commission calculator",
+      "method": "Commission is eligible sales multiplied by the commission rate divided by 100.",
+      "references": [
+        {
+          "title": "Percentage: definition and calculations",
+          "url": "https://en.wikipedia.org/wiki/Percentage"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gross-profit-calculator",
+        "markup-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Deposit Calculator",
+      "category": "business-calculators",
+      "url": "/deposit-calculator/",
+      "keyword": "deposit calculator",
+      "method": "Multiply the contract price by the deposit percentage divided by 100, then subtract it for the balance.",
+      "references": [
+        {
+          "title": "Percentage: definition and calculations",
+          "url": "https://en.wikipedia.org/wiki/Percentage"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "project-cost-calculator",
+        "invoice-generator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Gross Profit Calculator",
+      "category": "business-calculators",
+      "url": "/gross-profit-calculator/",
+      "keyword": "gross profit calculator",
+      "method": "Gross profit is revenue minus direct cost; divide it by revenue for gross margin.",
+      "references": [
+        {
+          "title": "Percentage: definition and calculations",
+          "url": "https://en.wikipedia.org/wiki/Percentage"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "profit-margin-calculator",
+        "markup-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Break Even Calculator",
+      "category": "business-calculators",
+      "url": "/break-even-calculator/",
+      "keyword": "break even calculator",
+      "method": "Subtract variable cost from unit price, divide fixed cost by contribution, then round up.",
+      "references": [
+        {
+          "title": "Break-even point: contribution and fixed costs",
+          "url": "https://en.wikipedia.org/wiki/Break-even_(economics)"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gross-profit-calculator",
+        "markup-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Revenue Calculator",
+      "category": "business-calculators",
+      "url": "/revenue-calculator/",
+      "keyword": "revenue calculator",
+      "method": "Multiply whole units sold by selling price per unit.",
+      "references": [
+        {
+          "title": "Revenue: definition and use",
+          "url": "https://en.wikipedia.org/wiki/Revenue"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gross-profit-calculator",
+        "break-even-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Net Profit Calculator",
+      "category": "business-calculators",
+      "url": "/net-profit-calculator/",
+      "keyword": "net profit calculator",
+      "method": "Subtract direct costs, overhead and entered tax expense from revenue; divide by revenue for net margin.",
+      "references": [
+        {
+          "title": "Net income: definition and equation",
+          "url": "https://en.wikipedia.org/wiki/Net_income"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gross-profit-calculator",
+        "profit-margin-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Payback Period Calculator",
+      "category": "business-calculators",
+      "url": "/payback-period-calculator/",
+      "keyword": "payback period calculator",
+      "method": "Divide initial investment by constant annual net cash inflow; multiply years by 12 for approximate months.",
+      "references": [
+        {
+          "title": "Payback period: method and limitations",
+          "url": "https://en.wikipedia.org/wiki/Payback_period"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roi-calculator",
+        "project-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Roi Calculator",
+      "category": "business-calculators",
+      "url": "/roi-calculator/",
+      "keyword": "roi calculator",
+      "method": "Subtract cost from proceeds, divide the gain by cost and multiply by 100.",
+      "references": [
+        {
+          "title": "Percentage: definition and calculations",
+          "url": "https://en.wikipedia.org/wiki/Percentage"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "gross-profit-calculator",
+        "payback-period-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Cleaning Cost Calculator",
+      "category": "business-calculators",
+      "url": "/cleaning-cost-calculator/",
+      "keyword": "cleaning cost calculator",
+      "method": "Area times unit rate plus supplies and travel gives one visit; multiply by visits.",
+      "references": [
+        {
+          "title": "U.S. SBA business planning and costs",
+          "url": "https://www.sba.gov/counseling/plan-your-business/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cost-per-square-foot-calculator",
+        "labor-cost-calculator",
+        "project-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Employee Cost Calculator",
+      "category": "business-calculators",
+      "url": "/employee-cost-calculator/",
+      "keyword": "employee cost calculator",
+      "method": "Multiply hourly wage by paid hours and weeks; add the entered percentage burden and fixed benefits.",
+      "references": [
+        {
+          "title": "BLS employer costs for employee compensation",
+          "url": "https://www.bls.gov/ecec/factsheets.htm"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "labor-cost-calculator",
+        "hourly-rate-calculator",
+        "overhead-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Job Costing Calculator",
+      "category": "business-calculators",
+      "url": "/job-costing-calculator/",
+      "keyword": "job costing calculator",
+      "method": "Sum actual costs, then subtract that amount from the approved cost budget.",
+      "references": [
+        {
+          "title": "U.S. SBA business planning and costs",
+          "url": "https://www.sba.gov/counseling/plan-your-business/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "project-cost-calculator",
+        "material-cost-calculator",
+        "gross-profit-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Overhead Calculator",
+      "category": "business-calculators",
+      "url": "/overhead-calculator/",
+      "keyword": "overhead calculator",
+      "method": "Sum annual indirect costs and divide by planned annual billable hours.",
+      "references": [
+        {
+          "title": "U.S. SBA business planning and costs",
+          "url": "https://www.sba.gov/counseling/plan-your-business/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "hourly-rate-calculator",
+        "freelance-rate-calculator",
+        "break-even-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Overtime Calculator",
+      "category": "business-calculators",
+      "url": "/overtime-calculator/",
+      "keyword": "overtime calculator",
+      "method": "Multiply regular hours by hourly rate and overtime hours by hourly rate times multiplier; add both pay amounts.",
+      "references": [
+        {
+          "title": "U.S. Department of Labor overtime overview",
+          "url": "https://www.dol.gov/general/topic/workhours/overtime"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "labor-cost-calculator",
+        "employee-cost-calculator",
+        "hourly-rate-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Electricity Cost Calculator",
+      "category": "business-calculators",
+      "url": "/electricity-cost-calculator/",
+      "keyword": "electricity cost calculator",
+      "method": "Energy (kWh) = power (W) ÷ 1,000 × hours per day × operating days × devices. Energy cost = kWh × entered $/kWh rate.",
+      "references": [
+        {
+          "title": "US Department of Energy: Intermediate Energy Infobook, electricity cost example",
+          "url": "https://www.energy.gov/sites/default/files/2014/06/f16/basics_intermediateenergyinfobook.pdf"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "watts-to-amps-calculator",
+        "project-cost-calculator",
+        "overhead-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Estimate Generator",
+      "category": "document-generators",
+      "url": "/estimate-generator/",
+      "keyword": "estimate generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Quotation Generator",
+      "category": "document-generators",
+      "url": "/quotation-generator/",
+      "keyword": "quotation generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Invoice Generator",
+      "category": "document-generators",
+      "url": "/invoice-generator/",
+      "keyword": "invoice generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "receipt-generator"
+      ]
+    },
+    {
+      "name": "Receipt Generator",
+      "category": "document-generators",
+      "url": "/receipt-generator/",
+      "keyword": "receipt generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Proposal Generator",
+      "category": "document-generators",
+      "url": "/proposal-generator/",
+      "keyword": "proposal generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Purchase Order Generator",
+      "category": "document-generators",
+      "url": "/purchase-order-generator/",
+      "keyword": "purchase order generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Change Order Generator",
+      "category": "document-generators",
+      "url": "/change-order-generator/",
+      "keyword": "change order generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Work Order Generator",
+      "category": "document-generators",
+      "url": "/work-order-generator/",
+      "keyword": "work order generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Scope of Work Generator",
+      "category": "document-generators",
+      "url": "/scope-of-work-generator/",
+      "keyword": "scope of work generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Price List Maker",
+      "category": "document-generators",
+      "url": "/price-list-maker/",
+      "keyword": "price list maker",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "construction-estimate-template",
+        "invoice-generator"
+      ]
+    },
+    {
+      "name": "Credit Note Generator",
+      "category": "document-generators",
+      "url": "/credit-note-generator/",
+      "keyword": "credit note generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "invoice-generator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Expense Report Generator",
+      "category": "document-generators",
+      "url": "/expense-report-generator/",
+      "keyword": "expense report generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "job-costing-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Material List Generator",
+      "category": "document-generators",
+      "url": "/material-list-generator/",
+      "keyword": "material list generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Payment Request Generator",
+      "category": "document-generators",
+      "url": "/payment-request-generator/",
+      "keyword": "payment request generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "invoice-generator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Timesheet Generator",
+      "category": "document-generators",
+      "url": "/timesheet-generator/",
+      "keyword": "timesheet generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "labor-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Delivery Note Generator",
+      "category": "document-generators",
+      "url": "/delivery-note-generator/",
+      "keyword": "delivery note generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "purchase-order-generator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Packing Slip Generator",
+      "category": "document-generators",
+      "url": "/packing-slip-generator/",
+      "keyword": "packing slip generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "delivery-note-generator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Job Completion Certificate Generator",
+      "category": "document-generators",
+      "url": "/job-completion-certificate-generator/",
+      "keyword": "job completion certificate generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "work-order-generator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Progress Report Generator",
+      "category": "document-generators",
+      "url": "/progress-report-generator/",
+      "keyword": "progress report generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "project-schedule-generator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Project Schedule Generator",
+      "category": "document-generators",
+      "url": "/project-schedule-generator/",
+      "keyword": "project schedule generator",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "work-order-generator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Construction Estimate Template",
+      "category": "templates",
+      "url": "/templates/construction-estimate-template/",
+      "keyword": "construction estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Roofing Estimate Template",
+      "category": "templates",
+      "url": "/templates/roofing-estimate-template/",
+      "keyword": "roofing estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Landscaping Estimate Template",
+      "category": "templates",
+      "url": "/templates/landscaping-estimate-template/",
+      "keyword": "landscaping estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "HVAC Estimate Template",
+      "category": "templates",
+      "url": "/templates/hvac-estimate-template/",
+      "keyword": "hvac estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Painting Estimate Template",
+      "category": "templates",
+      "url": "/templates/painting-estimate-template/",
+      "keyword": "painting estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Cleaning Estimate Template",
+      "category": "templates",
+      "url": "/templates/cleaning-estimate-template/",
+      "keyword": "cleaning estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Plumbing Estimate Template",
+      "category": "templates",
+      "url": "/templates/plumbing-estimate-template/",
+      "keyword": "plumbing estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Handyman Estimate Template",
+      "category": "templates",
+      "url": "/templates/handyman-estimate-template/",
+      "keyword": "handyman estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Flooring Estimate Template",
+      "category": "templates",
+      "url": "/templates/flooring-estimate-template/",
+      "keyword": "flooring estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Change Order Template",
+      "category": "templates",
+      "url": "/templates/change-order-template/",
+      "keyword": "change order template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "estimate-generator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Carpentry Estimate Template",
+      "category": "templates",
+      "url": "/templates/carpentry-estimate-template/",
+      "keyword": "carpentry estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "board-foot-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Concrete Estimate Template",
+      "category": "templates",
+      "url": "/templates/concrete-estimate-template/",
+      "keyword": "concrete estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Decking Estimate Template",
+      "category": "templates",
+      "url": "/templates/decking-estimate-template/",
+      "keyword": "decking estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "decking-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Drywall Estimate Template",
+      "category": "templates",
+      "url": "/templates/drywall-estimate-template/",
+      "keyword": "drywall estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "drywall-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Electrical Estimate Template",
+      "category": "templates",
+      "url": "/templates/electrical-estimate-template/",
+      "keyword": "electrical estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "material-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Fencing Estimate Template",
+      "category": "templates",
+      "url": "/templates/fencing-estimate-template/",
+      "keyword": "fencing estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "fence-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Masonry Estimate Template",
+      "category": "templates",
+      "url": "/templates/masonry-estimate-template/",
+      "keyword": "masonry estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-block-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Pressure Washing Estimate Template",
+      "category": "templates",
+      "url": "/templates/pressure-washing-estimate-template/",
+      "keyword": "pressure washing estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "square-footage-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Siding Estimate Template",
+      "category": "templates",
+      "url": "/templates/siding-estimate-template/",
+      "keyword": "siding estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "siding-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Tile Estimate Template",
+      "category": "templates",
+      "url": "/templates/tile-estimate-template/",
+      "keyword": "tile estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "tile-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Cubic Feet to Cubic Yards Chart",
+      "category": "reference-charts",
+      "url": "/charts/cubic-feet-to-cubic-yards-chart/",
+      "keyword": "cubic feet to cubic yards chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cubic-feet-calculator",
+        "cubic-yards-calculator"
+      ]
+    },
+    {
+      "name": "Feet to Meters Chart",
+      "category": "reference-charts",
+      "url": "/charts/feet-to-meters-chart/",
+      "keyword": "feet to meters chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "linear-feet-calculator",
+        "feet-and-inches-calculator"
+      ]
+    },
+    {
+      "name": "Gallons to Liters Chart",
+      "category": "reference-charts",
+      "url": "/charts/gallons-to-liters-chart/",
+      "keyword": "gallons to liters chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "pool-volume-calculator",
+        "pipe-volume-calculator"
+      ]
+    },
+    {
+      "name": "Inches to Millimeters Chart",
+      "category": "reference-charts",
+      "url": "/charts/inches-to-millimeters-chart/",
+      "keyword": "inches to millimeters chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "feet-and-inches-calculator",
+        "linear-feet-calculator"
+      ]
+    },
+    {
+      "name": "Pounds to Kilograms Chart",
+      "category": "reference-charts",
+      "url": "/charts/pounds-to-kilograms-chart/",
+      "keyword": "pounds to kilograms chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-block-calculator",
+        "gravel-calculator"
+      ]
+    },
+    {
+      "name": "Pressure Conversion Chart",
+      "category": "reference-charts",
+      "url": "/charts/pressure-conversion-chart/",
+      "keyword": "pressure conversion chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "pipe-volume-calculator",
+        "pool-volume-calculator"
+      ]
+    },
+    {
+      "name": "Square Feet to Square Meters Chart",
+      "category": "reference-charts",
+      "url": "/charts/square-feet-to-square-meters-chart/",
+      "keyword": "square feet to square meters chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "square-footage-calculator",
+        "flooring-calculator"
+      ]
+    },
+    {
+      "name": "Angle Conversion Chart",
+      "category": "reference-charts",
+      "url": "/charts/angle-conversion-chart/",
+      "keyword": "angle conversion chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roof-pitch-calculator",
+        "square-footage-calculator"
+      ]
+    },
+    {
+      "name": "Fraction to Decimal Chart",
+      "category": "reference-charts",
+      "url": "/charts/fraction-to-decimal-chart/",
+      "keyword": "fraction to decimal chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "feet-and-inches-calculator",
+        "linear-feet-calculator"
+      ]
+    },
+    {
+      "name": "Temperature Conversion Chart",
+      "category": "reference-charts",
+      "url": "/charts/temperature-conversion-chart/",
+      "keyword": "temperature conversion chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "paint-calculator",
+        "concrete-calculator"
+      ]
+    },
+    {
+      "name": "Break Even Formula",
+      "category": "formula-guides",
+      "url": "/formulas/break-even-formula/",
+      "keyword": "break even formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "break-even-calculator",
+        "gross-profit-calculator"
+      ]
+    },
+    {
+      "name": "Cost Per Square Foot Formula",
+      "category": "formula-guides",
+      "url": "/formulas/cost-per-square-foot-formula/",
+      "keyword": "cost per square foot formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cost-per-square-foot-calculator",
+        "square-footage-calculator"
+      ]
+    },
+    {
+      "name": "Discount Formula",
+      "category": "formula-guides",
+      "url": "/formulas/discount-formula/",
+      "keyword": "discount formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "discount-calculator",
+        "sales-tax-calculator"
+      ]
+    },
+    {
+      "name": "Hourly Rate Formula",
+      "category": "formula-guides",
+      "url": "/formulas/hourly-rate-formula/",
+      "keyword": "hourly rate formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "hourly-rate-calculator",
+        "freelance-rate-calculator"
+      ]
+    },
+    {
+      "name": "Labor Cost Formula",
+      "category": "formula-guides",
+      "url": "/formulas/labor-cost-formula/",
+      "keyword": "labor cost formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "labor-cost-calculator",
+        "hourly-rate-calculator"
+      ]
+    },
+    {
+      "name": "Markup Formula",
+      "category": "formula-guides",
+      "url": "/formulas/markup-formula/",
+      "keyword": "markup formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "markup-calculator",
+        "profit-margin-calculator"
+      ]
+    },
+    {
+      "name": "Payback Period Formula",
+      "category": "formula-guides",
+      "url": "/formulas/payback-period-formula/",
+      "keyword": "payback period formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "payback-period-calculator",
+        "roi-calculator"
+      ]
+    },
+    {
+      "name": "Profit Margin Formula",
+      "category": "formula-guides",
+      "url": "/formulas/profit-margin-formula/",
+      "keyword": "profit margin formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "profit-margin-calculator",
+        "markup-calculator"
+      ]
+    },
+    {
+      "name": "Return On Investment Formula",
+      "category": "formula-guides",
+      "url": "/formulas/return-on-investment-formula/",
+      "keyword": "return on investment formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roi-calculator",
+        "payback-period-calculator"
+      ]
+    },
+    {
+      "name": "Sales Tax Formula",
+      "category": "formula-guides",
+      "url": "/formulas/sales-tax-formula/",
+      "keyword": "sales tax formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "sales-tax-calculator",
+        "discount-calculator"
+      ]
+    },
+    {
+      "name": "Deck Board Count Formula",
+      "category": "formula-guides",
+      "url": "/formulas/deck-board-count-formula/",
+      "keyword": "deck board count formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "decking-calculator",
+        "material-cost-calculator"
+      ]
+    },
+    {
+      "name": "Fence Post Count Formula",
+      "category": "formula-guides",
+      "url": "/formulas/fence-post-count-formula/",
+      "keyword": "fence post count formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "fence-calculator",
+        "concrete-calculator"
+      ]
+    },
+    {
+      "name": "Flooring Waste Formula",
+      "category": "formula-guides",
+      "url": "/formulas/flooring-waste-formula/",
+      "keyword": "flooring waste formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "flooring-calculator",
+        "tile-calculator"
+      ]
+    },
+    {
+      "name": "Paint Coverage Formula",
+      "category": "formula-guides",
+      "url": "/formulas/paint-coverage-formula/",
+      "keyword": "paint coverage formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "paint-calculator",
+        "drywall-calculator"
+      ]
+    },
+    {
+      "name": "Paver Quantity Formula",
+      "category": "formula-guides",
+      "url": "/formulas/paver-quantity-formula/",
+      "keyword": "paver quantity formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "paver-calculator",
+        "sand-calculator"
+      ]
+    },
+    {
+      "name": "Roof Area Formula",
+      "category": "formula-guides",
+      "url": "/formulas/roof-area-formula/",
+      "keyword": "roof area formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roofing-calculator",
+        "roof-pitch-calculator"
+      ]
+    },
+    {
+      "name": "Roof Pitch Formula",
+      "category": "formula-guides",
+      "url": "/formulas/roof-pitch-formula/",
+      "keyword": "roof pitch formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roof-pitch-calculator",
+        "roofing-calculator"
+      ]
+    },
+    {
+      "name": "Tile Quantity Formula",
+      "category": "formula-guides",
+      "url": "/formulas/tile-quantity-formula/",
+      "keyword": "tile quantity formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "tile-calculator",
+        "flooring-calculator"
+      ]
+    },
+    {
+      "name": "Concrete Volume Formula",
+      "category": "formula-guides",
+      "url": "/formulas/concrete-volume-formula/",
+      "keyword": "concrete volume formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-calculator",
+        "concrete-slab-calculator"
+      ]
+    },
+    {
+      "name": "Board Foot Formula",
+      "category": "formula-guides",
+      "url": "/formulas/board-foot-formula/",
+      "keyword": "board foot formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "board-foot-calculator",
+        "linear-feet-calculator"
+      ]
+    }
+  ],
+  "coveredCalculatorNames": {
+    "deck-board": "decking",
+    "paint-cost": "paint",
+    "construction-labor-cost": "labor-cost",
+    "contractor-hourly-rate": "hourly-rate",
+    "area": "square-footage",
+    "volume": "cubic-feet",
+    "concrete-bag": "concrete",
+    "tank-volume": "cubic-feet",
+    "paint-coverage": "paint",
+    "shingle": "roofing",
+    "fence-cost": "fence",
+    "roof-area": "roofing",
+    "flooring-cost": "flooring",
+    "fence-post": "fence",
+    "water-tank-volume": "cubic-feet",
+    "fence-picket": "fence",
+    "drywall-cost": "drywall",
+    "wall-area": "square-footage",
+    "soil-volume": "topsoil"
+  }
+}
