@@ -1,0 +1,19 @@
+export const brand = {
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || "LocalBizCalc",
+  origin: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://localbizcalc.com"
+  ).replace(/\/$/, ""),
+  primary: process.env.NEXT_PUBLIC_PRIMARY_COLOR || "#2563EB",
+  logo: process.env.NEXT_PUBLIC_LOGO_PATH || "",
+  contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  ga: process.env.NEXT_PUBLIC_GA4_ID || "",
+  gtm: process.env.NEXT_PUBLIC_GTM_ID || "",
+  publisher: process.env.NEXT_PUBLIC_AD_PUBLISHER || "",
+  slots: {
+    article: process.env.NEXT_PUBLIC_AD_ARTICLE,
+    result: process.env.NEXT_PUBLIC_AD_RESULT,
+    sidebar: process.env.NEXT_PUBLIC_AD_SIDEBAR,
+    footer: process.env.NEXT_PUBLIC_AD_FOOTER,
+  },
+};

@@ -1,0 +1,294 @@
+import {
+  CalculatorContents,
+  CalculatorMethod,
+} from "@/components/calculator-method";
+import { notFound } from "next/navigation";
+import { BookOpen } from "lucide-react";
+import { tools, categories, activeCategories, findTool, type Category } from "@/lib/registry";
+import { paths, isGuide, articlePath } from "@/lib/routes";
+import { articles, guideSlugs } from "@/lib/articles";
+import { brand } from "@/lib/config";
+import { metadata } from "@/lib/seo";
+import { calcGuides } from "@/lib/calc-guides";
+import { docPresets } from "@/lib/doc-presets";
+import { Directory } from "@/components/directory";
+import { Calculator } from "@/components/calculator";
+import { DocumentEditor } from "@/components/document-editor";
+import { ReferenceChart } from "@/components/reference-chart";
+import { FormulaBody } from "@/components/formula-guide";
+import { chartById } from "@/lib/charts";
+import { formulaById } from "@/lib/formulas";
+import { plannerById } from "@/lib/planners";
+import { PlannerView } from "@/components/planners";
+import { ToolIcon } from "@/components/icons";
+import { Crumbs, FAQ, JsonData } from "@/components/shared";
+import { DataActions, Ad } from "@/components/privacy";
+import { RelatedLink } from "@/components/related";
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return paths
+    .filter((p) => p !== "/")
+    .map((p) => ({ path: p.split("/").filter(Boolean) }));
+}
+type Props = { params: Promise<{ path: string[] }> };
+function resolve(parts: string[]) {
+  const path = "/" + parts.join("/"),
+    key = parts.at(-1)!,
+    tool = tools.find((t) => t.path === path),
+    category = parts.length === 1 ? activeCategories[key as Category] : undefined,
+    article = articlePath(key) === path ? articles[key] : undefined;
+  const title =
+      tool?.name ||
+      category?.name ||
+      article?.title ||
+      (key === "tools" ? "All Tools" : "Resources"),
+    description =
+      tool?.description ||
+      category?.description ||
+      article?.intro ||
+      (key === "tools"
+        ? "Search all " +
+          tools.length +
+          " free calculators, document generators and editable trade templates."
+        : "Practical guides to measuring jobs, pricing work and preparing customer documents.");
+  return { path, key, tool, category, article, title, description };
+}
+export async function generateMetadata({ params }: Props) {
+  const r = resolve((await params).path);
+  return metadata(
+    r.tool?.seoTitle || r.title,
+    r.tool?.seoDescription || r.description,
+    r.path + "/",
+  );
+}
+export default async function Page({ params }: Props) {
+  const parts = (await params).path,
+    { path, key, tool, category, article, title, description } = resolve(parts);
+  if (!paths.includes(path + "/")) notFound();
+  const parent: [string, string][] = tool
+    ? [[categories[tool.category].name, "/" + tool.category + "/"]]
+    : isGuide(key)
+      ? [["Resources", "/resources/"]]
+      : [];
+  const guide = calcGuides[key],
+    doc = docPresets[key],
+    chart = chartById[key],
+    formula = formulaById[key],
+    planner = plannerById[key];
+  const sidebarTools = tool
+    ? [
+        ...new Set([
+          ...tool.related,
+          ...(tool.category === "document-generators"
+            ? ["construction-estimate-template", "change-order-template"]
+            : []),
+        ]),
+      ].flatMap((s) => findTool(s) ?? [])
+    : [];
+  return (
+    <div className="wrap inner-page">
+      <Crumbs items={[...parent, [title, path + "/"]]} />
+      <header className="page-title">
+        {(tool || category) && (
+          <span className="square-icon">
+            <ToolIcon name={tool?.icon || key} size={23} />
+          </span>
+        )}
+        <h1>{title}</h1>
+        <p>{doc?.intro || description}</p>
+      </header>
+      {(category || key === "tools") && (
+        <>
+          <Directory category={category ? key : undefined} />
+          <section className="more-links">
+            <h2>Explore the toolkit</h2>
+            <div className="btn-row">
+              {Object.entries(activeCategories)
+                .filter(([s]) => s !== key)
+                .map(([s, c]) => (
+                  <a key={s} className="btn small" href={"/" + s + "/"}>
+                    {c.name}
+                  </a>
+                ))}
+            </div>
+          </section>
+        </>
+      )}
+      {key === "resources" && (
+        <div className="tool-grid">
+          {guideSlugs.map((s) => (
+            <a key={s} className="tool-card" href={articlePath(s) + "/"}>
+              <span className="square-icon">
+                <BookOpen size={20} />
+              </span>
+              <div>
+                <h2>{articles[s].title}</h2>
+                <p>{articles[s].intro}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+      {article && (
+        <article className="prose">
+          {article.sections.map((s) => (
+            <section key={s.heading}>
+              <h2>{s.heading}</h2>
+              <p>{s.body}</p>
+            </section>
+          ))}
+          {key === "privacy-policy" && <DataActions />}
+          {key === "contact" &&
+            (brand.contact ? (
+              <a className="btn" href={"mailto:" + brand.contact}>
+                Email {brand.contact}
+              </a>
+            ) : (
+              <p>
+                The operator’s contact address will be added before public
+                launch.
+              </p>
+            ))}
+          <h2>Related pages</h2>
+          <div className="btn-row">
+            {article.related.map((url) => {
+              const k = url.split("/").filter(Boolean).at(-1)!;
+              return (
+                <a
+                  className="btn small"
+                  key={url}
+                  href={url.replace(/\/?$/, "/")}
+                >
+                  {findTool(k)?.name ||
+                    articles[k]?.title ||
+                    categories[k as Category]?.name ||
+                    k.replaceAll("-", " ")}
+                </a>
+              );
+            })}
+          </div>
+        </article>
+      )}
+      {tool && (
+        <>
+          <JsonData
+            data={{
+              "@context": "https://schema.org",
+              "@type": chart || formula ? "WebPage" : "WebApplication",
+              name: tool.name,
+              url: brand.origin + tool.path + "/",
+              ...(chart || formula
+                ? {}
+                : {
+                    applicationCategory: "BusinessApplication",
+                    operatingSystem: "Any with a web browser",
+                    offers: {
+                      "@type": "Offer",
+                      price: "0",
+                      priceCurrency: "USD",
+                    },
+                  }),
+              description: tool.description,
+            }}
+          />
+          {guide ? (
+            <>
+              <CalculatorContents />
+              <Calculator tool={tool} />
+            </>
+          ) : chart ? (
+            <>
+              <section className="scope-box" aria-label="Scope of this chart">
+                <h2>Scope and limits</h2>
+                <dl>
+                  <dt>Region</dt>
+                  <dd>{chart.scope.region}</dd>
+                  <dt>Standard</dt>
+                  <dd>{chart.scope.standard}</dd>
+                  <dt>Edition</dt>
+                  <dd>{chart.scope.edition}</dd>
+                  <dt>Limits</dt>
+                  <dd>{chart.scope.limits}</dd>
+                </dl>
+              </section>
+              <ReferenceChart chart={chart} />
+            </>
+          ) : planner ? (
+            <PlannerView id={key} />
+          ) : formula ? null : (
+            <DocumentEditor slug={key} preset={doc} />
+          )}
+          <Ad place="result" />
+          <div className="article-layout">
+            <article className="prose">
+              {guide ? (
+                <CalculatorMethod slug={key} />
+              ) : chart ? (
+                <>
+                  <p>{chart.intro}</p>
+                  <h2>How to use this chart</h2>
+                  <ol>
+                    {chart.howTo.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ol>
+                  <h2 id="sources">References</h2>
+                  <ul className="calc-sources">
+                    {chart.sources.map((s) => (
+                      <li key={s.url}>
+                        <a href={s.url}>{s.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : formula ? (
+                <>
+                  <p>{formula.intro}</p>
+                  <FormulaBody f={formula} />
+                </>
+              ) : planner ? (
+                <p>{planner.description}</p>
+              ) : (
+                <>
+                  <h2>How to create your {doc.title.toLowerCase()}</h2>
+                  <ol>
+                    {doc.steps.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ol>
+                  <h2>Example use case</h2>
+                  <p>{doc.example}</p>
+                  <h2>Who uses this document?</h2>
+                  <p>{doc.audience}</p>
+                </>
+              )}
+              {!guide && <Ad place="article" />}
+              <div id="questions">
+                <FAQ
+                  entries={
+                    (guide || chart || formula || doc || { faq: [] }).faq
+                  }
+                />
+              </div>
+            </article>
+            <aside className="related-panel" id="related">
+              <h2>Related tools</h2>
+              {sidebarTools.map((t) => (
+                <RelatedLink
+                  key={t.slug}
+                  name={t.name}
+                  path={t.path + "/"}
+                  slug={t.slug}
+                />
+              ))}
+              <a className="view-link" href={"/" + tool.category + "/"}>
+                Browse {categories[tool.category].short.toLowerCase()}
+              </a>
+              <Ad place="sidebar" />
+            </aside>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,30 @@
+# LocalBizCalc roadmap progress
+
+Compared with the user-provided `TradeKit-500-tool-roadmap.csv` by matching proposed URL slugs with the registry. "Implemented" means a route exists in the local production export and passes project checks; deployment status is separate. Candidate rows are not published automatically.
+
+| Resource | Implemented | Roadmap rows |
+| --- | ---: | ---: |
+| Calculator | 67 | 300 |
+| Document generator | 20 | 20 |
+| Chart | 10 | 80 |
+| Formula guide | 20 | 50 |
+| Template | 20 | 50 |
+
+The export has 137 tools and 158 canonical pages. Of the 363 roadmap rows without their own slug, four are covered by existing calculators as described below. The other 359 candidates remain under implementation or review and have no sitemap entry.
+
+## Latest completed groups
+
+- Five business calculators: cleaning cost, annual employee cost, actual job costing, overhead allocation and overtime pay.
+- Ten editable document generators: credit note, expense report, material list, payment request, timesheet, delivery note, packing slip, job completion certificate, progress report and project schedule. The last five show quantities without prices in the editor and PDFs.
+- Seven interactive conversion calculators: angle, length, mass, pressure, speed, flow rate and temperature.
+- Ten NIST-sourced conversion charts, with searchable tables and CSV download.
+- Twenty formula guides, ten for business calculations and ten for construction quantities. Their displayed equations come from the matching calculator methods.
+- Ten additional trade estimate templates for carpentry, concrete, decking, drywall, electrical, fencing, masonry, pressure washing, siding and tile. Each opens as an editable example with its own scope, assumptions, line items and exclusions.
+
+The remaining candidates are not registered until their calculations or reference data, supporting content and tests are complete. The live production host must be checked after deployment; local HTTP checks do not establish a live deployment status.
+
+## Phase 1 overlap
+
+Two phase 1 names are served by existing calculators instead of duplicate URLs: **Deck Board Calculator** by `/decking-calculator/` (board rows, stock lengths, waste and board cost), and **Paint Cost Calculator** by `/paint-calculator/` (paintable area, volume and estimated paint cost). Both canonical pages remain in the sitemap.
+
+Two phase 2 names use existing calculators: **Construction Labor Cost Calculator** is covered by `/labor-cost-calculator/` (wages, overtime and burden), and **Contractor Hourly Rate Calculator** by `/hourly-rate-calculator/` (annual costs and billable hours). Their duplicate proposed slugs are excluded from the sitemap.
