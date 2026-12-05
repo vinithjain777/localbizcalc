@@ -19,6 +19,7 @@ import * as electrical from "./packs/electrical";
 import * as hvac from "./packs/hvac";
 import * as workshopa from "./packs/workshopa";
 import * as workshopb from "./packs/workshopb";
+import * as searchVolume from "./packs/search-volume";
 
 const packs = [
   masonry,
@@ -37,6 +38,7 @@ const packs = [
   hvac,
   workshopa,
   workshopb,
+  searchVolume,
 ];
 export const extras: ExtraCalc[] = [
   gravel,
