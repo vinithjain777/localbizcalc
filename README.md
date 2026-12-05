@@ -23,7 +23,7 @@ npm start
 
 The build type-checks the application and generates `out/`. The start command serves that export on port 3000. Publish the **contents of out** at the domain root on a static host that permits your intended commercial use. Preserve directory index handling, the `_next/` assets, fonts, social image, sitemap and robots file. Configure missing routes to return `404.html` with HTTP 404. An SPA fallback to the homepage would give incorrect status codes and metadata. No server functions or runtime credentials are required.
 
-For Hostinger, choose this directory as the project root, use `npm ci && npm run build` as the build command and `out` as the publish directory. If uploading manually, upload the **contents** of `out/` to the domain root. Rebuild after changing the canonical domain or other build-time settings.
+For Hostinger's **Advanced → Git** integration, deploy the `hostinger-static` branch into `public_html`. That branch contains the built `index.html`, sitemap, page directories and `_next` assets at its root. The `main` branch contains Next.js source and cannot be served directly by this Git integration. Hostinger's Node.js web app flow is a separate option: use `main`, `npm ci && npm run build`, and `out` as the static output directory when that flow offers build settings. For a manual upload, upload the **contents** of `out/` to `public_html`. Rebuild and refresh the static branch after source or build-time configuration changes.
 
 ## Included tools
 
