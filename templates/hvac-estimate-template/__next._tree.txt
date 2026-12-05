@@ -1,5 +1,6 @@
-:HL["/_next/static/css/bbec42b37e686163.css","style"]
+:HL["/_next/static/css/20dbfdda4d925a5b.css","style"]
 :HL["/_next/static/css/326aff68041ece7b.css","style"]
+:HL["/localbizcalc-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"path","t":"c","k":"templates/hvac-estimate-template","s":["_not-found","_global-error","fonts","icon.svg","robots.txt","sitemap.xml","social.png"]},"h":65632,"c":"$Q2"}]]
-0:{"b":"BXbgRGxFSZ_w9tf4B0s4g","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"k1A8DW6M1nVcPyOijK0IX","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
