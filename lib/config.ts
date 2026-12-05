@@ -5,7 +5,7 @@ export const brand = {
     "https://localbizcalc.com"
   ).replace(/\/$/, ""),
   primary: process.env.NEXT_PUBLIC_PRIMARY_COLOR || "#2563EB",
-  logo: process.env.NEXT_PUBLIC_LOGO_PATH || "",
+  logo: process.env.NEXT_PUBLIC_LOGO_PATH || "/localbizcalc-logo.png",
   contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   ga: process.env.NEXT_PUBLIC_GA4_ID || "",
   gtm: process.env.NEXT_PUBLIC_GTM_ID || "",

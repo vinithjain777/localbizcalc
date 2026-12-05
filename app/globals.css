@@ -114,6 +114,18 @@ p {
   height: 35px;
   object-fit: contain;
 }
+.brand-logo-frame {
+  display: block;
+  width: 205px;
+  height: 44px;
+  overflow: hidden;
+}
+.brand-logo {
+  display: block;
+  width: 205px;
+  height: auto;
+  transform: translateY(-14px);
+}
 .nav {
   margin-left: auto;
   display: flex;
@@ -697,6 +709,14 @@ footer {
 .footer-grid .mark {
   width: 30px;
   height: 30px;
+}
+.footer-grid .brand-logo-frame {
+  width: 180px;
+  height: 39px;
+}
+.footer-grid .brand-logo {
+  width: 180px;
+  transform: translateY(-12px);
 }
 .footer-title {
   font-weight: 650;
@@ -1339,8 +1359,19 @@ legend {
   }
 }
 @media (max-width: 470px) {
+  .nav-inner {
+    gap: 8px;
+  }
   .brand {
     font-size: 1.35rem;
+  }
+  .site-head .brand-logo-frame {
+    width: 155px;
+    height: 34px;
+  }
+  .site-head .brand-logo {
+    width: 155px;
+    transform: translateY(-10px);
   }
   .hero-kicker {
     font-size: 0.66rem;

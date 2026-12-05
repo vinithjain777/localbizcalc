@@ -3,7 +3,9 @@ export function Mark() {
   return (
     <span className="brand">
       {brand.logo ? (
-        <img className="mark" src={brand.logo} alt="" />
+        <span className="brand-logo-frame">
+          <img className="brand-logo" src={brand.logo} alt={brand.name} width={2172} height={724} />
+        </span>
       ) : (
         <svg
           className="mark"
@@ -17,7 +19,7 @@ export function Mark() {
           <path d="m7 26 5-2.7 8 4.3 8-4.3 5 2.7-13 7-13-7Z" fill="white" />
         </svg>
       )}
-      {brand.name}
+      {!brand.logo && brand.name}
     </span>
   );
 }
