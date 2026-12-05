@@ -11,6 +11,7 @@ test("dew point agrees in Celsius and Fahrenheit and handles saturation", () => 
   close(line("dew-point", inputs("dew-point", { humidity: "100" }), "Dew point Celsius"), 20);
   assert.throws(() => calculate("dew-point", inputs("dew-point", { humidity: "0" })), /greater|minimum/i);
   assert.throws(() => calculate("dew-point", inputs("dew-point", { temperature: "70" })), /between/i);
+  assert.throws(() => calculate("dew-point", inputs("dew-point", { temperature: "-40", humidity: "10" })), /below.*range/i);
 });
 
 test("gear ratio uses driven over driver tooth count", () => {

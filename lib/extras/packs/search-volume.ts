@@ -77,6 +77,7 @@ const dew: ExtraCalc = {
     const t = toC(c.num("temperature"), c.v.unit);
     if (t < -45 || t > 60) throw Error("Air temperature: use a value between −45 and 60 °C (−49 and 140 °F).");
     const rh = c.num("humidity"), dp = dewPoint(t, rh);
+    if (dp < -45) throw Error("These conditions put dew point below −45 °C, outside this approximation's stated range.");
     const pressure = saturationPressure(t) * rh / 100;
     c.main("Dew point", fromC(dp, c.v.unit), c.v.unit);
     c.line("Dew point Celsius", dp, "°C");
