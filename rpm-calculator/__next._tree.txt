@@ -3,4 +3,4 @@
 :HL["/localbizcalc-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"path","t":"c","k":"rpm-calculator","s":["_not-found","_global-error","fonts","icon.svg","robots.txt","sitemap.xml","social.png"]},"h":65632,"c":"$Q2"}]]
-0:{"b":"G9zay0Te7AsqW-xp5iDhj","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"rw7heJyE8z_z9fVM5RcYU","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
