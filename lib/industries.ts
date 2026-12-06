@@ -14,7 +14,7 @@ export const industries: Record<string, Industry> = {
   fencing: { name: "Fencing", description: "Plan fence runs, posts and materials and prepare a fencing estimate.", slugs: ["fence-calculator", "fence-post-count-formula", "concrete-calculator", "fencing-estimate-template", "material-cost-calculator"] },
   cleaning: { name: "Cleaning", description: "Estimate cleaning visits, floor area and job labor, then prepare a customer quote.", slugs: ["cleaning-cost-calculator", "square-footage-calculator", "cost-per-square-foot-calculator", "labor-cost-calculator", "cleaning-estimate-template", "quotation-generator"] },
   construction: { name: "General Construction", description: "Estimate common job materials, project costs and construction documents.", slugs: ["drywall-calculator", "concrete-calculator", "material-cost-calculator", "project-cost-calculator", "labor-cost-calculator", "construction-estimate-template", "estimate-generator"] },
-  business: { name: "Small Business Management", description: "Plan job pricing, overhead and profit and prepare invoices and estimates.", slugs: ["markup-calculator", "profit-margin-calculator", "overhead-calculator", "job-costing-calculator", "hourly-rate-calculator", "invoice-generator", "estimate-generator", "break-even-formula"] },
+  business: { name: "Small Business Management", description: "Plan job pricing, overhead and profit and prepare invoices and estimates.", slugs: ["markup-calculator", "profit-margin-calculator", "overhead-calculator", "job-costing-calculator", "labor-burden-calculator", "hourly-rate-calculator", "invoice-generator", "estimate-generator", "break-even-formula"] },
 };
 export function industryTools(industry: Industry) {
   return industry.slugs.map((slug) => {

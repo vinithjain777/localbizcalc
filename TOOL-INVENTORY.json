@@ -1546,6 +1546,27 @@
       ]
     },
     {
+      "name": "Labor Burden Calculator",
+      "category": "business-calculators",
+      "url": "/labor-burden-calculator/",
+      "keyword": "labor burden calculator",
+      "method": "Add employer taxes, insurance, benefits and other costs for burden. Divide burden by gross wages for the burden rate; add wages and divide by productive hours for cost per productive hour.",
+      "references": [
+        {
+          "title": "U.S. Bureau of Labor Statistics: employer compensation concepts",
+          "url": "https://www.bls.gov/opub/hom/ecec/concepts.htm"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "labor-cost-calculator",
+        "employee-cost-calculator",
+        "hourly-rate-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
       "name": "Cleaning Cost Calculator",
       "category": "business-calculators",
       "url": "/cleaning-cost-calculator/",

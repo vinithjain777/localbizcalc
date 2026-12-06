@@ -4,6 +4,19 @@ import { calculate, convert } from "../lib/calculators";
 import { extraCovers } from "../lib/extras";
 import { close, inputs, line } from "./helpers";
 
+test("labor burden separates employer costs and productive hours", () => {
+  const d = inputs("labor-burden");
+  close(line("labor-burden", d, "Total employer burden"), 10000);
+  close(line("labor-burden", d, "Burden rate"), 20);
+  close(line("labor-burden", d, "Total loaded labor cost"), 60000);
+  close(line("labor-burden", d, "Cost per productive hour"), 60000 / 1800);
+  const zero = inputs("labor-burden", { taxes: "0", insurance: "0", benefits: "0" });
+  close(line("labor-burden", zero, "Burden rate"), 0);
+  assert.throws(() => calculate("labor-burden", inputs("labor-burden", { wages: "0" })), /greater|minimum/i);
+  assert.throws(() => calculate("labor-burden", inputs("labor-burden", { hours: "0" })), /greater|minimum/i);
+  assert.throws(() => calculate("labor-burden", inputs("labor-burden", { taxes: "-1" })), /minimum|greater/i);
+});
+
 test("cleaning cost counts area and each visit's extras once", () => {
   close(line("cleaning-cost", inputs("cleaning-cost"), "Cost per visit"), 179);
   close(line("cleaning-cost", inputs("cleaning-cost"), "Total for all visits"), 537);
