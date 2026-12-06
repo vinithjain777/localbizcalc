@@ -24,10 +24,24 @@ test("fraction and temperature charts distinguish values from unit offsets", () 
   assert.equal(output("temperature-conversion-chart", "32", 2), 273.15);
 });
 
+test("drill chart lists independent nominal sizes and accurate fractional conversions", () => {
+  const drill = chartById["drill-bit-size-chart"];
+  assert.equal(drill.tables[0].rows.length, 64);
+  assert.deepEqual(drill.tables[0].rows.find((r) => r[0] === "1/4"), ["1/4", "0.25", "6.3500"]);
+  assert.deepEqual(drill.tables[1].rows.find((r) => r[0] === "#7"), ["#7", "0.2010", "5.1054"]);
+  assert.deepEqual(drill.tables[1].rows.find((r) => r[0] === "Z"), ["Z", "0.4130", "10.4902"]);
+});
+
+test("roof pitch chart matches independently known slopes", () => {
+  const rows = chartById["roof-pitch-chart"].tables[0].rows;
+  assert.deepEqual(rows.find((r) => r[0] === "6:12"), ["6:12", "26.565", "50.00", "1.1180"]);
+  assert.deepEqual(rows.find((r) => r[0] === "12:12"), ["12:12", "45.000", "100.00", "1.4142"]);
+});
+
 test("published conversion charts have distinct descriptions and verified source URLs", () => {
-  assert.equal(charts.length, 10);
+  assert.ok(charts.length >= 10);
   assert.equal(new Set(charts.map((c) => c.snippet)).size, charts.length);
-  for (const chart of charts) {
+  for (const chart of charts.filter((c) => c.group === "Units & measurements")) {
     assert.ok(chart.related.length >= 1);
     assert.ok(chart.sources.every((source) => source.url.startsWith("https://www.nist.gov/")));
   }

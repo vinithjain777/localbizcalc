@@ -20,6 +20,7 @@ import * as hvac from "./packs/hvac";
 import * as workshopa from "./packs/workshopa";
 import * as workshopb from "./packs/workshopb";
 import * as searchVolume from "./packs/search-volume";
+import * as grassSeed from "./packs/grass-seed";
 
 const packs = [
   masonry,
@@ -39,6 +40,7 @@ const packs = [
   workshopa,
   workshopb,
   searchVolume,
+  grassSeed,
 ];
 export const extras: ExtraCalc[] = [
   gravel,

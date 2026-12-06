@@ -1227,6 +1227,27 @@
       ]
     },
     {
+      "name": "Grass Seed Calculator",
+      "category": "construction-calculators",
+      "url": "/grass-seed-calculator/",
+      "keyword": "grass seed calculator",
+      "method": "Multiply the measured area by the product's seed weight per unit area. Apply any extra allowance, divide by net bag weight and round up. Multiply whole bags by the bag price.",
+      "references": [
+        {
+          "title": "Penn State Extension: Lawn establishment and seeding rates",
+          "url": "https://extension.psu.edu/lawn-establishment"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "sod-calculator",
+        "square-footage-calculator",
+        "topsoil-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
       "name": "Markup Calculator",
       "category": "business-calculators",
       "url": "/markup-calculator/",
@@ -2432,6 +2453,37 @@
       "related": [
         "paint-calculator",
         "concrete-calculator"
+      ]
+    },
+    {
+      "name": "Drill Bit Size Chart",
+      "category": "reference-charts",
+      "url": "/charts/drill-bit-size-chart/",
+      "keyword": "drill bit size chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "inches-to-millimeters-chart",
+        "fraction-to-decimal-chart",
+        "length-conversion-calculator"
+      ]
+    },
+    {
+      "name": "Roof Pitch Chart",
+      "category": "reference-charts",
+      "url": "/charts/roof-pitch-chart/",
+      "keyword": "roof pitch chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "roof-pitch-calculator",
+        "roofing-calculator",
+        "roof-pitch-formula",
+        "roof-area-formula"
       ]
     },
     {
