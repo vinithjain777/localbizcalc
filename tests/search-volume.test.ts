@@ -76,3 +76,13 @@ test("slope uses horizontal run and keeps signed rises in metric units", () => {
   assert.throws(() => calculate("slope", inputs("slope", { run: "0" })), /greater|minimum/i);
   assert.equal(line("slope", inputs("slope", { rise: "0" }), "Slope grade"), 0);
 });
+
+test("linear interpolation handles reversed points, endpoints, negative values and invalid ranges", () => {
+  close(line("linear-interpolation", inputs("linear-interpolation"), "Interpolated value"), 18);
+  const reversed = inputs("linear-interpolation", { x1: "10", y1: "30", x2: "0", y2: "10", x: "4" });
+  close(line("linear-interpolation", reversed, "Interpolated value"), 18);
+  close(line("linear-interpolation", inputs("linear-interpolation", { x: "10" }), "Interpolated value"), 30);
+  close(line("linear-interpolation", inputs("linear-interpolation", { x1: "-10", y1: "-20", x2: "10", y2: "20", x: "-5" }), "Interpolated value"), -10);
+  assert.throws(() => calculate("linear-interpolation", inputs("linear-interpolation", { x2: "0" })), /different/);
+  assert.throws(() => calculate("linear-interpolation", inputs("linear-interpolation", { x: "11" })), /between/);
+});

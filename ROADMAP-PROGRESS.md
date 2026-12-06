@@ -4,18 +4,19 @@ Compared with the user-provided `TradeKit-500-tool-roadmap.csv` by matching prop
 
 | Resource | Implemented | Roadmap rows |
 | --- | ---: | ---: |
-| Calculator | 74 | 300 |
+| Calculator | 75 | 300 |
 | Document generator | 20 | 20 |
 | Chart | 10 | 80 |
 | Formula guide | 20 | 50 |
 | Template | 20 | 50 |
 
-The export has 144 tools and 165 canonical pages. Of the 356 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 337 candidates remain under implementation or review and have no sitemap entry.
+The export has 145 tools and 180 canonical pages, including 13 industry directories and their index. Of the 355 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 336 candidates remain under implementation or review and have no sitemap entry.
 
-The supplied CSV records positive estimated monthly search volume for 128 unpublished rows. Nineteen of those rows are already covered by canonical calculators, leaving 109 distinct positive-volume resources to build. Another 228 unpublished rows have blank volume estimates, not measured zero volume; they are excluded from the current volume-prioritized queue until evidence is available.
+The supplied CSV records positive estimated monthly search volume for 127 unpublished rows. Nineteen of those rows are already covered by canonical calculators, leaving 108 distinct positive-volume resources to build. Another 228 unpublished rows have blank volume estimates, not measured zero volume; they remain subject to the user's priority list and review.
 
 ## Latest completed groups
 
+- Linear interpolation calculator with range validation, independently checked examples and NIST methodology reference.
 - Seven positive-volume calculators: dew point, gear ratio, electricity cost, RPM, watts to amps, voltage divider and slope. Each has a tested formula, input validation, static methodology and a unique indexable route.
 - Five business calculators: cleaning cost, annual employee cost, actual job costing, overhead allocation and overtime pay.
 - Ten editable document generators: credit note, expense report, material list, payment request, timesheet, delivery note, packing slip, job completion certificate, progress report and project schedule. The last five show quantities without prices in the editor and PDFs.

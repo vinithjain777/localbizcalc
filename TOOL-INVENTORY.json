@@ -1207,6 +1207,26 @@
       ]
     },
     {
+      "name": "Linear Interpolation Calculator",
+      "category": "construction-calculators",
+      "url": "/linear-interpolation-calculator/",
+      "keyword": "linear interpolation calculator",
+      "method": "Divide the difference between the target input and the first input by the difference between the two inputs. Multiply that fraction by the change in output and add the first output.",
+      "references": [
+        {
+          "title": "NIST: linear interpolation",
+          "url": "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch3/lin_inte.pdf"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "slope-calculator",
+        "square-footage-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
       "name": "Markup Calculator",
       "category": "business-calculators",
       "url": "/markup-calculator/",

@@ -81,6 +81,22 @@ test("concrete slab combines concrete, bags and sub-base", () => {
   assert.throws(() => calculate("concrete-slab", inputs("concrete-slab", { yield: "0" })));
 });
 
+test("concrete slab prices independently measured slab and sub-base plus delivery", () => {
+  // 10 × 9 ft, 6 in concrete: 45 ft³. A 2 in base is 15 ft³.
+  // At 0% allowance, $108/yd³ concrete, $54/yd³ base and $25 delivery:
+  // $180 + $30 + $25 = $235. These amounts use exact whole-dollar rates.
+  const d = inputs("concrete-slab", { waste: "0", baseDepth: "2", yardPrice: "108", basePrice: "54", delivery: "25" }, {
+    areas: [{ length: "10", width: "9", depth: "6" }],
+  });
+  close(line("concrete-slab", d, "Cubic feet"), 45);
+  close(line("concrete-slab", d, "Sub-base gravel"), 15 / 27);
+  close(total("concrete-slab", d), 235);
+  const metric = inputs("concrete-slab", { waste: "0", baseDepth: "2", yardPrice: "108", basePrice: "54", delivery: "25" }, {
+    areas: [{ length: "10", width: "9", depth: "6" }],
+  }, "Metric");
+  close(total("concrete-slab", metric), 235);
+});
+
 test("cement splits the dry volume by ratio and rounds bags up", () => {
   const dry = 200 * (4 / 12) * 1.1 * 1.54;
   const d = defaults("cement");

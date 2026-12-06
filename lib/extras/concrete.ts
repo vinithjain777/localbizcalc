@@ -167,7 +167,8 @@ export const concreteSlab: ExtraCalc = {
     equations: [
       ["Slab volume", tex`V=\sum_i n_i\,A_i\,\frac{t_i}{12}`],
       ["Order volume and cubic yards", tex`V_o=V(1+w),\qquad Y=\frac{V_o}{27}`],
-      ["Bags and cost", tex`N=\left\lceil\frac{V_o}{y}\right\rceil,\qquad C=Yp_y\ \text{or}\ Np_b`],
+      ["Bags and concrete cost", tex`N=\left\lceil\frac{V_o}{y}\right\rceil,\qquad C_c=Yp_y\ \text{or}\ Np_b`],
+      ["Optional sub-base and total cost", tex`Y_b=\frac{(1+w)\sum_i n_i A_i\,d_b/12}{27},\qquad C=C_c+Y_bp_{base}+F`],
     ],
     variables: [
       ["A_i", "Plan area of shape i in square feet."],
@@ -177,6 +178,11 @@ export const concreteSlab: ExtraCalc = {
       ["Y", "Order volume in cubic yards."],
       ["y", "Volume of concrete one bag yields, in cubic feet."],
       ["p_y,p_b", "Ready-mix price per cubic yard and price per bag."],
+      ["d_b", "Optional sub-base thickness in inches, applied to all slab areas."],
+      ["Y_b", "Sub-base volume in cubic yards including the same allowance; zero when excluded."],
+      ["p_{base}", "Sub-base gravel price per cubic yard."],
+      ["C_c", "Selected concrete cost in dollars, before gravel and delivery."],
+      ["F", "One-time delivery or short-load charge in dollars."],
       wasteVar,
       ceilVar,
       costVar,
