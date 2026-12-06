@@ -24,6 +24,8 @@ import { ToolIcon } from "@/components/icons";
 import { Crumbs, FAQ, JsonData } from "@/components/shared";
 import { DataActions, Ad } from "@/components/privacy";
 import { RelatedLink } from "@/components/related";
+import { industries, industryTools } from "@/lib/industries";
+import { ToolCard } from "@/components/directory";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return paths
@@ -36,13 +38,18 @@ function resolve(parts: string[]) {
     key = parts.at(-1)!,
     tool = tools.find((t) => t.path === path),
     category = parts.length === 1 ? activeCategories[key as Category] : undefined,
-    article = articlePath(key) === path ? articles[key] : undefined;
+    article = articlePath(key) === path ? articles[key] : undefined,
+    industry = parts.length === 2 && parts[0] === "industries" ? industries[key] : undefined,
+    industryIndex = path === "/industries";
   const title =
+      (industry ? industry.name + " Tools" : industryIndex ? "Tools by Industry" : undefined) ||
       tool?.name ||
       category?.name ||
       article?.title ||
       (key === "tools" ? "All Tools" : "Resources"),
     description =
+      industry?.description ||
+      (industryIndex ? "Browse free calculators, templates and reference resources for construction trades and small businesses." : undefined) ||
       tool?.description ||
       category?.description ||
       article?.intro ||
@@ -51,7 +58,7 @@ function resolve(parts: string[]) {
           tools.length +
           " free calculators, document generators and editable trade templates."
         : "Practical guides to measuring jobs, pricing work and preparing customer documents.");
-  return { path, key, tool, category, article, title, description };
+  return { path, key, tool, category, article, industry, industryIndex, title, description };
 }
 export async function generateMetadata({ params }: Props) {
   const r = resolve((await params).path);
@@ -63,10 +70,12 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Page({ params }: Props) {
   const parts = (await params).path,
-    { path, key, tool, category, article, title, description } = resolve(parts);
+    { path, key, tool, category, article, industry, industryIndex, title, description } = resolve(parts);
   if (!paths.includes(path + "/")) notFound();
   const parent: [string, string][] = tool
     ? [[categories[tool.category].name, "/" + tool.category + "/"]]
+    : industry
+      ? [["Tools by industry", "/industries/"]]
     : isGuide(key)
       ? [["Resources", "/resources/"]]
       : [];
@@ -97,6 +106,22 @@ export default async function Page({ params }: Props) {
         <h1>{title}</h1>
         <p>{doc?.intro || description}</p>
       </header>
+      {industryIndex && (
+        <section className="tool-grid" aria-label="Industries">
+          {Object.entries(industries).map(([slug, item]) => (
+            <a key={slug} className="tool-card" href={"/industries/" + slug + "/"}>
+              <div><h2>{item.name}</h2><p>{item.description}</p></div>
+            </a>
+          ))}
+        </section>
+      )}
+      {industry && (
+        <section aria-label={industry.name + " resources"}>
+          <h2>Calculators, documents and references</h2>
+          <p>{industry.description} Review each tool's assumptions and use measurements and prices from your project.</p>
+          <div className="tool-grid">{industryTools(industry).map((item) => <ToolCard key={item.slug} tool={item} />)}</div>
+        </section>
+      )}
       {(category || key === "tools") && (
         <>
           <Directory category={category ? key : undefined} />

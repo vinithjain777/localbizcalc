@@ -17,3 +17,7 @@ export const brand = {
     footer: process.env.NEXT_PUBLIC_AD_FOOTER,
   },
 };
+
+// Advertising is deliberately disabled for the current development phase.
+// A future release must explicitly change this switch before slots can load.
+export const advertisingEnabled = false;

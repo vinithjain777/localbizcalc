@@ -99,6 +99,7 @@ export function Footer() {
           <div>
             {[
               ["About", "about"],
+              ["Industries", "industries"],
               ["Contact", "contact"],
               ["Privacy", "privacy-policy"],
               ["Terms", "terms-of-use"],

@@ -61,6 +61,7 @@ export function Header() {
           <a href="/document-generators/">Document generators</a>
           <a href="/templates/">Templates</a>
           <a href="/resources/">Resources</a>
+          <a href="/industries/">Industries</a>
         </nav>
         <a className="nav-all" href="/tools/">
           <Grid2X2 size={16} /> All tools

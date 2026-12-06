@@ -255,7 +255,7 @@ const squareFootage: ExtraCalc = {
     ],
     mistakes: [
       "Measuring a triangle's slanted side instead of its perpendicular height.",
-      "Entering a diameter where a radius is expected, which would quadruple a circle's area.",
+      "Entering a radius where the diameter is requested, which gives one quarter of the correct circle area.",
       "Forgetting to subtract openings or islands, so the net area is overstated.",
       "Mixing feet and inches in one input. Convert everything to the unit shown beside the field.",
     ],
@@ -308,10 +308,10 @@ const cubicFeet: ExtraCalc = {
         1,
       ),
     ],
-    tip: "For a partly filled tank or bin, leave the shape at its full size and reduce the fill percentage.",
+    tip: "Enter the percentage of total capacity occupied, not the percentage of tank height. The two differ for many shapes.",
   },
   help: {
-    fill: "Percentage of the full capacity that is occupied. Use 100 for the whole volume; the percentage scales every item equally.",
+    fill: "Percentage of full volume occupied, not liquid height. Use 100 for full capacity; the percentage scales every item equally.",
     shape: "Pick the solid that best matches the container or space. A cone has a flat circular base and comes to a point.",
     length: "Length of a box.",
     width: "Width of a box, measured at right angles to its length.",
@@ -426,7 +426,7 @@ const cubicFeet: ExtraCalc = {
       "Read the volume in cubic feet and the yard, meter, liter and gallon equivalents.",
     ],
     limits:
-      "The result is the geometric volume of ideal shapes. Tapered, domed or irregular containers, wall thickness and settled material will change the real capacity.",
+      "The result is the geometric volume of ideal shapes. Fill is a percentage of full volume, not liquid depth: these percentages differ for a sphere, cone or horizontal cylinder. Wall thickness and irregular containers change real capacity.",
     faq: [
       [
         "How many cubic feet are in a cubic yard?",
@@ -708,7 +708,7 @@ const linearFeet: ExtraCalc = {
     advanced: ["stock", "waste", "price"],
     secondary: "Stock pieces to buy",
     scope:
-      "Includes the length, the stock pieces after your allowance and the material price. Fasteners, trim, tax and labor are separate.",
+      "Stock count and cost are a length-based minimum: they assume usable offcuts and permit joins. Cutting layout, kerf and unjoinable pieces can require more stock. Fasteners, trim, tax and labor are separate.",
     measure:
       "Measure each run along its length. For coverage, use the exposed width of one board, not its full width including any overlap.",
   },
@@ -786,7 +786,7 @@ const linearFeet: ExtraCalc = {
         c.f(stock) +
         " ft (" +
         c.f(bought) +
-        " ft bought).",
+        " ft bought). This is a length-based minimum, not a cut plan; allow for unusable offcuts, kerf and any required splices.",
     );
     c.detail("Stock lengths", c.out("length", bought), c.unit("length"), c.num("price"));
     c.line("Linear feet", linear, "ft");
@@ -828,7 +828,7 @@ const linearFeet: ExtraCalc = {
       "Set the stock length, waste and price, then read the linear feet, pieces to buy and cost.",
     ],
     limits:
-      "Linear feet ignore thickness and width, so two products with the same length can differ in volume and price. Coverage conversions assume the exposed width is constant and do not include board overlap, gaps or cuts beyond your waste allowance.",
+      "Linear feet ignore thickness and width. The stock count is a length-based minimum, not a cut plan: unusable offcuts, saw kerf and pieces longer than stock may require more boards or splices. Coverage assumes constant exposed width and excludes gaps.",
     faq: [
       [
         "How do I convert square feet to linear feet?",
@@ -858,7 +858,7 @@ const linearFeet: ExtraCalc = {
       costVar,
     ],
     interpretation:
-      "The length lines show what the job needs, and the purchased length shows what you pay for after rounding up to whole boards. The difference is your offcut allowance.",
+      "The purchased length and cost are minimums based on aggregate length. Check an actual cut layout and whether joints are allowed before ordering; offcuts and saw kerf can increase the order.",
     referenceTitle: "Linear feet to cover 100 ft² with strips of a given width",
     referenceHeaders: ["Strip width", "Linear feet"],
     referenceRows: [

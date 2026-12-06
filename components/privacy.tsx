@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { brand } from "@/lib/config";
+import { advertisingEnabled, brand } from "@/lib/config";
 import { consent } from "@/lib/events";
 import { deleteDrafts } from "@/lib/storage";
 declare global {
@@ -11,7 +11,7 @@ declare global {
 const analytics = Boolean(
     /^G-[A-Z0-9]+$/.test(brand.ga) || /^GTM-[A-Z0-9]+$/.test(brand.gtm),
   ),
-  advertising = /^ca-pub-\d{16}$/.test(brand.publisher);
+  advertising = advertisingEnabled && /^ca-pub-\d{16}$/.test(brand.publisher);
 function script(id: string, url: string) {
   if (document.getElementById(id)) return;
   const el = document.createElement("script");
