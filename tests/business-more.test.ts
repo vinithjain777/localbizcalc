@@ -4,6 +4,27 @@ import { calculate, convert } from "../lib/calculators";
 import { extraCovers } from "../lib/extras";
 import { close, inputs, line } from "./helpers";
 
+test("service pricing uses margin on selling price", () => {
+  const d = inputs("service-pricing");
+  close(line("service-pricing", d, "Estimated service cost"), 150);
+  close(line("service-pricing", d, "Suggested service price"), 200);
+  close(line("service-pricing", d, "Gross profit"), 50);
+  close(line("service-pricing", inputs("service-pricing", { margin: "0" }), "Suggested service price"), 150);
+  assert.throws(() => calculate("service-pricing", inputs("service-pricing", { margin: "100" })), /maximum|less/i);
+});
+
+test("commercial cleaning bid uses labor hours and matching area units", () => {
+  const d = inputs("commercial-cleaning-bid");
+  close(line("commercial-cleaning-bid", d, "Labor hours per visit"), 4);
+  close(line("commercial-cleaning-bid", d, "Cost per visit"), 130);
+  close(line("commercial-cleaning-bid", d, "Bid per visit"), 162.5);
+  close(line("commercial-cleaning-bid", d, "Monthly bid"), 1950);
+  close(calculate("commercial-cleaning-bid", convert("commercial-cleaning-bid", d, "Metric")).amount, 1950);
+  assert.throws(() => calculate("commercial-cleaning-bid", inputs("commercial-cleaning-bid", { productivity: "0" })), /minimum|greater/i);
+  assert.throws(() => calculate("commercial-cleaning-bid", inputs("commercial-cleaning-bid", { margin: "100" })), /maximum|less/i);
+  assert.throws(() => calculate("commercial-cleaning-bid", inputs("commercial-cleaning-bid", { visits: "1.5" })), /whole number/i);
+});
+
 test("labor burden separates employer costs and productive hours", () => {
   const d = inputs("labor-burden");
   close(line("labor-burden", d, "Total employer burden"), 10000);

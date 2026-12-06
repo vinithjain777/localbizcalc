@@ -32,7 +32,7 @@ test("only reviewed roadmap resources enter the tool registry", () => {
   const roadmapSlugs = new Set(rows.slice(1).map((r) => r[slugIndex].replace(/\/$/, "").split("/").at(-1)));
   assert.equal(rows.length - 1, 500);
   assert.equal(roadmapSlugs.size, 500, "roadmap proposed URLs must be unique");
-  const explicitlyRequested = new Set(["labor-burden-calculator"]);
+  const explicitlyRequested = new Set(["labor-burden-calculator", "service-pricing-calculator", "commercial-cleaning-bid-calculator"]);
   for (const tool of tools) assert.ok(roadmapSlugs.has(tool.slug) || explicitlyRequested.has(tool.slug), "registered tool is absent from roadmap and explicit requests: " + tool.slug);
   assert.equal(new Set(tools.map((tool) => tool.slug)).size, tools.length);
   for (const [alias, target] of Object.entries(extraCovers)) {

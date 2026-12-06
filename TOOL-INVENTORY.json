@@ -1546,6 +1546,48 @@
       ]
     },
     {
+      "name": "Service Pricing Calculator",
+      "category": "business-calculators",
+      "url": "/service-pricing-calculator/",
+      "keyword": "service pricing calculator",
+      "method": "Service cost equals hours times loaded hourly cost plus materials and allocated overhead. Divide cost by one minus the target margin fraction to find the selling price.",
+      "references": [
+        {
+          "title": "U.S. Small Business Administration: contribution margin",
+          "url": "https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "labor-burden-calculator",
+        "markup-calculator",
+        "profit-margin-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Commercial Cleaning Bid Calculator",
+      "category": "business-calculators",
+      "url": "/commercial-cleaning-bid-calculator/",
+      "keyword": "commercial cleaning bid calculator",
+      "method": "Divide cleanable area by area cleaned per labor hour. Multiply the labor hours by loaded cost, add per-visit supplies and overhead, then divide by one minus the margin fraction. Multiply by monthly visits.",
+      "references": [
+        {
+          "title": "U.S. Small Business Administration: contribution margin",
+          "url": "https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cleaning-cost-calculator",
+        "labor-burden-calculator",
+        "cost-per-square-foot-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
       "name": "Labor Burden Calculator",
       "category": "business-calculators",
       "url": "/labor-burden-calculator/",
