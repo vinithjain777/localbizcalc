@@ -290,7 +290,7 @@ try {
   await page.getByLabel("Business logo").setInputFiles({
     name: "logo.png",
     mimeType: "image/png",
-    buffer: await page.locator(".mark").first().screenshot({ type: "png" }),
+    buffer: await page.locator(".site-head .brand-logo-frame, .site-head .mark").first().screenshot({ type: "png" }),
   });
   await page.locator(".paper .doc-logo").waitFor();
   await page.getByRole("button", { name: "Add line item" }).click();

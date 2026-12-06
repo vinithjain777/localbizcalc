@@ -16,9 +16,13 @@ import {
 // Piece-count calculators: paver, sod, wallpaper, plywood, siding, insulation,
 // baseboard, gutter, stud and concrete-block.
 
-// c.ceil tolerates a few ulps; converted metric inputs can drift further.
-const whole = (c: Ctx, x: number) => c.ceil(Number(x.toPrecision(12)));
-const wholeDown = (x: number) => Math.floor(Number(x.toPrecision(12)));
+// Retain genuine fractions; only suppress floating-point conversion noise.
+const whole = (c: Ctx, x: number) => c.ceil(x);
+const wholeDown = (x: number) => {
+  const nearest = Math.round(x);
+  return nearest > 0 && Math.abs(x - nearest) <= 4 * Number.EPSILON * Math.max(1, x)
+    ? nearest : Math.floor(x);
+};
 const wasteField = (label: string, v: number) =>
   n("waste", label, v, undefined, 0, 100);
 // Field validation of an empty (deleted) group row hands over an empty record.

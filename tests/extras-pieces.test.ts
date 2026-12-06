@@ -60,6 +60,11 @@ test("paver counts pavers with joints plus base and sand", () => {
   const exact = { pavL: "12", pavW: "12", joint: "0", waste: "0" };
   assert.equal(value("paver", "Pavers required", exact, { areas: [{ length: "10", width: "10" }] }), 100);
   assert.equal(value("paver", "Pavers required", exact, { areas: [{ length: "10", width: "10.01" }] }), 101);
+  // A real excess smaller than the former 12-significant-digit rounding must
+  // still buy an additional paver. The exact boundary remains unchanged.
+  const slight = { areas: [{ length: "10", width: "10.00000000001" }] };
+  assert.equal(value("paver", "Pavers required", exact, slight), 101);
+  assert.equal(line("paver", inputs("paver", exact, slight, "Metric"), "Pavers required"), 101);
   // A 10 ft circle is 78.54 ft2, so 79 pavers of 1 ft2.
   assert.equal(
     value("paver", "Pavers required", exact, { areas: [{ shape: "Circle", diameter: "10" }] }),
@@ -100,6 +105,8 @@ test("wallpaper counts drops, drops per roll and rolls", () => {
   assert.equal(value("wallpaper", "Rolls required", { rollW: "22" }), 9);
   // A 25 ft roll gives exactly 3 drops of 8.3333 ft; 24.99 ft gives only 2.
   assert.equal(value("wallpaper", "Drops per roll", { rollL: "25" }), 3);
+  assert.equal(value("wallpaper", "Drops per roll", { rollL: "24.99999999999" }), 2);
+  assert.equal(line("wallpaper", inputs("wallpaper", { rollL: "24.99999999999" }, {}, "Metric"), "Drops per roll"), 2);
   assert.equal(value("wallpaper", "Drops per roll", { rollL: "24.99" }), 2);
   assert.equal(value("wallpaper", "Rolls required", { rollL: "24.99" }), 14);
   // A 48 in repeat lengthens drops to 144 in (12 ft): 2 per roll, 26/2 x 1.05 -> 14.
