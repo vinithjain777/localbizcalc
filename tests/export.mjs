@@ -22,6 +22,7 @@ const pages = walk(root).filter(
 assert.equal(urls.length, pages.length, "sitemap must list every exported page");
 assert.ok(urls.length >= 52);
 assert.equal(new Set(urls.map((url) => url.href)).size, urls.length, "duplicate sitemap URL");
+assert.ok(!urls.some((url) => url.pathname === "/contact/"), "removed contact page must not be in the sitemap");
 const productionOrigin = urls[0]?.origin;
 assert.equal(productionOrigin, "https://localbizcalc.com", "use the purchased domain for production URLs");
 assert.ok(productionOrigin?.startsWith("https://"), "sitemap needs an HTTPS production origin");

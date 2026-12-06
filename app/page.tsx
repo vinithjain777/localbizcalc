@@ -17,7 +17,7 @@ import { CardDrawing } from "@/components/illustrations";
 import { FAQ, JsonData } from "@/components/shared";
 import { ToolIcon } from "@/components/icons";
 export const metadata = makeMetadata(
-  "Free Contractor Calculators, Document Generators & Templates",
+  "Free Contractor Calculators & Business Tools",
   "Calculate materials, price your projects and create professional estimates and invoices. Explore " +
     tools.length +
     " free browser-based contractor and business tools.",

@@ -10,7 +10,7 @@ Compared with the user-provided `TradeKit-500-tool-roadmap.csv` by matching prop
 | Formula guide | 20 | 50 |
 | Template | 20 | 50 |
 
-The export has 148 tools and 183 canonical pages, including 13 industry directories and their index. Labor burden, service pricing and commercial cleaning bid were explicitly requested separately and are not roadmap rows. Of the 355 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 336 candidates remain under implementation or review and have no sitemap entry.
+The export has 148 tools and 182 canonical pages, including 13 industry directories and their index. Labor burden, service pricing and commercial cleaning bid were explicitly requested separately and are not roadmap rows. Of the 355 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 336 candidates remain under implementation or review and have no sitemap entry.
 
 The supplied CSV records positive estimated monthly search volume for 127 unpublished rows. Nineteen of those rows are already covered by canonical calculators, leaving 108 distinct positive-volume resources to build. Another 228 unpublished rows have blank volume estimates, not measured zero volume; they remain subject to the user's priority list and review.
 

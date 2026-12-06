@@ -100,7 +100,6 @@ export function Footer() {
             {[
               ["About", "about"],
               ["Industries", "industries"],
-              ["Contact", "contact"],
               ["Privacy", "privacy-policy"],
               ["Terms", "terms-of-use"],
               ["Disclaimer", "disclaimer"],

@@ -163,17 +163,6 @@ export default async function Page({ params }: Props) {
             </section>
           ))}
           {key === "privacy-policy" && <DataActions />}
-          {key === "contact" &&
-            (brand.contact ? (
-              <a className="btn" href={"mailto:" + brand.contact}>
-                Email {brand.contact}
-              </a>
-            ) : (
-              <p>
-                The operator’s contact address will be added before public
-                launch.
-              </p>
-            ))}
           <h2>Related pages</h2>
           <div className="btn-row">
             {article.related.map((url) => {

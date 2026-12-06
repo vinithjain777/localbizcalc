@@ -120,7 +120,7 @@ export const articles: Record<string, Article> = {
         body: "Advertising is disabled by default. If you choose to email the operator, the message, your address and any attachments pass through the email providers involved. Before public launch, the operator should identify its contact address, hosting and optional service providers, applicable retention periods and privacy request procedures in this notice.",
       },
     ],
-    related: ["/contact", "/affiliate-disclosure"],
+    related: ["/affiliate-disclosure"],
   },
   "terms-of-use": {
     title: "Terms of use",
@@ -144,7 +144,7 @@ export const articles: Record<string, Article> = {
         body: "Before publication, the operator should add its legal identity, contact details and effective date, and review these terms for the places where the service will be offered.",
       },
     ],
-    related: ["/privacy-policy", "/disclaimer", "/contact"],
+    related: ["/privacy-policy", "/disclaimer"],
   },
   disclaimer: {
     title: "Disclaimer",
@@ -217,14 +217,14 @@ export const articles: Record<string, Article> = {
     sections: [
       {
         heading: "Reporting a problem",
-        body: "If a result, formula, example or reference looks wrong, use the contact page and include the calculator name, the inputs you entered and the result you expected.",
+        body: "When reviewing a possible calculation error, record the calculator name, unit system, inputs and expected result so the calculation can be reproduced.",
       },
       {
         heading: "How reports are handled",
         body: "A reported problem is checked against the published formula by hand. A confirmed error is fixed in the calculator and covered by a new automated test so it does not return.",
       },
     ],
-    related: ["/contact", "/calculation-methodology", "/editorial-policy"],
+    related: ["/calculation-methodology", "/editorial-policy"],
   },
   about: {
     title: "About us",
@@ -244,23 +244,7 @@ export const articles: Record<string, Article> = {
         body: "You can edit a document and download a PDF without registering. Saved drafts live in your browser. Download the documents you need for your job records before moving to another device.",
       },
     ],
-    related: ["/tools", "/resources", "/contact"],
-  },
-  contact: {
-    title: "Contact us",
-    intro:
-      "Use this page for questions about a tool, a calculation or a document layout. Contact is by email when the site operator has provided an address.",
-    sections: [
-      {
-        heading: "Report a calculation issue",
-        body: "Include the tool name, unit system, sample inputs and the result you expected. A short example using invented measurements or prices is usually enough to reproduce the calculation.",
-      },
-      {
-        heading: "Report an editing or PDF issue",
-        body: "Include the document type, browser, device and paper size. Describe the step where the preview or download differed from what you expected. Replace customer names, addresses, payment details and logos with sample values before sharing an example.",
-      },
-    ],
-    related: ["/about", "/privacy-policy", "/tools"],
+    related: ["/tools", "/resources"],
   },
   "affiliate-disclosure": {
     title: "Affiliate disclosure",
@@ -280,6 +264,6 @@ export const articles: Record<string, Article> = {
         body: "The operator should review this disclosure against its actual commercial arrangements before launch and when adding a partner, sponsored placement or commission-bearing link.",
       },
     ],
-    related: ["/privacy-policy", "/about", "/contact"],
+    related: ["/privacy-policy", "/about"],
   },
 };
