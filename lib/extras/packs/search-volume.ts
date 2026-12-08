@@ -215,7 +215,7 @@ const slope: ExtraCalc = {
   id: "slope", name: "Slope Calculator", category: "construction-calculators", group: "Measurements & conversions", keyword: "slope calculator",
   description: "Turn measured vertical rise and horizontal run into percent grade, angle, 1-in ratio and sloped length.",
   snippet: "Calculate percent slope, degrees, rise per 12 units and sloped distance from rise and horizontal run in feet or meters.",
-  related: ["roof-pitch", "linear-feet", "angle-conversion"],
+  related: ["percent-slope-formula", "roof-pitch", "linear-feet", "angle-conversion"],
   spec: { fields: [n("rise", "Vertical rise (+) or fall (−)", 2, "length", -1e9, 1e9), pos("run", "Horizontal run", 20, "length")], tip: "Rise is signed elevation change. Run is the horizontal distance, not the distance measured along the sloped surface." },
   help: { rise: "Vertical elevation difference from start to end. Enter a negative number for a fall.", run: "Positive horizontal distance between the two points, in the same unit as rise." },
   settings: { advanced: [], secondary: "Slope angle", estimate: false, measure: "Measure horizontal run from a plan or level line and vertical rise between the same endpoints. Do not substitute sloped tape distance for run.", scope: "Geometric slope of one straight segment. Does not check drainage, accessibility, retaining structures or building requirements." },

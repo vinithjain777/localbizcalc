@@ -34,4 +34,33 @@ const roof: Chart = {
   faq: [["Does 6:12 mean 50% slope?", "Yes. Six units of rise divided by 12 units of horizontal run is 0.5, or 50%."], ["Can one factor calculate a complex roof?", "Calculate each distinct plane separately and account for overhangs, hips and openings rather than applying one factor to an entire complex roof."]],
   sources: [{ title: "US Geological Survey: percent slope and slope angle", url: "https://www.usgs.gov/educational-resources/determine-percent-slope-and-angle-slope" }],
 };
-export const charts: Chart[] = [drill, roof];
+const markupMargin: Chart = {
+  id: "markup-vs-margin-chart",
+  name: "Markup vs Margin Chart",
+  group: "Business pricing",
+  keyword: "markup vs margin chart",
+  description: "Compare markup on cost with profit margin on selling price.",
+  snippet: "Convert markup percentages to equivalent profit margins and see the selling price on a $100 cost with a searchable comparison table.",
+  related: ["markup-calculator", "profit-margin-calculator", "service-pricing-calculator"],
+  intro: "Markup divides profit by cost. Margin divides that same profit by selling price. For a $100 cost and a $125 selling price, the markup is 25% and the margin is 20%.",
+  scope: {
+    region: "Any currency. Table examples use dollars.",
+    standard: "Price, cost and gross profit arithmetic.",
+    edition: "Calculated comparison using the stated cost basis.",
+    limits: "Margin reflects the cost basis entered. Fees, taxes and overhead only affect the result if included in that basis.",
+  },
+  tables: [{
+    title: "Markup and margin on a $100 cost",
+    headers: ["Markup (%)", "Margin (%)", "Selling price ($)"],
+    rows: [0, 10, 20, 25, 30, 50, 75, 100, 150, 200].map((markup) => [
+      String(markup),
+      (100 * markup / (100 + markup)).toFixed(2),
+      (100 + markup).toFixed(2),
+    ]),
+    note: "Margin (%) = 100 × markup (%) ÷ (100 + markup (%)).",
+  }],
+  howTo: ["Find the markup you apply to cost and read its equivalent margin.", "For a target margin, divide cost by one minus the margin expressed as a decimal."],
+  faq: [["Are 25% markup and 25% margin equivalent?", "No. A 25% markup yields 20% margin. A 25% margin requires about 33.33% markup."], ["Can markup exceed 100%?", "Yes. A 100% markup doubles cost and gives 50% margin."]],
+  sources: [{ title: "University of Maine Cooperative Extension: Basic pricing strategies", url: "https://extension.umaine.edu/publications/3000e/" }],
+};
+export const charts: Chart[] = [drill, roof, markupMargin];

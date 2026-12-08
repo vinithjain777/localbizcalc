@@ -933,6 +933,8 @@
       "testStatus": "See automated test suite; independent review not established by registry",
       "publicationStatus": "registered for static export",
       "related": [
+        "pipe-volume-formula",
+        "water-flow-calculator",
         "cubic-feet-calculator",
         "pool-volume-calculator",
         "linear-feet-calculator",
@@ -1200,6 +1202,7 @@
       "testStatus": "See automated test suite; independent review not established by registry",
       "publicationStatus": "registered for static export",
       "related": [
+        "percent-slope-formula",
         "roof-pitch-calculator",
         "linear-feet-calculator",
         "angle-conversion-calculator",
@@ -1244,6 +1247,90 @@
         "sod-calculator",
         "square-footage-calculator",
         "topsoil-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Concrete Weight Calculator",
+      "category": "construction-calculators",
+      "url": "/concrete-weight-calculator/",
+      "keyword": "concrete weight calculator",
+      "method": "Multiply concrete volume by density in compatible units.",
+      "references": [
+        {
+          "title": "FHWA bridge construction reference, section 7.4.1",
+          "url": "https://www.fhwa.dot.gov/bridge/pubs/nhi15044.pdf#page=272"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-calculator",
+        "concrete-slab-calculator",
+        "weight-conversion-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Air Changes per Hour Calculator",
+      "category": "construction-calculators",
+      "url": "/air-changes-per-hour-calculator/",
+      "keyword": "air changes per hour calculator",
+      "method": "Divide hourly airflow by room volume. Multiply CFM by 60 to get cubic feet per hour.",
+      "references": [
+        {
+          "title": "CDC/NIOSH: Calculating air changes per hour",
+          "url": "https://www.cdc.gov/niosh/ventilation/prevention/aim-for-5.html"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "air-changes-per-hour-formula",
+        "cubic-feet-calculator",
+        "flow-rate-conversion-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Rainwater Collection Calculator",
+      "category": "construction-calculators",
+      "url": "/rainwater-collection-calculator/",
+      "keyword": "rainwater collection calculator",
+      "method": "Multiply horizontal area by rainfall depth and the collection efficiency as a decimal.",
+      "references": [
+        {
+          "title": "Texas Water Development Board rainwater harvesting FAQ",
+          "url": "https://www.twdb.texas.gov/innovativewater/rainwater/faq.asp"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "water-flow-calculator",
+        "gutter-calculator",
+        "square-footage-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Water Flow Calculator",
+      "category": "construction-calculators",
+      "url": "/water-flow-calculator/",
+      "keyword": "water flow calculator",
+      "method": "Divide the measured volume by elapsed seconds and multiply by 60.",
+      "references": [
+        {
+          "title": "Oregon State University Extension irrigation flow measurement",
+          "url": "https://extension.oregonstate.edu/catalog/em-9612-irrigation-water-how-its-delivered-how-its-measured"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "rainwater-collection-calculator",
+        "flow-rate-conversion-calculator",
+        "pipe-volume-calculator",
         "estimate-generator"
       ]
     },
@@ -1751,6 +1838,48 @@
       "related": [
         "watts-to-amps-calculator",
         "project-cost-calculator",
+        "overhead-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Takt Time Calculator",
+      "category": "business-calculators",
+      "url": "/takt-time-calculator/",
+      "keyword": "takt time calculator",
+      "method": "Divide net available time by customer demand for the same period.",
+      "references": [
+        {
+          "title": "Lean Enterprise Institute takt time definition",
+          "url": "https://www.lean.org/lexicon-terms/takt-time/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "oee-calculator",
+        "job-costing-calculator",
+        "hourly-rate-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "OEE Calculator",
+      "category": "business-calculators",
+      "url": "/oee-calculator/",
+      "keyword": "oee calculator",
+      "method": "Multiply availability, performance and quality, or divide ideal time for good parts by planned production time.",
+      "references": [
+        {
+          "title": "Vorne overall equipment effectiveness calculation",
+          "url": "https://www.oee.com/calculating-oee/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "takt-time-calculator",
+        "job-costing-calculator",
         "overhead-calculator",
         "estimate-generator"
       ]
@@ -2487,6 +2616,21 @@
       ]
     },
     {
+      "name": "Markup vs Margin Chart",
+      "category": "reference-charts",
+      "url": "/charts/markup-vs-margin-chart/",
+      "keyword": "markup vs margin chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "markup-calculator",
+        "profit-margin-calculator",
+        "service-pricing-calculator"
+      ]
+    },
+    {
       "name": "Break Even Formula",
       "category": "formula-guides",
       "url": "/formulas/break-even-formula/",
@@ -2764,6 +2908,50 @@
       "related": [
         "board-foot-calculator",
         "linear-feet-calculator"
+      ]
+    },
+    {
+      "name": "Air Changes per Hour Formula",
+      "category": "formula-guides",
+      "url": "/formulas/air-changes-per-hour-formula/",
+      "keyword": "air changes per hour formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "air-changes-per-hour-calculator",
+        "cubic-feet-calculator"
+      ]
+    },
+    {
+      "name": "Percent Slope Formula",
+      "category": "formula-guides",
+      "url": "/formulas/percent-slope-formula/",
+      "keyword": "percent slope formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "slope-calculator",
+        "roof-pitch-calculator",
+        "roof-pitch-chart"
+      ]
+    },
+    {
+      "name": "Pipe Volume Formula",
+      "category": "formula-guides",
+      "url": "/formulas/pipe-volume-formula/",
+      "keyword": "pipe volume formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "pipe-volume-calculator",
+        "cubic-feet-calculator",
+        "gallons-to-liters-chart"
       ]
     }
   ],

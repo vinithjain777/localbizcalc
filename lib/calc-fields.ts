@@ -70,7 +70,7 @@ export const dimensions: Record<Dimension, [string, string, number]> = {
   energy: ["BTU", "kJ", 1.05505585262],
   weightPerLength: ["lb/ft", "kg/m", 1.48816394357],
   weightPerArea: ["lb/ft²", "kg/m²", 4.88242763638],
-  airflow: ["ft³/min", "m³/h", 1.69901082],
+  airflow: ["ft³/min", "m³/h", 60 * 0.3048 ** 3],
   weightPrice: ["$/lb", "$/kg", 1 / 0.45359237],
   rvalue: ["R (ft²·°F·h/BTU)", "RSI (m²·K/W)", 0.1761101838],
 };

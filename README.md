@@ -1,6 +1,6 @@
 # LocalBizCalc
 
-LocalBizCalc is a static-exported Next.js application for construction takeoffs, business pricing and customer documents. All 137 implemented tools work in the browser. Project inputs, uploaded logos, document drafts and PDFs stay on the device. The application has no account system, database, payment processor or AI integration.
+LocalBizCalc is a static-exported Next.js application for construction takeoffs, business pricing and customer documents. The tool library includes calculators, editable documents, templates, reference charts and formula guides. Project inputs, uploaded logos, document drafts and PDFs stay on the device. The application has no account system, database, payment processor or AI integration.
 
 ## Run locally
 

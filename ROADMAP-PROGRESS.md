@@ -4,17 +4,19 @@ Compared with the user-provided `TradeKit-500-tool-roadmap.csv` by matching prop
 
 | Resource | Implemented | Roadmap rows |
 | --- | ---: | ---: |
-| Calculator | 76 | 300 |
+| Calculator | 82 | 300 |
 | Document generator | 20 | 20 |
-| Chart | 12 | 80 |
-| Formula guide | 20 | 50 |
+| Chart | 13 | 80 |
+| Formula guide | 23 | 50 |
 | Template | 20 | 50 |
 
-The export has 151 tools and 185 canonical pages, including 13 industry directories and their index. Labor burden, service pricing and commercial cleaning bid were explicitly requested separately and are not roadmap rows. Of the 352 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 333 candidates remain under implementation or review and have no sitemap entry.
+The export has 161 tools and 195 canonical pages, including 13 industry directories and their index. Labor burden, service pricing and commercial cleaning bid were explicitly requested separately and are not roadmap rows. Of the 342 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 323 candidates remain under implementation or review and have no sitemap entry.
 
-The supplied CSV records positive estimated monthly search volume for 124 unpublished rows. Nineteen of those rows are already covered by canonical calculators, leaving 105 candidates with recorded positive volume. Excluding 14 electrical and solar candidates leaves 91 in the user's current non-electrical list; some may overlap existing tools and need review before publication. Another 228 unpublished rows have blank volume estimates, not measured zero volume.
+The supplied CSV records positive estimated monthly search volume for 114 unpublished rows. Nineteen of those rows are already covered by canonical calculators, leaving 95 candidates with recorded positive volume. Excluding 14 electrical and solar candidates leaves 81 in the current non-electrical list. Some may overlap existing tools and need review before publication. Another 228 unpublished rows have blank volume estimates, which do not establish zero volume.
 
 ## Latest completed groups
+
+- Six calculators for concrete weight, measured air changes, rainwater yield, timed water flow, takt time and overall equipment effectiveness. The batch also adds the markup-vs-margin chart and three formula guides for percent slope, pipe volume and air changes.
 
 - Grass seed calculator, drill bit size chart and roof pitch chart, with independently checked examples and linked references.
 - Service pricing and commercial cleaning bid calculators, explicitly requested in the development phase, estimate costs and target margin without assuming local rates.
