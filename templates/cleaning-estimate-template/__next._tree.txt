@@ -1,6 +1,6 @@
-:HL["/_next/static/css/20dbfdda4d925a5b.css","style"]
+:HL["/_next/static/css/3e06e9a1d00e3eab.css","style"]
 :HL["/_next/static/css/326aff68041ece7b.css","style"]
 :HL["/localbizcalc-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"path","t":"c","k":"templates/cleaning-estimate-template","s":["_not-found","_global-error","fonts","icon.svg","robots.txt","sitemap.xml","social.png"]},"h":65632,"c":"$Q2"}]]
-0:{"b":"2KEqDca_hlbrGQaABqT8D","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"PoDbkly1Z3QNvPtUEMhsz","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
