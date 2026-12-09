@@ -1,8 +1,31 @@
 ﻿import type { FormulaGuide } from "./types";
 
 import { airChanges, ventilationSource } from "../extras/packs/volume-estimates";
+import { stairStringer } from "../extras/packs/stair-stringer";
 
 export const formulas: FormulaGuide[] = [
+  {
+    id: "stair-rise-and-run-formula",
+    name: "Stair Rise and Run Formula",
+    group: "Framing, drywall & lumber",
+    keyword: "stair rise and run formula",
+    description: "Find riser height, tread count, total run and pitch for a straight stair flight.",
+    snippet: "Calculate stair rise, tread count and total run with a worked straight-flight example. Compare stair pitch with the overall layout diagonal.",
+    related: ["stair-stringer-calculator", "feet-and-inches-calculator", "slope-calculator"],
+    intro: "Measure the total vertical rise between finished surfaces. Divide it by your target maximum rise, round up, and use at least two risers for this straight-flight formula. The upper landing serves as the final walking surface.",
+    equations: stairStringer.method.equations,
+    variables: [
+      ["H", "Total vertical rise", "in or cm"], ["h_{\\max}", "Target maximum riser height", "same length unit"],
+      ["N", "Number of risers", "count"], ["T", "Treads below the landing", "count"], ["h", "Actual rise per riser", "same length unit"],
+      ["g", "Horizontal going from nosing to nosing", "same length unit"], ["R", "Total run", "same length unit"],
+      ["D", "Envelope diagonal", "same length unit"], ["\\theta", "Pitch across tread nosings", "degrees"],
+    ],
+    example: "With 56 in of rise and a 7 in target, use 8 risers of 7 in. Seven treads at a 10 in going occupy 70 in. The envelope diagonal is about 89.64 in, and the nosing pitch is about 35°.",
+    applications: ["Compare the footprints of straight stair layouts before detailed design.", "Estimate how a lower riser target changes the number of treads."],
+    mistakes: ["Including the landing as another tread below the upper floor.", "Using unfinished floor elevations.", "Using the example dimensions as code limits or cutting dimensions."],
+    faq: [["How do I measure the going?", "Measure horizontally between adjacent tread nosings. The tread board can be deeper when it projects beyond the riser."], ["What does the diagonal represent?", "It joins opposite corners of the rise-and-run envelope. Confirm structural and finish details separately before cutting."]],
+    sources: stairStringer.method.sources,
+  },
   {
     id: "air-changes-per-hour-formula", name: "Air Changes per Hour Formula",
     group: "HVAC & building conditions", keyword: "air changes per hour formula",

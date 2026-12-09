@@ -13,6 +13,7 @@ test("formula pages with a shared method use the calculator's equations", () => 
     "return-on-investment": "roi", "deck-board-count": "decking", "fence-post-count": "fence",
     "flooring-waste": "flooring", "paint-coverage": "paint", "paver-quantity": "paver",
     "roof-area": "roofing", "tile-quantity": "tile", "concrete-volume": "concrete",
+    "stair-rise-and-run": "stair-stringer",
   };
   for (const guide of formulas) {
     if (["percent-slope-formula", "pipe-volume-formula"].includes(guide.id)) continue;

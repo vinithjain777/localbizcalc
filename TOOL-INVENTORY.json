@@ -1335,6 +1335,134 @@
       ]
     },
     {
+      "name": "Stair Stringer Calculator",
+      "category": "construction-calculators",
+      "url": "/stair-stringer-calculator/",
+      "keyword": "stair stringer calculator",
+      "method": "Divide the finished rise by the maximum target rise and round up, with a minimum of two risers. Divide the finished rise by that count. Multiply one fewer tread by the going.",
+      "references": [
+        {
+          "title": "Lowe’s deck stair layout and riser measurements",
+          "url": "https://www.lowes.com/n/how-to/build-a-deck-composite-stairs-and-stair-railings"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "stair-rise-and-run-formula",
+        "slope-calculator",
+        "feet-and-inches-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Brick Calculator",
+      "category": "construction-calculators",
+      "url": "/brick-calculator/",
+      "keyword": "brick calculator",
+      "method": "Divide net wall face area by the exposed brick face plus one head joint and one bed joint. Apply waste and round up.",
+      "references": [
+        {
+          "title": "Brick Industry Association Technical Note 10 on brick masonry quantities",
+          "url": "https://www.gobrick.com/resources/technical-notes/post/10-dimensioning-and-estimating-brick-masonry"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-block-calculator",
+        "square-footage-calculator",
+        "masonry-estimate-template",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Rebar Calculator",
+      "category": "construction-calculators",
+      "url": "/rebar-calculator/",
+      "keyword": "rebar calculator",
+      "method": "Round down stock length divided by cut length to get cuts per bar. Round up demand after spares, then round up demand divided by cuts per bar. Use nominal weight per length.",
+      "references": [
+        {
+          "title": "Re-Steel Supply Company nominal reinforcing bar dimensions",
+          "url": "https://www.resteel.com/resources/conversion-table/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "rebar-size-chart",
+        "steel-weight-calculator",
+        "concrete-slab-calculator",
+        "concrete-estimate-template",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Steel Weight Calculator",
+      "category": "construction-calculators",
+      "url": "/steel-weight-calculator/",
+      "keyword": "steel weight calculator",
+      "method": "Calculate solid cross-sectional area for the selected shape. Multiply by length, steel density and piece count.",
+      "references": [
+        {
+          "title": "Bauforumstahl environmental product declaration for steel plate and sections",
+          "url": "https://steelconstruction.info/upload/Wiki-Files/6/64/Bauforumstahl_EPD_2018.pdf#page=3"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "rebar-size-chart",
+        "weight-conversion-calculator",
+        "concrete-weight-calculator",
+        "pipe-volume-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Acceleration Calculator",
+      "category": "construction-calculators",
+      "url": "/acceleration-calculator/",
+      "keyword": "acceleration calculator",
+      "method": "Subtract initial velocity from final velocity and divide by elapsed time.",
+      "references": [
+        {
+          "title": "OpenStax Physics chapter 3 key equations",
+          "url": "https://openstax.org/books/physics/pages/3-key-equations"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "kinetic-energy-calculator",
+        "speed-conversion-calculator",
+        "rpm-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Kinetic Energy Calculator",
+      "category": "construction-calculators",
+      "url": "/kinetic-energy-calculator/",
+      "keyword": "kinetic energy calculator",
+      "method": "Multiply one-half of the mass in kilograms by the square of the speed in meters per second.",
+      "references": [
+        {
+          "title": "OpenStax University Physics, kinetic energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "acceleration-calculator",
+        "speed-conversion-calculator",
+        "weight-conversion-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
       "name": "Markup Calculator",
       "category": "business-calculators",
       "url": "/markup-calculator/",
@@ -2631,6 +2759,51 @@
       ]
     },
     {
+      "name": "Nail Size Chart",
+      "category": "reference-charts",
+      "url": "/charts/nail-size-chart/",
+      "keyword": "nail size chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "screw-size-chart",
+        "drill-bit-size-chart",
+        "inches-to-millimeters-chart"
+      ]
+    },
+    {
+      "name": "Screw Size Chart",
+      "category": "reference-charts",
+      "url": "/charts/screw-size-chart/",
+      "keyword": "screw size chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "nail-size-chart",
+        "drill-bit-size-chart",
+        "length-conversion-calculator"
+      ]
+    },
+    {
+      "name": "Rebar Size Chart",
+      "category": "reference-charts",
+      "url": "/charts/rebar-size-chart/",
+      "keyword": "rebar size chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "rebar-calculator",
+        "concrete-calculator",
+        "steel-weight-calculator"
+      ]
+    },
+    {
       "name": "Break Even Formula",
       "category": "formula-guides",
       "url": "/formulas/break-even-formula/",
@@ -2908,6 +3081,21 @@
       "related": [
         "board-foot-calculator",
         "linear-feet-calculator"
+      ]
+    },
+    {
+      "name": "Stair Rise and Run Formula",
+      "category": "formula-guides",
+      "url": "/formulas/stair-rise-and-run-formula/",
+      "keyword": "stair rise and run formula",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "stair-stringer-calculator",
+        "feet-and-inches-calculator",
+        "slope-calculator"
       ]
     },
     {

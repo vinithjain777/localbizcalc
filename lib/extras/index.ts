@@ -23,6 +23,9 @@ import * as searchVolume from "./packs/search-volume";
 import * as grassSeed from "./packs/grass-seed";
 import * as volumeEstimates from "./packs/volume-estimates";
 import * as productionAndWater from "./packs/production-and-water";
+import * as stairStringer from "./packs/stair-stringer";
+import * as brickAndRebar from "./packs/brick-and-rebar";
+import * as steelAndMotion from "./packs/steel-and-motion";
 
 const packs = [
   masonry,
@@ -45,6 +48,9 @@ const packs = [
   grassSeed,
   volumeEstimates,
   productionAndWater,
+  stairStringer,
+  brickAndRebar,
+  steelAndMotion,
 ];
 export const extras: ExtraCalc[] = [
   gravel,

@@ -4,17 +4,19 @@ Compared with the user-provided `TradeKit-500-tool-roadmap.csv` by matching prop
 
 | Resource | Implemented | Roadmap rows |
 | --- | ---: | ---: |
-| Calculator | 82 | 300 |
+| Calculator | 88 | 300 |
 | Document generator | 20 | 20 |
-| Chart | 13 | 80 |
-| Formula guide | 23 | 50 |
+| Chart | 16 | 80 |
+| Formula guide | 24 | 50 |
 | Template | 20 | 50 |
 
-The export has 161 tools and 195 canonical pages, including 13 industry directories and their index. Labor burden, service pricing and commercial cleaning bid were explicitly requested separately and are not roadmap rows. Of the 342 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 323 candidates remain under implementation or review and have no sitemap entry.
+The export has 171 tools and 205 canonical pages, including 13 industry directories and their index. Labor burden, service pricing and commercial cleaning bid were explicitly requested separately and are not roadmap rows. Of the 332 roadmap rows without their own slug, 19 are covered by existing calculators as described below. The other 313 candidates remain under implementation or review and have no sitemap entry.
 
-The supplied CSV records positive estimated monthly search volume for 114 unpublished rows. Nineteen of those rows are already covered by canonical calculators, leaving 95 candidates with recorded positive volume. Excluding 14 electrical and solar candidates leaves 81 in the current non-electrical list. Some may overlap existing tools and need review before publication. Another 228 unpublished rows have blank volume estimates, which do not establish zero volume.
+The supplied CSV records positive estimated monthly search volume for 104 unpublished rows. Nineteen of those rows are already covered by canonical calculators, leaving 85 candidates with recorded positive volume. Excluding 14 electrical and solar candidates leaves 71 in the current non-electrical list. Some may overlap existing tools and need review before publication. Another 228 unpublished rows have blank volume estimates, which do not establish zero volume.
 
 ## Latest completed groups
+
+- Six calculators for straight stair layout, brick orders, straight-cut rebar, steel weight, acceleration and kinetic energy. Added nail, screw and rebar size charts and a stair rise and run formula guide.
 
 - Six calculators for concrete weight, measured air changes, rainwater yield, timed water flow, takt time and overall equipment effectiveness. The batch also adds the markup-vs-margin chart and three formula guides for percent slope, pipe volume and air changes.
 
