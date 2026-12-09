@@ -1,32 +1,47 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { advertisingEnabled, brand } from "@/lib/config";
-import { consent } from "@/lib/events";
+import { consent, consentKey } from "@/lib/events";
 import { deleteDrafts } from "@/lib/storage";
 declare global {
   interface Window {
     adsbygoogle?: unknown[];
+    clarity?: Clarity;
   }
 }
+type Clarity = ((...args: unknown[]) => void) & { q?: unknown[][] };
 const analytics = Boolean(
     /^G-[A-Z0-9]+$/.test(brand.ga) || /^GTM-[A-Z0-9]+$/.test(brand.gtm),
   ),
-  advertising = advertisingEnabled && /^ca-pub-\d{16}$/.test(brand.publisher);
-function script(id: string, url: string) {
+  advertising = advertisingEnabled && /^ca-pub-\d{16}$/.test(brand.publisher),
+  clarityEnabled = /^[a-z0-9]+$/.test(brand.clarity),
+  hasOptionalServices = analytics || advertising || clarityEnabled;
+function allowClarity() {
+  if (document.getElementById("tk-clarity")) return;
+  const clarity: Clarity = (...args) => (clarity.q ??= []).push(args);
+  window.clarity ??= clarity;
+  window.clarity("consentv2", {
+    ad_Storage: "denied",
+    analytics_Storage: "granted",
+  });
+  script("tk-clarity", "https://www.clarity.ms/tag/" + brand.clarity, false);
+}
+function script(id: string, url: string, anonymous = true) {
   if (document.getElementById(id)) return;
   const el = document.createElement("script");
   el.id = id;
   el.async = true;
   el.src = url;
-  el.crossOrigin = "anonymous";
+  if (anonymous) el.crossOrigin = "anonymous";
   document.head.appendChild(el);
 }
 export function PrivacyControls() {
   const [ask, setAsk] = useState(false);
   useEffect(() => {
-    if (!analytics && !advertising) return;
+    if (!hasOptionalServices) return;
     function refresh() {
       if (consent()) {
+        if (clarityEnabled) allowClarity();
         window.dataLayer ??= [];
         if (/^GTM-[A-Z0-9]+$/.test(brand.gtm)) {
           window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
@@ -58,7 +73,7 @@ export function PrivacyControls() {
           );
       }
       try {
-        setAsk(!localStorage.getItem("tradekit:consent"));
+        setAsk(!localStorage.getItem(consentKey));
       } catch {
         setAsk(false);
       }
@@ -69,7 +84,7 @@ export function PrivacyControls() {
   }, []);
   function choose(yes: boolean) {
     try {
-      localStorage.setItem("tradekit:consent", yes ? "yes" : "no");
+      localStorage.setItem(consentKey, yes ? "yes" : "no");
     } catch {}
     setAsk(false);
     window.dispatchEvent(new Event("tk-preferences"));
@@ -77,7 +92,10 @@ export function PrivacyControls() {
   return ask ? (
     <aside className="consent">
       <strong>Privacy preferences</strong>
-      <p>Allow optional usage analytics and advertising on this device?</p>
+      <p>
+        Allow optional {clarityEnabled ? "usage analytics and masked session recordings" : "usage analytics"}
+        {advertising ? " and advertising" : ""} on this device?
+      </p>
       <div className="btn-row">
         <button className="btn" onClick={() => choose(false)}>
           Decline
@@ -106,12 +124,16 @@ export function DataActions() {
       >
         Delete all browser drafts
       </button>
-      {(analytics || advertising) && (
+      {hasOptionalServices && (
         <button
           className="btn"
           onClick={() => {
             try {
-              localStorage.removeItem("tradekit:consent");
+              localStorage.removeItem(consentKey);
+              window.clarity?.("consentv2", {
+                ad_Storage: "denied",
+                analytics_Storage: "denied",
+              });
               location.reload();
             } catch {
               setMsg("Browser storage unavailable.");

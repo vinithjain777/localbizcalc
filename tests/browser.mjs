@@ -59,6 +59,38 @@ async function pdf(name) {
   return s;
 }
 try {
+  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID ?? "zq7cf7ddsg";
+  if (clarityId) {
+    const tag = "https://www.clarity.ms/tag/" + clarityId;
+    let requests = 0;
+    await page.route("https://www.clarity.ms/**", async (route) => {
+      assert.equal(route.request().url(), tag);
+      requests++;
+      await route.fulfill({ contentType: "application/javascript", body: "" });
+    });
+    await go("/privacy-policy/");
+    const banner = page.getByRole("complementary").filter({ hasText: "Privacy preferences" });
+    await banner.waitFor();
+    assert.equal(await page.locator("body").getAttribute("data-clarity-mask"), "True");
+    assert.equal(requests, 0);
+    await banner.getByRole("button", { name: "Decline" }).click();
+    await go("/privacy-policy/");
+    assert.equal(await banner.count(), 0);
+    assert.equal(requests, 0);
+    await page.getByRole("button", { name: "Change privacy preferences" }).click();
+    await banner.waitFor();
+    const loaded = page.waitForResponse(tag);
+    await banner.getByRole("button", { name: "Allow" }).click();
+    await loaded;
+    assert.equal(requests, 1);
+    assert.deepEqual(await page.evaluate(() => window.clarity.q), [
+      ["consentv2", { ad_Storage: "denied", analytics_Storage: "granted" }],
+    ]);
+    await page.getByRole("button", { name: "Change privacy preferences" }).click();
+    await banner.waitFor();
+    assert.equal(requests, 1);
+    await banner.getByRole("button", { name: "Decline" }).click();
+  }
   await go("/");
   await page.screenshot({ path: ".qa/home-desktop.png", fullPage: false });
   await audit("home");

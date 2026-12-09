@@ -1163,7 +1163,7 @@ legend {
   box-shadow: 0 5px 30px #24324522;
   padding: 16px;
   background: white;
-  max-width: 360px;
+  width: min(360px, calc(100% - 32px));
 }
 .consent p {
   margin: 8px 0;

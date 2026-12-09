@@ -113,7 +113,11 @@ export const articles: Record<string, Article> = {
       },
       {
         heading: "Website delivery and optional measurement",
-        body: "Your browser contacts the hosting provider to request a page and its assets. The provider can receive technical information such as an IP address and the requested path. Optional analytics is disabled by default and requires configuration and the applicable consent. Measurement events identify tool actions. Customer details, document contents and search text are excluded from those events.",
+        body: "Your browser contacts the hosting provider to request the site. The host can receive technical information such as an IP address and the requested path. Optional usage analytics can measure which tool actions visitors take.",
+      },
+      {
+        heading: "Microsoft Clarity",
+        body: "If you allow optional analytics, Microsoft Clarity uses cookies and records interactions such as clicks, scrolling and visits to help us understand how the site is used. Visited URLs and browser or device information may be collected. The site marks page content, including calculator fields and document previews, for masking in recordings. Use Change privacy preferences below to review or withdraw your choice.",
       },
       {
         heading: "Advertising and email",

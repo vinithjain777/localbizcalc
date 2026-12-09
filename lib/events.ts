@@ -1,4 +1,5 @@
 import { brand } from "./config";
+export const consentKey = "tradekit:consent:v2";
 export type EventName =
   | "tool_viewed"
   | "calculation_started"
@@ -19,7 +20,7 @@ declare global {
 }
 export function consent() {
   try {
-    return localStorage.getItem("tradekit:consent") === "yes";
+    return localStorage.getItem(consentKey) === "yes";
   } catch {
     return false;
   }

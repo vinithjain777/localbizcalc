@@ -11,6 +11,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
+        data-clarity-mask="True"
         style={{ "--blue": brand.primary } as React.CSSProperties}
         suppressHydrationWarning
       >

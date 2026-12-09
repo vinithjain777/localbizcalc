@@ -9,6 +9,7 @@ export const brand = {
   contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   ga: process.env.NEXT_PUBLIC_GA4_ID || "",
   gtm: process.env.NEXT_PUBLIC_GTM_ID || "",
+  clarity: process.env.NEXT_PUBLIC_CLARITY_ID ?? "zq7cf7ddsg",
   publisher: process.env.NEXT_PUBLIC_AD_PUBLISHER || "",
   slots: {
     article: process.env.NEXT_PUBLIC_AD_ARTICLE,
