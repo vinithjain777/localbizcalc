@@ -3,4 +3,4 @@
 :HL["/localbizcalc-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"path","t":"c","k":"formulas/profit-margin-formula","s":["_not-found","_global-error","fonts","icon.svg","robots.txt","sitemap.xml","social.png"]},"h":65632,"c":"$Q2"}]]
-0:{"b":"PoDbkly1Z3QNvPtUEMhsz","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"6VihI-4du4fei13Betebo","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
