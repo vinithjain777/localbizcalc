@@ -9,6 +9,7 @@ import {
   specs,
   visible,
   activeGroups,
+  rowDefaults,
 } from "../lib/calculators";
 import { extras } from "../lib/extras";
 import { calcGuides } from "../lib/calc-guides";
@@ -87,22 +88,24 @@ for (const x of extras)
           (i, v) => ({ ...i, values: { ...i.values, [f.key]: v } }),
           f.min ?? 0,
         ]);
-    for (const g of activeGroups(x.id, d.values))
+    for (const g of activeGroups(x.id, d.values)) {
+      const initialRows = d.rows[g.key].length ? d.rows[g.key] : [rowDefaults(g.fields)];
       for (const f of g.fields)
-        if (!f.choices && !f.text && visible(x.id, f.key, d.rows[g.key][0] || {}))
+        if (!f.choices && !f.text && visible(x.id, f.key, initialRows[0]))
           targets.push([
             g.label + " " + f.label,
             (i, v) => ({
               ...i,
               rows: {
                 ...i.rows,
-                [g.key]: i.rows[g.key].map((row, n) =>
+                [g.key]: initialRows.map((row, n) =>
                   n ? row : { ...row, [f.key]: v },
                 ),
               },
             }),
             f.min ?? 0,
           ]);
+    }
     assert.ok(targets.length);
     for (const [label, set, min] of targets)
       for (const bad of ["", String(Math.min(-1, min - 1)), "abc"])

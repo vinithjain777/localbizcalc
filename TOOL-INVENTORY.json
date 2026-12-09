@@ -11,6 +11,7 @@
       "testStatus": "See automated test suite; independent review not established by registry",
       "publicationStatus": "registered for static export",
       "related": [
+        "drywall-mud-calculator",
         "paint-calculator",
         "material-cost-calculator",
         "estimate-generator"
@@ -86,6 +87,7 @@
       "testStatus": "See automated test suite; independent review not established by registry",
       "publicationStatus": "registered for static export",
       "related": [
+        "concrete-footing-calculator",
         "material-cost-calculator",
         "labor-cost-calculator",
         "estimate-generator"
@@ -933,11 +935,34 @@
       "testStatus": "See automated test suite; independent review not established by registry",
       "publicationStatus": "registered for static export",
       "related": [
+        "pipe-size-chart",
         "pipe-volume-formula",
         "water-flow-calculator",
         "cubic-feet-calculator",
         "pool-volume-calculator",
         "linear-feet-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Framing Calculator",
+      "category": "construction-calculators",
+      "url": "/framing-calculator/",
+      "keyword": "framing calculator",
+      "method": "Round up the number of stud intervals, add the end stud and apply plan adjustments. Round stock per plate row. Count identical short cuts per usable board.",
+      "references": [
+        {
+          "title": "APA advanced framing details",
+          "url": "https://www.apawood.org/applications-systems/fully-sheathed-wall-systems/advanced-framing/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "stud-calculator",
+        "board-foot-calculator",
+        "drywall-calculator",
+        "carpentry-estimate-template",
         "estimate-generator"
       ]
     },
@@ -1370,6 +1395,7 @@
       "testStatus": "See automated test suite; independent review not established by registry",
       "publicationStatus": "registered for static export",
       "related": [
+        "mortar-calculator",
         "concrete-block-calculator",
         "square-footage-calculator",
         "masonry-estimate-template",
@@ -1459,6 +1485,95 @@
         "acceleration-calculator",
         "speed-conversion-calculator",
         "weight-conversion-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Mortar Calculator",
+      "category": "construction-calculators",
+      "url": "/mortar-calculator/",
+      "keyword": "mortar calculator",
+      "method": "Divide installed units by product coverage, or divide estimated full-depth mortar volume by mixed yield. Apply the waste allowance and round up.",
+      "references": [
+        {
+          "title": "QUIKRETE Mortar Mix technical data and yield",
+          "url": "https://www.quikrete.com/pdfs/data_sheet-mortar%20mix%201102.pdf"
+        },
+        {
+          "title": "CMHA estimating concrete masonry materials",
+          "url": "https://www.cmha.org/resource/tek-04-02a/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "brick-calculator",
+        "concrete-block-calculator",
+        "masonry-estimate-template",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Concrete Footing Calculator",
+      "category": "construction-calculators",
+      "url": "/concrete-footing-calculator/",
+      "keyword": "concrete footing calculator",
+      "method": "Multiply the cross-sectional area of a constant section by height. For a tapered pad, use the area at the bottom, midpoint and top with the prismoidal formula.",
+      "references": [
+        {
+          "title": "QUIKRETE Concrete Mix technical data and yield",
+          "url": "https://www.quikrete.com/pdfs/spec_data-concretemix.pdf"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "concrete-calculator",
+        "rebar-calculator",
+        "concrete-weight-calculator",
+        "concrete-estimate-template",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Paver Sand Calculator",
+      "category": "construction-calculators",
+      "url": "/paver-sand-calculator/",
+      "keyword": "paver sand calculator",
+      "method": "Multiply paved area by screeded bedding depth and divide by bag volume. Divide the same area by the joint product's coverage per bag. Apply allowance separately and round up.",
+      "references": [
+        {
+          "title": "CMHA construction of interlocking concrete pavements",
+          "url": "https://www.cmha.org/resource/pav-tec-002/"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "paver-calculator",
+        "paver-quantity-formula",
+        "landscaping-estimate-template",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Drywall Mud Calculator",
+      "category": "construction-calculators",
+      "url": "/drywall-mud-calculator/",
+      "keyword": "drywall mud calculator",
+      "method": "Divide panel area by published area per unit volume. For sampled joints, multiply joint length and pass count by average sample volume per joint length per pass. Add allowance and round up pails.",
+      "references": [
+        {
+          "title": "USG Sheetrock Lightweight All Purpose Joint Compound coverage",
+          "url": "https://www.usg.com/content/dam/USG/pdpmovedocuments/sheetrock-lightweight-all-purpose-joint-compound-J1832.pdf#page=2"
+        }
+      ],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "drywall-calculator",
+        "paint-calculator",
+        "drywall-estimate-template",
         "estimate-generator"
       ]
     },
@@ -2801,6 +2916,21 @@
         "rebar-calculator",
         "concrete-calculator",
         "steel-weight-calculator"
+      ]
+    },
+    {
+      "name": "Steel Pipe Size and Schedule Chart",
+      "category": "reference-charts",
+      "url": "/charts/pipe-size-chart/",
+      "keyword": "pipe size chart",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "pipe-volume-calculator",
+        "pipe-volume-formula",
+        "inches-to-millimeters-chart"
       ]
     },
     {

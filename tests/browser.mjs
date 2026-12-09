@@ -125,7 +125,7 @@ try {
     );
     await first.fill(old);
     assert.ok((await page.locator(".result-line").count()) > 0);
-    if (route.includes("drywall")) {
+    if (route === "/drywall-calculator/") {
       await page.getByRole("button", { name: "Metric", exact: true }).click();
       await page.getByLabel("Length (m)", { exact: true }).waitFor();
       await audit("calculator");

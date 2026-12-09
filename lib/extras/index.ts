@@ -26,6 +26,8 @@ import * as productionAndWater from "./packs/production-and-water";
 import * as stairStringer from "./packs/stair-stringer";
 import * as brickAndRebar from "./packs/brick-and-rebar";
 import * as steelAndMotion from "./packs/steel-and-motion";
+import * as mortarAndFootings from "./packs/mortar-and-footings";
+import * as sandAndCompound from "./packs/sand-and-compound";
 
 const packs = [
   masonry,
@@ -51,6 +53,8 @@ const packs = [
   stairStringer,
   brickAndRebar,
   steelAndMotion,
+  mortarAndFootings,
+  sandAndCompound,
 ];
 export const extras: ExtraCalc[] = [
   gravel,

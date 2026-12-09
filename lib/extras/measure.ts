@@ -1712,7 +1712,7 @@ const pipeVolumeCalc: ExtraCalc = {
     "Find how much water a run of pipe holds in gallons, liters and cubic feet, and what that water weighs.",
   snippet:
     "Calculate the volume of water inside a pipe from its diameter and length. See US gallons, liters, cubic feet, cubic meters and the weight of the water.",
-  related: ["pipe-volume-formula", "water-flow", "cubic-feet", "pool-volume", "linear-feet"],
+  related: ["pipe-size-chart", "pipe-volume-formula", "water-flow", "cubic-feet", "pool-volume", "linear-feet"],
   spec: {
     fields: [pos("density", "Density of the contents", 62.43, "density")],
     groups: [

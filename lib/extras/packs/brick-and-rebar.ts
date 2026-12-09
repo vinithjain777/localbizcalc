@@ -17,7 +17,7 @@ const brick: ExtraCalc = {
   id: "brick", name: "Brick Calculator", category: "construction-calculators", group: "Concrete & masonry", keyword: "brick calculator",
   description: "Estimate clay bricks and purchase cost from the exposed face, mortar joints and wall area.",
   snippet: "Estimate brick count and material cost from wall area, door and window openings, brick dimensions, mortar joints and a waste allowance.",
-  related: ["concrete-block", "square-footage", "masonry-estimate-template"],
+  related: ["mortar", "concrete-block", "square-footage", "masonry-estimate-template"],
   spec: { fields: [
     pos("length", "Wall length", 12, "length"), pos("height", "Wall height", 8, "length"), n("openings", "Total opening area", 16, "area"),
     pos("faceLength", "Actual brick face length", 7.625, "small"), pos("faceHeight", "Actual brick face height", 2.25, "small"),

@@ -194,12 +194,12 @@ const calculatorSnippets: Record<string, string> = {
     "Combine materials, labor, equipment, subcontractors and transport. Apply overhead, contingency and markup in order to estimate your quote.",
 };
 const relatedCalculators: Record<string, string[]> = {
-  drywall: ["paint", "material-cost"],
+  drywall: ["drywall-mud", "paint", "material-cost"],
   fence: ["concrete", "material-cost"],
   tile: ["flooring", "material-cost"],
   flooring: ["carpet", "labor-cost"],
   decking: ["material-cost", "project-cost"],
-  concrete: ["material-cost", "labor-cost"],
+  concrete: ["concrete-footing", "material-cost", "labor-cost"],
   roofing: ["material-cost", "project-cost"],
   paint: ["drywall", "labor-cost"],
   carpet: ["flooring", "material-cost"],
