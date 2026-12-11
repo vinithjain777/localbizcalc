@@ -217,15 +217,19 @@ export const articles: Record<string, Article> = {
   "correction-policy": {
     title: "Correction policy",
     intro:
-      "Draft for review before publication. This page explains how errors are reported and handled.",
+      "How to reproduce a possible LocalBizCalc calculation error and what to check in the published method.",
     sections: [
       {
-        heading: "Reporting a problem",
-        body: "When reviewing a possible calculation error, record the calculator name, unit system, inputs and expected result so the calculation can be reproduced.",
+        heading: "Capture the inputs and units",
+        body: "Save the calculator URL, unit system, inputs, settings, displayed result and expected result. Include any product coverage or stock sizes entered. Keep enough detail to reproduce the calculation with the same settings.",
       },
       {
-        heading: "How reports are handled",
-        body: "A reported problem is checked against the published formula by hand. A confirmed error is fixed in the calculator and covered by a new automated test so it does not return.",
+        heading: "Check conversions and order quantities",
+        body: "Compare the result with the formula and worked example on the calculator page. For a material order, check the base quantity, waste allowance and purchase rounding separately. A result in whole packages can be higher than the unrounded quantity because the last package is counted in full.",
+      },
+      {
+        heading: "How calculation corrections are verified",
+        body: "To verify a suspected error, repeat the input and independently calculate the expected result from the stated method. When a change affects a formula or rounding rule, compare the corrected output with the worked example and check the relevant unit and edge cases.",
       },
     ],
     related: ["/calculation-methodology", "/editorial-policy"],

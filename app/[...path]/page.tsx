@@ -27,6 +27,16 @@ import { RelatedLink } from "@/components/related";
 import { industries, industryTools } from "@/lib/industries";
 import { ToolCard } from "@/components/directory";
 export const dynamicParams = false;
+const toolWorkflows: Record<string, { title: string; description: string; slugs: string[] }[]> = {
+  tools: [
+    { title: "Estimate materials for a job", description: "Calculate quantities before you price the order. Use the whole bags, sheets or cans from your takeoff when entering supplier prices.", slugs: ["concrete-calculator", "plywood-calculator", "paint-calculator", "material-cost-calculator"] },
+    { title: "Set a price and send an estimate", description: "Start with labor and overhead, then check the margin after materials and other direct costs. Use the approved quantities and prices in your client estimate.", slugs: ["hourly-rate-calculator", "gross-profit-calculator", "estimate-generator"] },
+  ],
+  electrical: [
+    { title: "Estimate energy use and operating cost", description: "Use equipment wattage and operating hours to estimate the energy used. Apply the rate and billing period from your utility bill.", slugs: ["electricity-cost-calculator", "electrical-estimate-template"] },
+    { title: "Check basic electrical calculations", description: "Use the watts-to-amps tool for a current estimate in the applicable power mode. Use the voltage divider tool for two resistors in a basic DC circuit. Equipment selection, protection and conductor sizing require a separate design.", slugs: ["watts-to-amps-calculator", "voltage-divider-calculator"] },
+  ],
+};
 export function generateStaticParams() {
   return paths
     .filter((p) => p !== "/")
@@ -122,6 +132,18 @@ export default async function Page({ params }: Props) {
           <div className="tool-grid">{industryTools(industry).map((item) => <ToolCard key={item.slug} tool={item} />)}</div>
         </section>
       )}
+      {(industry || key === "tools") && toolWorkflows[key]?.map((workflow) => (
+        <section className="more-links" key={workflow.title}>
+          <h2>{workflow.title}</h2>
+          <p>{workflow.description}</p>
+          <ul>
+            {workflow.slugs.map((slug) => {
+              const item = findTool(slug)!;
+              return <li key={slug}><a href={item.path + "/"}>{item.name}</a></li>;
+            })}
+          </ul>
+        </section>
+      ))}
       {(category || key === "tools") && (
         <>
           <Directory category={category ? key : undefined} />
