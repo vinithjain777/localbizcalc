@@ -1053,7 +1053,7 @@ const roadmapSeeds: RoadmapSeed[] = [
     faq: [["Does carton count include cuts?", "Apply the planned cutting allowance before rounding to whole cartons."], ["Is waterproofing included?", "No. Specify and price it separately where required by the assembly."]],
   },
 ];
-export const roadmapTemplates: Record<string, DocPreset> = Object.fromEntries(
+const tradeTemplates: Record<string, DocPreset> = Object.fromEntries(
   roadmapSeeds.map((s) => [s.slug, estimateTemplate({
     title: s.title,
     fields: [section("Job scope", s.scope), section("Site and product assumptions", s.assumption), section("Estimated completion", "Confirm after measurements, product selection and site access are agreed.")],
@@ -1064,6 +1064,81 @@ export const roadmapTemplates: Record<string, DocPreset> = Object.fromEntries(
     audience: s.audience, faq: s.faq,
   })]),
 );
+
+const businessTemplates: Record<string, DocPreset> = {
+  "work-estimate-template": estimateTemplate({
+    title: "Work estimate",
+    fields: [section("Work requested", "Adjust two sticking interior doors and replace one damaged hinge."), section("Visit assumptions", "Customer provides clear access to the doors."), section("Completion target", "One visit after the hardware is confirmed.")],
+    items: [item("Service visit and setup", 1, 45), item("Door adjustment labor, hour", 2, 60), item("Replacement hinge", 1, 15)],
+    notes: "Door replacement and repainting are outside this estimate.",
+    intro: "Estimate a short repair visit with separate callout, labor and parts charges.",
+    steps: ["Describe the repair and access conditions.", "Enter the visit charge, expected hours and parts.", "Confirm exclusions and the estimate expiry date."],
+    example: "A $45 visit, two hours at $60 and a $15 hinge total $180 before tax.",
+    audience: "Handymen and local repair businesses pricing single-visit work.",
+    faq: [["Where should travel go?", "Include it in the visit charge or add a separate travel line."], ["What if the repair needs a second visit?", "Describe the first visit’s scope and price follow-up work separately."]],
+  }),
+  "contractor-estimate-template": estimateTemplate({
+    title: "Contractor estimate",
+    fields: [section("Project and site access", "Refresh the reception area while the office remains open."), section("Work by phase", "Protect occupied areas, complete finish repairs, clean up and walk through with the site contact."), section("Allowance approval", "Confirm the specified trim and final supplier price before ordering.")],
+    items: [item("Site protection and cleanup", 1, 160), item("Finish material allowance", 1, 340), item("Finish installation labor, hour", 16, 65)],
+    notes: "The material allowance will be reconciled against the approved selection.",
+    intro: "Prepare a contractor estimate with phased work, site access requirements and a material allowance.",
+    steps: ["Record working hours and access restrictions.", "Price each phase and identify allowances separately.", "State how the customer will approve changes."],
+    example: "Site protection at $160, a $340 allowance and sixteen hours at $65 total $1,540 before tax.",
+    audience: "General contractors coordinating labor and materials at occupied sites.",
+    faq: [["How do I identify an allowance?", "Name it separately and state what quantity or selection it covers."], ["What belongs in a change order?", "Record the approved scope, price and schedule change against the original estimate."]],
+  }),
+  "job-estimate-template": estimateTemplate({
+    title: "Job estimate",
+    fields: [section("Job location and quantities", "Clean 1,200 square feet of office flooring during a weekend visit."), section("Job assumptions", "Customer clears desks and provides water and power."), section("Completion target", "Finish in one scheduled shift.")],
+    items: [item("Floor cleaning, square foot", 1200, 0.22), item("Spot treatment allowance", 1, 45), item("After-hours access charge", 1, 60)],
+    notes: "Furniture moving, carpet repairs and permanent stain removal require separate assessment.",
+    intro: "Turn measured job quantities into a customer estimate with unit rates and optional charges.",
+    steps: ["Measure the billable area or count the units.", "Enter unit prices and fixed charges on separate lines.", "Review site assumptions and send the dated estimate."],
+    example: "Cleaning 1,200 square feet at $0.22 plus $45 for treatment and $60 for access totals $369 before tax.",
+    audience: "Cleaning, maintenance and property service businesses quoting measured work.",
+    faq: [["Can I mix unit and fixed charges?", "Yes. Enter the measured quantity on unit-rate lines and use quantity one for fixed charges."], ["Where do I put an area deduction?", "Use the net billable area and explain any deduction in the job assumptions."]],
+  }),
+  "construction-proposal-template": {
+    ...generators["proposal-generator"],
+    title: "Construction proposal",
+    fields: [section("Project objective", "Update the staff break room in an occupied office."), section("Scope and milestones", "Confirm finishes, protect adjacent rooms, install cabinets and complete a punch-list walkthrough."), section("Site responsibilities", "Client coordinates access and clears the work area before mobilization."), section("Acceptance", "Confirm cabinet operation and finish against the approved product schedule.")],
+    items: [item("Mobilization and protection", 1, 450), item("Cabinet supply and installation", 1, 2900), item("Closeout and walkthrough", 1, 250)],
+    notes: "Illustrative rates. Plumbing, electrical work and permits are outside the sample scope.",
+    intro: "Present a construction proposal with work milestones, site responsibilities and an itemized price.",
+    steps: ["Describe the project outcome and work phases.", "Record exclusions and assign site responsibilities.", "Review milestones and acceptance before issuing the proposal."],
+    example: "A $450 mobilization, $2,900 cabinet package and $250 closeout total $3,600 before tax.",
+    audience: "Construction firms proposing small renovation projects.",
+    faq: [["How do I show work sequence?", "List the milestones in order and identify approvals or deliveries that affect the start."], ["Where should exclusions appear?", "List them in the proposal notes or add an exclusions section to the scope."]],
+  },
+  "scope-of-work-template": {
+    ...generators["scope-of-work-generator"],
+    title: "Scope of work template",
+    fields: [section("Project outcome", "Prepare one vacant storefront for the next tenant."), section("Included work", "Clean glazing, remove loose debris and wash accessible floors."), section("Excluded work", "Sign removal, repairs and disposal of fixtures."), section("Client responsibilities", "Provide keys and confirm the areas available for cleaning."), section("Acceptance criteria", "Walk through the premises and check each listed area against the completion checklist.")],
+    items: [item("Storefront preparation visit", 1, 260)],
+    notes: "The sample price is illustrative. Agree any extra work separately before it begins.",
+    intro: "Define the job boundaries, client responsibilities and observable acceptance criteria in an editable scope of work.",
+    steps: ["Describe the outcome the client expects.", "List included work, exclusions and responsibilities.", "Agree how completed work will be checked."],
+    example: "A storefront scope can include washing the floor and glazing while leaving fixture disposal to the client.",
+    audience: "Local service teams and project leads documenting what a job includes.",
+    faq: [["How specific should acceptance criteria be?", "List observable checks a client and crew can verify together."], ["Where do I record a client responsibility?", "Add it under Client responsibilities and include a deadline if it affects the work."]],
+  },
+  "service-proposal-template": {
+    ...generators["proposal-generator"],
+    title: "Service proposal",
+    deadlineLabel: "Proposal valid until",
+    fields: [section("Service goal", "Keep a shared office ready for staff each Monday."), section("Visit schedule and deliverables", "Clean common areas weekly and send a checklist to the office contact."), section("Service boundaries", "Window washing and deep carpet cleaning are priced separately."), section("Review and renewal", "Review service quality after the first four visits and agree any schedule changes.")],
+    items: [item("Scheduled cleaning visit", 4, 115), item("Initial setup and walkthrough", 1, 90)],
+    notes: "Sample pricing covers the first four visits and one setup charge.",
+    intro: "Offer a recurring service with a clear visit schedule, deliverables and first-period pricing.",
+    steps: ["Summarize the customer’s needs and service frequency.", "Separate recurring visit rates from initial setup fees.", "State review timing and what work is quoted separately."],
+    example: "Four visits at $115 plus a $90 setup fee total $550 before tax for the first service period.",
+    audience: "Cleaning, maintenance and other local businesses proposing recurring work.",
+    faq: [["How should I show the renewal rate?", "State the continuing visit rate and frequency separately from the first-period total."], ["What if a visit must be rescheduled?", "Record how much notice is needed and how a replacement visit will be agreed."]],
+  },
+};
+
+export const roadmapTemplates = { ...tradeTemplates, ...businessTemplates };
 
 export const docPresets: Record<string, DocPreset> = {
   ...generators,

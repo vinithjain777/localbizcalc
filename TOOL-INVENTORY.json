@@ -2688,6 +2688,90 @@
       ]
     },
     {
+      "name": "Work Estimate Template",
+      "category": "templates",
+      "url": "/templates/work-estimate-template/",
+      "keyword": "work estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "labor-cost-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Contractor Estimate Template",
+      "category": "templates",
+      "url": "/templates/contractor-estimate-template/",
+      "keyword": "contractor estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "project-cost-calculator",
+        "change-order-generator"
+      ]
+    },
+    {
+      "name": "Job Estimate Template",
+      "category": "templates",
+      "url": "/templates/job-estimate-template/",
+      "keyword": "job estimate template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "cost-per-square-foot-calculator",
+        "estimate-generator"
+      ]
+    },
+    {
+      "name": "Construction Proposal Template",
+      "category": "templates",
+      "url": "/templates/construction-proposal-template/",
+      "keyword": "construction proposal template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "proposal-generator",
+        "construction-estimate-template"
+      ]
+    },
+    {
+      "name": "Scope of Work Template",
+      "category": "templates",
+      "url": "/templates/scope-of-work-template/",
+      "keyword": "scope of work template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "scope-of-work-generator",
+        "work-order-generator"
+      ]
+    },
+    {
+      "name": "Service Proposal Template",
+      "category": "templates",
+      "url": "/templates/service-proposal-template/",
+      "keyword": "service proposal template",
+      "method": null,
+      "references": [],
+      "testStatus": "See automated test suite; independent review not established by registry",
+      "publicationStatus": "registered for static export",
+      "related": [
+        "proposal-generator",
+        "service-pricing-calculator"
+      ]
+    },
+    {
       "name": "Cubic Feet to Cubic Yards Chart",
       "category": "reference-charts",
       "url": "/charts/cubic-feet-to-cubic-yards-chart/",

@@ -303,15 +303,24 @@ const templateCalculator: Record<string, string> = {
   electrical: "material-cost", fencing: "fence", masonry: "concrete-block",
   "pressure-washing": "square-footage", siding: "siding", tile: "tile",
 };
+const businessTemplateLinks: Record<string, string[]> = {
+  "work-estimate-template": ["labor-cost-calculator", "estimate-generator"],
+  "contractor-estimate-template": ["project-cost-calculator", "change-order-generator"],
+  "job-estimate-template": ["cost-per-square-foot-calculator", "estimate-generator"],
+  "construction-proposal-template": ["proposal-generator", "construction-estimate-template"],
+  "scope-of-work-template": ["scope-of-work-generator", "work-order-generator"],
+  "service-proposal-template": ["proposal-generator", "service-pricing-calculator"],
+};
 const roadmapTemplateTools: Tool[] = Object.entries(roadmapTemplates).map(([slug, preset]) => {
   const name = title(slug);
   const trade = slug.replace(/-estimate-template$/, "");
+  const businessLinks = businessTemplateLinks[slug];
   return {
     slug, path: "/templates/" + slug, name, category: "templates",
-    group: "Trade estimate templates", icon: "estimate", description: preset.intro,
+    group: businessLinks ? "Business templates" : "Trade estimate templates", icon: "estimate", description: preset.intro,
     seoTitle: "Free " + name,
     seoDescription: preset.intro + " Edit scope, line items and rates, then download a PDF.",
-    keyword: name.toLowerCase(), related: [templateCalculator[trade] + "-calculator", "estimate-generator"],
+    keyword: name.toLowerCase(), related: businessLinks ?? [templateCalculator[trade] + "-calculator", "estimate-generator"],
   };
 });
 const generatorRelated: Record<string, string> = {
