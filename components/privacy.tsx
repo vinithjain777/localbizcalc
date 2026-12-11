@@ -15,14 +15,14 @@ const analytics = Boolean(
   ),
   advertising = advertisingEnabled && /^ca-pub-\d{16}$/.test(brand.publisher),
   clarityEnabled = /^[a-z0-9]+$/.test(brand.clarity),
-  hasOptionalServices = analytics || advertising || clarityEnabled;
+  hasOptionalServices = analytics || advertising;
 function allowClarity() {
   if (document.getElementById("tk-clarity")) return;
   const clarity: Clarity = (...args) => (clarity.q ??= []).push(args);
   window.clarity ??= clarity;
   window.clarity("consentv2", {
     ad_Storage: "denied",
-    analytics_Storage: "granted",
+    analytics_Storage: "denied",
   });
   script("tk-clarity", "https://www.clarity.ms/tag/" + brand.clarity, false);
 }
@@ -38,10 +38,14 @@ function script(id: string, url: string, anonymous = true) {
 export function PrivacyControls() {
   const [ask, setAsk] = useState(false);
   useEffect(() => {
+    try {
+      if (clarityEnabled && localStorage.getItem(consentKey) !== "no") allowClarity();
+    } catch {
+      // Browser storage may be unavailable.
+    }
     if (!hasOptionalServices) return;
     function refresh() {
       if (consent()) {
-        if (clarityEnabled) allowClarity();
         window.dataLayer ??= [];
         if (/^GTM-[A-Z0-9]+$/.test(brand.gtm)) {
           window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
@@ -93,7 +97,7 @@ export function PrivacyControls() {
     <aside className="consent">
       <strong>Privacy preferences</strong>
       <p>
-        Allow optional {clarityEnabled ? "usage analytics and masked session recordings" : "usage analytics"}
+        Allow optional usage analytics
         {advertising ? " and advertising" : ""} on this device?
       </p>
       <div className="btn-row">
@@ -124,12 +128,13 @@ export function DataActions() {
       >
         Delete all browser drafts
       </button>
-      {hasOptionalServices && (
+      {(hasOptionalServices || clarityEnabled) && (
         <button
           className="btn"
           onClick={() => {
             try {
-              localStorage.removeItem(consentKey);
+              if (clarityEnabled && !hasOptionalServices) localStorage.setItem(consentKey, "no");
+              else localStorage.removeItem(consentKey);
               window.clarity?.("consentv2", {
                 ad_Storage: "denied",
                 analytics_Storage: "denied",
@@ -140,7 +145,7 @@ export function DataActions() {
             }
           }}
         >
-          Change privacy preferences
+          {clarityEnabled && !hasOptionalServices ? "Stop Clarity analytics on this device" : "Change privacy preferences"}
         </button>
       )}
       <span role="status">{msg}</span>

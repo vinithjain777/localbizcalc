@@ -68,28 +68,19 @@ try {
       requests++;
       await route.fulfill({ contentType: "application/javascript", body: "" });
     });
+    const loaded = page.waitForResponse(tag);
     await go("/privacy-policy/");
     const banner = page.getByRole("complementary").filter({ hasText: "Privacy preferences" });
-    await banner.waitFor();
-    assert.equal(await page.locator("body").getAttribute("data-clarity-mask"), "True");
-    assert.equal(requests, 0);
-    await banner.getByRole("button", { name: "Decline" }).click();
-    await go("/privacy-policy/");
-    assert.equal(await banner.count(), 0);
-    assert.equal(requests, 0);
-    await page.getByRole("button", { name: "Change privacy preferences" }).click();
-    await banner.waitFor();
-    const loaded = page.waitForResponse(tag);
-    await banner.getByRole("button", { name: "Allow" }).click();
     await loaded;
+    assert.equal(await page.locator("body").getAttribute("data-clarity-mask"), "True");
+    assert.equal(await banner.count(), 0);
     assert.equal(requests, 1);
     assert.deepEqual(await page.evaluate(() => window.clarity.q), [
-      ["consentv2", { ad_Storage: "denied", analytics_Storage: "granted" }],
+      ["consentv2", { ad_Storage: "denied", analytics_Storage: "denied" }],
     ]);
-    await page.getByRole("button", { name: "Change privacy preferences" }).click();
-    await banner.waitFor();
+    await page.getByRole("button", { name: "Stop Clarity analytics on this device" }).click();
+    await go("/privacy-policy/");
     assert.equal(requests, 1);
-    await banner.getByRole("button", { name: "Decline" }).click();
   }
   await go("/");
   await page.screenshot({ path: ".qa/home-desktop.png", fullPage: false });

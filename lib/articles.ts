@@ -117,7 +117,7 @@ export const articles: Record<string, Article> = {
       },
       {
         heading: "Microsoft Clarity",
-        body: "If you allow optional analytics, Microsoft Clarity uses cookies and records interactions such as clicks, scrolling and visits to help us understand how the site is used. Visited URLs and browser or device information may be collected. The site marks page content, including calculator fields and document previews, for masking in recordings. Use Change privacy preferences below to review or withdraw your choice.",
+        body: "Microsoft Clarity collects usage data and may record interactions such as clicks and scrolling. Clarity runs with analytics and advertising cookie consent denied. Visited URLs and browser or device information may be collected. Page content, including calculator fields and document previews, is marked for masking. Use the control below to stop Clarity analytics on this device.",
       },
       {
         heading: "Advertising and email",
