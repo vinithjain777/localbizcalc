@@ -319,7 +319,7 @@ export function Calculator({ tool }: { tool: Tool }) {
                     slug: tool.slug,
                     scope: config.scope,
                     system: !hasUnits
-                      ? "USD"
+                      ? id === "feet-and-inches" ? "US customary inputs" : "USD"
                       : input.system === "US"
                         ? "US customary units"
                         : "Metric units",

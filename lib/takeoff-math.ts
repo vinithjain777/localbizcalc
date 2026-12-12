@@ -20,8 +20,9 @@ export type CostRow = {
   rate: number;
   amount: number;
 };
+export type ResultLine = { label: string; value: number | null; unit: string; display?: string };
 export type CalculationReport = {
-  lines: { label: string; value: number | null; unit: string }[];
+  lines: ResultLine[];
   amount: number;
   primary: string;
   steps: string[];

@@ -62,12 +62,12 @@ export type Ctx = {
   ceil: (x: number) => number;
   sum: (rows: Data[], fn: (row: Data) => number) => number;
   f: (x: number) => string;
-  line: (label: string, value: number | null, unit?: string) => void;
+  line: (label: string, value: number | null, unit?: string, display?: string) => void;
   money: (label: string, value: number) => void;
   /** Money line that becomes the headline result and the estimate amount. */
   total: (label: string, value: number) => void;
   /** Non-money headline result for measurement tools. */
-  main: (label: string, value: number, unit?: string) => void;
+  main: (label: string, value: number, unit?: string, display?: string) => void;
   detail: (name: string, quantity: number, unit: string, rate: number) => void;
   step: (text: string) => void;
 };
@@ -88,8 +88,8 @@ export function makeCtx(spec: Spec, input: Inputs) {
     costs: CostRow[] = [];
   let amount = 0,
     primary = "";
-  const line: Ctx["line"] = (label, value, unit = "") =>
-    void lines.push({ label, value, unit });
+  const line: Ctx["line"] = (label, value, unit = "", display) =>
+    void lines.push(display === undefined ? { label, value, unit } : { label, value, unit, display });
   const ctx: Ctx = {
     v,
     rows,
@@ -116,8 +116,8 @@ export function makeCtx(spec: Spec, input: Inputs) {
       amount = x;
       primary = label;
     },
-    main: (label, x, unit = "") => {
-      line(label, x, unit);
+    main: (label, x, unit = "", display) => {
+      line(label, x, unit, display);
       amount = x;
       primary = label;
     },

@@ -350,7 +350,7 @@ export function activeGroups(id: string, v: Data) {
       : id !== "drywall" || g.key !== "walls" || v.mode === "Individual walls",
   );
 }
-export type Result = { label: string; value: number | null; unit: string };
+export type Result = CalculationReport["lines"][number];
 export function calculate(id: string, input: Inputs): CalculationReport {
   const spec = specs[id],
     v = input.values,
@@ -1128,6 +1128,7 @@ export function diagramFor(id: string, input: Inputs): Diagram {
   return extraById[id].diagram(makeCtx(specs[id], input).ctx);
 }
 export function formatResult(r: Result) {
+  if (r.display !== undefined) return r.display;
   if (r.value === null) return "Undefined";
   const formatted = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: r.unit === "$" ? 2 : 3,

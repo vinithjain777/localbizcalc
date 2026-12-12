@@ -887,6 +887,7 @@ const FI_ADD = "Add",
   FI_SUB = "Subtract",
   FI_MUL = "Multiply by a number",
   FI_DIV = "Divide by a number",
+  FI_CONVERT = "Convert one measurement",
   FI_RATIO = "Divide A by B (ratio)";
 const fraction = (s: string) => {
   const [a, b] = s.split("/");
@@ -912,13 +913,14 @@ function formatSixteenths(s: number) {
   return (s < 0 ? "-" : "") + parts.join(" ");
 }
 const toSixteenths = (inches: number) => {
-  const r = Math.round(Math.abs(inches) * 16 + 1e-9);
+  const r = Math.round(Math.abs(inches) * 16);
+  if (!Number.isSafeInteger(r)) throw Error("Result is too large to show accurately in sixteenths of an inch.");
   return (inches < 0 ? -r : r) || 0;
 };
 function lengthResult(c: Ctx) {
   const a = inchesOf(c, "A"),
     op = c.v.op;
-  if (op === FI_RATIO) return a;
+  if (op === FI_RATIO || op === FI_CONVERT) return a;
   if (op === FI_ADD) return a + inchesOf(c, "B");
   if (op === FI_SUB) return a - inchesOf(c, "B");
   if (op === FI_MUL) return a * +c.v.factor;
@@ -932,30 +934,30 @@ const feetAndInches: ExtraCalc = {
   category: "construction-calculators",
   keyword: "feet and inches calculator",
   description:
-    "Add, subtract, multiply and divide measurements written in feet, inches and sixteenths, with the answer in feet and inches and in metric.",
+    "Add, subtract, scale or convert measurements. Read the answer in feet and fractional inches, decimal feet and metric units.",
   snippet:
-    "Add, subtract, multiply or divide feet-and-inches measurements with fractions to 1/16 inch. See the result as ft and in, decimal feet, mm, cm and meters.",
+    "Add, subtract, scale or convert feet and inches. Get a tape-measure result to the nearest 1/16 inch and decimal and metric conversions before rounding.",
   related: ["linear-feet", "square-footage", "board-foot"],
   spec: {
     fields: [
-      select("op", "Operation", [FI_ADD, FI_SUB, FI_MUL, FI_DIV, FI_RATIO]),
+      select("op", "Operation", [FI_ADD, FI_SUB, FI_MUL, FI_DIV, FI_RATIO, FI_CONVERT]),
       count("ftA", "Feet (A)", 5, 0),
-      n("inA", "Inches (A)", 3, undefined, 0, 11.9999),
+      n("inA", "Inches (A)", 3, undefined, 0, 120_000_000),
       { ...select("fracA", "Fraction (A)", FRACTIONS), initial: "1/2" },
       count("ftB", "Feet (B)", 2, 0),
-      n("inB", "Inches (B)", 6, undefined, 0, 11.9999),
+      n("inB", "Inches (B)", 6, undefined, 0, 120_000_000),
       { ...select("fracB", "Fraction (B)", FRACTIONS), initial: "1/4" },
       pos("factor", "Number to multiply or divide by", 2),
     ],
-    tip: "Inches can include a decimal, and the fraction is added on top. Results are rounded to the nearest 1/16 inch.",
+    tip: "Enter decimal inches or use the fraction picker. The tape-measure answer rounds to the nearest 1/16 inch. Conversions use the length before that rounding.",
   },
   help: {
-    op: "Add or subtract measurement B, multiply or divide A by a plain number, or divide A by B to see how many times B fits in A.",
+    op: "Select Convert one measurement for unit conversions. Use Add or Subtract for two lengths, or choose a division or multiplication operation.",
     ftA: "Whole feet of measurement A.",
-    inA: "Inches of measurement A, from 0 to 11.9999. A decimal such as 3.25 is allowed.",
+    inA: "Enter inches of measurement A, including a total inches value such as 68.25. Keep the fraction at 0 if you already entered it as a decimal.",
     fracA: "Fraction of an inch added to A, in sixteenths.",
     ftB: "Whole feet of measurement B.",
-    inB: "Inches of measurement B, from 0 to 11.9999. A decimal such as 6.5 is allowed.",
+    inB: "Enter inches of measurement B, including decimal or total inches.",
     fracB: "Fraction of an inch added to B, in sixteenths.",
     factor:
       "The plain number that measurement A is multiplied or divided by, such as 3 to split a length into thirds.",
@@ -964,7 +966,7 @@ const feetAndInches: ExtraCalc = {
     advanced: [],
     secondary: "Decimal feet",
     scope:
-      "Includes feet-and-inch arithmetic rounded to 1/16 inch. It does not add saw kerf, waste or material allowances.",
+      "Shows feet and inches to the nearest 1/16 inch. Decimal and metric conversions use the measurement before tape rounding. Allow separately for saw kerf and waste.",
     measure:
       "Enter whole feet, then inches and the nearest fraction from your tape. There is no unit switch because the inputs are feet and inches.",
     estimate: false,
@@ -978,16 +980,19 @@ const feetAndInches: ExtraCalc = {
   compute: (c) => {
     const op = c.v.op,
       a = inchesOf(c, "A"),
-      aText = formatSixteenths(Math.round(a * 16)),
-      aStep = "A = " + c.f(a) + " in (" + aText + ")";
+      aStep = "A = " + c.f(a) + " in";
     if (op === FI_RATIO) {
       const b = inchesOf(c, "B");
       if (b <= 0)
         throw Error("Measurement B must be longer than zero to divide by it.");
-      const ratio = a / b,
-        whole = Math.floor(ratio + 1e-9);
+      const ratio = a / b;
+      if (ratio >= Number.MAX_SAFE_INTEGER) throw Error("The piece count is too large to calculate accurately.");
+      const nearest = Math.round(ratio);
+      const whole = Math.abs(ratio - nearest) <= 2 * Number.EPSILON * ratio
+        ? nearest
+        : Math.floor(ratio);
       c.step(
-        aStep + " and B = " + c.f(b) + " in (" + formatSixteenths(Math.round(b * 16)) + ").",
+        aStep + " and B = " + c.f(b) + " in.",
       );
       c.step(
         "A ÷ B = " + c.f(a) + " ÷ " + c.f(b) + " = " + c.f(ratio) + ", so B fits " + whole + " whole time" + (whole === 1 ? "" : "s") + " in A.",
@@ -999,24 +1004,24 @@ const feetAndInches: ExtraCalc = {
       c.line("B in inches", b, "in");
       return;
     }
-    const s = toSixteenths(lengthResult(c)),
-      inches = s / 16,
+    const inches = lengthResult(c),
+      s = toSixteenths(inches),
       abs = Math.abs(s),
       text = formatSixteenths(s),
       symbol = { [FI_ADD]: "+", [FI_SUB]: "−", [FI_MUL]: "×", [FI_DIV]: "÷" }[op];
     const right =
       op === FI_ADD || op === FI_SUB
-        ? "B = " + c.f(inchesOf(c, "B")) + " in (" + formatSixteenths(Math.round(inchesOf(c, "B") * 16)) + ")"
+        ? "B = " + c.f(inchesOf(c, "B")) + " in"
         : "the number is " + c.f(+c.v.factor);
-    c.step(aStep + " and " + right + ".");
+    c.step(op === FI_CONVERT ? aStep + "." : aStep + " and " + right + ".");
     c.step(
-      "A " +
+      (op === FI_CONVERT ? "A" : "A " +
         symbol +
-        (op === FI_ADD || op === FI_SUB ? " B" : " " + c.f(+c.v.factor)) +
+        (op === FI_ADD || op === FI_SUB ? " B" : " " + c.f(+c.v.factor))) +
         " = " +
         c.f(lengthResult(c)) +
         " in, rounded to the nearest 1/16 in: " +
-        c.f(inches) +
+        c.f(s / 16) +
         " in = " +
         text +
         ".",
@@ -1030,8 +1035,9 @@ const feetAndInches: ExtraCalc = {
         c.f(inches * 0.0254) +
         " m.",
     );
-    c.main("Total inches", inches, "in");
-    c.line("Decimal feet", inches / 12, "ft");
+    c.main("Feet and inches (nearest 1/16)", s / 16, "in", text);
+    c.line("Total inches", inches, "in", c.f(inches) + " in");
+    c.line("Decimal feet", inches / 12, "ft", c.f(inches / 12) + " ft");
     c.line("Whole feet", Math.floor(abs / 192), "ft");
     c.line("Remaining whole inches", Math.floor((abs % 192) / 16), "in");
     c.line("Fraction of an inch", (abs % 16) / 16, "in");
@@ -1056,16 +1062,16 @@ const feetAndInches: ExtraCalc = {
   },
   guide: {
     formula:
-      "Convert each measurement to inches (feet × 12 + inches + fraction), do the arithmetic in inches, round to the nearest 1/16 inch, then split the result back into whole feet, whole inches and a fraction. Metric follows from 1 inch = 25.4 mm.",
+      "Convert each measurement to total inches and perform the arithmetic. Use that result for conversions with 1 inch = 25.4 mm. Round separately to the nearest 1/16 inch for the feet-and-inches display.",
     example:
       "5 ft 3 1/2 in is 63.5 in and 2 ft 6 1/4 in is 30.25 in. Added together they make 93.75 in, which is 7 ft 9 3/4 in, 7.8125 ft or 2,381.25 mm.",
     steps: [
       "Choose the operation and enter measurement A in feet, inches and a fraction.",
       "Enter measurement B, or the number to multiply or divide by, depending on the operation.",
-      "Read the total in inches, the feet-and-inches text in the steps and the metric equivalents.",
+      "Read the tape-measure answer at the top of the results. Use the decimal and metric rows for conversions.",
     ],
     limits:
-      "Answers are rounded to the nearest 1/16 inch, so very small fractions are lost. A subtraction can be negative and the feet, inches and fraction lines then show the size of the answer while the sign stays on the total.",
+      "The tape answer rounds to the nearest 1/16 inch. A negative subtraction keeps its minus sign in the headline and conversions. The whole-feet, whole-inches and fraction rows show the magnitude.",
     faq: [
       [
         "How do I add feet and inches by hand?",
@@ -1080,7 +1086,8 @@ const feetAndInches: ExtraCalc = {
   method: {
     equations: [
       ["To inches", tex`m=12\,F+I+\frac{q}{16}`],
-      ["Operation", tex`r=m_A\pm m_B,\qquad r=m_A\,k,\qquad r=\frac{m_A}{k},\qquad r=\frac{m_A}{m_B}`],
+      ["Length operations", tex`r=m_A\pm m_B,\qquad r=m_A\,k,\qquad r=\frac{m_A}{k},\qquad r=m_A`],
+      ["Ratio", tex`\text{ratio}=\frac{m_A}{m_B}`],
       ["Back to feet and inches", tex`s=\operatorname{round}(16\,|r|),\qquad F=\left\lfloor\frac{s}{192}\right\rfloor,\quad I=\left\lfloor\frac{s \bmod 192}{16}\right\rfloor,\quad q=s \bmod 16`],
     ],
     variables: [
@@ -1093,7 +1100,7 @@ const feetAndInches: ExtraCalc = {
       ["s", "Result in whole sixteenths of an inch after rounding."],
     ],
     interpretation:
-      "Use the rounded total for cut lists and layout. If a result lands exactly halfway between two sixteenths, it rounds up in size, so check critical cuts against the unrounded inches in the steps.",
+      "Use the nearest-sixteenth result for tape measurements and the decimal rows when carrying the length into another calculation. Halfway results round away from zero.",
     referenceTitle: "Fractions of an inch in decimals and millimeters",
     referenceHeaders: ["Length", "Decimal and metric"],
     referenceRows: [
@@ -1105,7 +1112,7 @@ const feetAndInches: ExtraCalc = {
     ],
     mistakes: [
       "Typing 6 3/4 into the inches box as 6.34 instead of choosing 3/4 in the fraction list.",
-      "Entering 12 or more inches instead of carrying the extra into the feet box.",
+      "Entering the same fractional part in both the decimal inches field and the fraction picker.",
       "Forgetting that a subtraction can go below zero when B is longer than A.",
     ],
     sources: [sources.inch, sources.foot, sources.nist],

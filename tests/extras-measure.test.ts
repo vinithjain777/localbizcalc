@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculate } from "../lib/calculators";
+import { calculate, formatResult } from "../lib/calculators";
 import { close, inputs, line } from "./helpers";
 
 const FT2 = 0.09290304,
@@ -173,7 +173,8 @@ test("linear-feet validates only the fields the mode uses", () => {
 test("feet-and-inches adds two measurements", () => {
   const d = inputs("feet-and-inches");
   const r = calculate("feet-and-inches", d);
-  assert.equal(r.primary, "Total inches");
+  assert.equal(r.primary, "Feet and inches (nearest 1/16)");
+  assert.equal(formatResult(r.lines[0]), "7 ft 9 3/4 in");
   close(line("feet-and-inches", d, "Total inches"), 93.75);
   close(line("feet-and-inches", d, "Decimal feet"), 7.8125);
   close(line("feet-and-inches", d, "Whole feet"), 7);
@@ -190,16 +191,18 @@ test("feet-and-inches rounds to the nearest sixteenth", () => {
   const half = inputs("feet-and-inches", {
     op: "Divide by a number", ftA: "0", inA: "0", fracA: "1/16", factor: "2",
   });
-  close(line("feet-and-inches", half, "Total inches"), 0.0625);
+  close(line("feet-and-inches", half, "Total inches"), 0.03125);
+  close(line("feet-and-inches", half, "Millimeters"), 0.79375);
+  assert.equal(formatResult(calculate("feet-and-inches", half).lines[0]), "1/16 in");
   const third = inputs("feet-and-inches", {
     op: "Divide by a number", ftA: "0", inA: "0", fracA: "1/16", factor: "3",
   });
-  close(line("feet-and-inches", third, "Total inches"), 0);
+  close(line("feet-and-inches", third, "Total inches"), 1 / 48);
   assert.ok(calculate("feet-and-inches", third).steps.some((s) => s.endsWith("= 0 in.")));
   const decimal = inputs("feet-and-inches", {
     op: "Add", ftA: "0", inA: "11.9999", fracA: "15/16", ftB: "0", inB: "0", fracB: "0",
   });
-  close(line("feet-and-inches", decimal, "Total inches"), 12.9375);
+  close(line("feet-and-inches", decimal, "Total inches"), 12.9374);
 });
 
 test("feet-and-inches multiplies, subtracts and takes ratios", () => {
@@ -219,12 +222,18 @@ test("feet-and-inches multiplies, subtracts and takes ratios", () => {
   close(line("feet-and-inches", ratio, "Whole pieces of B in A"), 6);
 });
 
-test("feet-and-inches rejects zero divisors and oversized inches", () => {
+test("feet-and-inches converts a single total-inches value and ignores unused fields", () => {
+  const d = inputs("feet-and-inches", { op: "Convert one measurement", ftA: "0", inA: "68.25", fracA: "0", ftB: "", factor: "" });
+  assert.equal(formatResult(calculate("feet-and-inches", d).lines[0]), "5 ft 8 1/4 in");
+  close(line("feet-and-inches", d, "Millimeters"), 1733.55);
+});
+
+test("feet-and-inches rejects zero divisors and negative inches", () => {
   const zero = inputs("feet-and-inches", {
     op: "Divide A by B (ratio)", ftB: "0", inB: "0", fracB: "0",
   });
   assert.throws(() => calculate("feet-and-inches", zero), /longer than zero/);
-  assert.throws(() => calculate("feet-and-inches", inputs("feet-and-inches", { inA: "12" })), /maximum is 11.9999/);
+  assert.throws(() => calculate("feet-and-inches", inputs("feet-and-inches", { inA: "-1" })), /minimum is 0/);
   assert.throws(
     () => calculate("feet-and-inches", inputs("feet-and-inches", { op: "Divide by a number", factor: "0" })),
     /greater than zero/,

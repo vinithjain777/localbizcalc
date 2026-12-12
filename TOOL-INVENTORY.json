@@ -793,7 +793,7 @@
       "category": "construction-calculators",
       "url": "/feet-and-inches-calculator/",
       "keyword": "feet and inches calculator",
-      "method": "Convert each measurement to inches (feet × 12 + inches + fraction), do the arithmetic in inches, round to the nearest 1/16 inch, then split the result back into whole feet, whole inches and a fraction. Metric follows from 1 inch = 25.4 mm.",
+      "method": "Convert each measurement to total inches and perform the arithmetic. Use that result for conversions with 1 inch = 25.4 mm. Round separately to the nearest 1/16 inch for the feet-and-inches display.",
       "references": [
         {
           "title": "Inch (Wikipedia)",

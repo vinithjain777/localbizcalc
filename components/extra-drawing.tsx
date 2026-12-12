@@ -181,14 +181,14 @@ function Pool({ d }: { d: Diagram }) {
 }
 
 function Ruler({ d }: { d: Diagram }) {
-  const total = safe(d.ratios[0]),
+  const total = Number.isFinite(d.ratios[0]) ? Math.max(0, d.ratios[0]) : 0,
     feet = Math.max(1, Math.ceil(total / 12)),
-    step = feet <= 12 ? 12 : feet <= 60 ? 60 : feet <= 600 ? 120 : 1200,
-    span = Math.ceil(total / step) * step,
+    step = Math.max(1, Math.ceil(feet / 6)) * 12,
+    ticks = Math.max(1, Math.ceil(total / step)),
+    span = ticks * step,
     w = 260,
     x = 30,
     y = 70;
-  const ticks = Math.max(1, Math.round(span / step));
   return (
     <>
       <rect x={x} y={y} width={w} height={26} fill="#fff6d6" stroke={blue} strokeWidth={1.2} />
