@@ -304,7 +304,10 @@ try {
     await page.getByLabel("Unit price", { exact: true }).first().inputValue(),
     "3728.75",
   );
-  await page.getByRole("button", { name: "Convert to invoice" }).click();
+  await Promise.all([
+    page.waitForURL(url + "/invoice-generator/", { waitUntil: "networkidle" }),
+    page.getByRole("button", { name: "Convert to invoice" }).click(),
+  ]);
   await page.waitForFunction(() =>
     document.querySelector('input[value="Private workshop"]'),
   );
