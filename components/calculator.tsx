@@ -159,7 +159,12 @@ export function Calculator({ tool }: { tool: Tool }) {
     }
   }
   const estimable = config.estimate !== false,
-    hasUnits = spec.fields.some((f) => f.dim);
+    hasUnits = spec.fields.some((f) => f.dim) ||
+      spec.groups?.some((group) => group.fields.some((f) => f.dim));
+  const reportSystem = hasUnits
+    ? input.system === "US" ? "US customary units" : "Metric units"
+    : id === "feet-and-inches" ? "US customary inputs"
+    : result?.lines.some((line) => line.unit === "$") ? "USD" : "Units as shown";
   return (
     <div className="workspace calculator-workspace" id="calculator">
       <section className="panel">
@@ -318,11 +323,7 @@ export function Calculator({ tool }: { tool: Tool }) {
                     title: tool.name,
                     slug: tool.slug,
                     scope: config.scope,
-                    system: !hasUnits
-                      ? id === "feet-and-inches" ? "US customary inputs" : "USD"
-                      : input.system === "US"
-                        ? "US customary units"
-                        : "Metric units",
+                    system: reportSystem,
                     inputs: inputRows,
                     result,
                   }}

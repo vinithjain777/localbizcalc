@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculate, formatResult } from "../lib/calculators";
+import { calculate, formatResult, type Data } from "../lib/calculators";
 import { close, inputs, line } from "./helpers";
 
 const FT2 = 0.09290304,
@@ -345,8 +345,35 @@ test("roof-pitch enforces the angle range", () => {
   const angle = (a: string) => inputs("roof-pitch", { mode: "Angle", angle: a });
   assert.doesNotThrow(() => calculate("roof-pitch", angle("89.99")));
   assert.throws(() => calculate("roof-pitch", angle("90")), /maximum is 89.99/);
-  assert.throws(() => calculate("roof-pitch", angle("0")), /greater than zero/);
+  assert.throws(() => calculate("roof-pitch", angle("-1")), /minimum is 0/);
   assert.throws(() => calculate("roof-pitch", inputs("roof-pitch", { run: "0" })), /greater than zero/);
+});
+
+test("flat roof geometry agrees in all three input modes", () => {
+  const variants: Data[] = [
+    { mode: "Angle", angle: "0" },
+    { mode: "Pitch (rise per 12)", pitch: "0" },
+    { mode: "Rise and run", rise: "0" },
+  ];
+  for (const data of variants) {
+    const d = inputs("roof-pitch", data);
+    close(line("roof-pitch", d, "Slope factor"), 1);
+    close(line("roof-pitch", d, "Total rise"), 0);
+    close(line("roof-pitch", d, "Rafter length"), 12);
+  }
+});
+
+test("dimensioned limits follow the units shown in grouped fields", () => {
+  const atMinimum = inputs("square-footage", {}, { areas: [{ length: "1e-9" }] }, "Metric");
+  close(line("square-footage", atMinimum, "Square feet"), 1e-8);
+  const aboveMaximum = inputs("square-footage", {}, { areas: [{ length: "1.1e12" }] }, "Metric");
+  assert.throws(() => calculate("square-footage", aboveMaximum), /maximum is/);
+});
+
+test("result formatting distinguishes a tiny measured value from zero", () => {
+  assert.equal(formatResult({ label: "Area", value: 0.0002, unit: "m²" }), "0.0002 m²");
+  assert.equal(formatResult({ label: "Area", value: 0.000001, unit: "m²" }), "1.000e-6 m²");
+  assert.equal(formatResult({ label: "Area", value: 0, unit: "m²" }), "0 m²");
 });
 
 test("pipe-volume holds water in a 4 in pipe 100 ft long", () => {

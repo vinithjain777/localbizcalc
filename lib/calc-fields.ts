@@ -92,6 +92,13 @@ export type Group = {
   initial: number;
 };
 export type Spec = { fields: Field[]; groups?: Group[]; tip?: string };
+export function fieldBounds(field: Field, system: System) {
+  const factor = field.dim && system === "Metric" ? dimensions[field.dim][2] : 1;
+  return {
+    min: (field.min ?? 0) * factor,
+    max: (field.max ?? 1e12) * factor,
+  };
+}
 export const n = (
   key: string,
   label: string,

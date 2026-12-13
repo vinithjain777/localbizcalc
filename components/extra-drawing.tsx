@@ -115,16 +115,17 @@ function Wall({ d }: { d: Diagram }) {
 }
 
 function Roof({ d }: { d: Diagram }) {
-  const [run, rise] = d.ratios.map(safe),
+  const run = safe(d.ratios[0]),
+    rise = d.ratios[1] === 0 ? 0 : safe(d.ratios[1]),
     m = Math.max(run, rise),
     w = (200 * run) / m,
-    h = clamp((110 * rise) / m, 12, 110),
+    h = rise === 0 ? 0 : clamp((110 * rise) / m, 12, 110),
     x = 60,
     y = 135;
   return (
     <>
       <polygon points={`${x},${y} ${x + w},${y} ${x + w},${y - h}`} fill={paler} {...stroke} />
-      <path d={`M${x + w - 12},${y} v-12 h12`} fill="none" stroke={blue} />
+      {rise > 0 && <path d={`M${x + w - 12},${y} v-12 h12`} fill="none" stroke={blue} />}
       <Label x={x + w / 2} y={y + 15}>{d.labels[0]}</Label>
       <Label x={x + w + 6} y={y - h / 2 + 3} anchor="start">{d.labels[1]}</Label>
       <Label x={x + w / 2 - 14} y={y - h / 2 - 8}>{d.labels[2]}</Label>

@@ -121,6 +121,12 @@ try {
       await page.getByLabel("Length (m)", { exact: true }).waitFor();
       await audit("calculator");
     }
+    if (route === "/square-footage-calculator/") {
+      await page.getByRole("button", { name: "Metric", exact: true }).click();
+      const length = page.getByLabel("Length or triangle base (m)", { exact: true });
+      assert.ok(Math.abs(Number(await length.inputValue()) - 6.096) < 0.0001);
+      assert.match(await page.locator(".result-line").first().innerText(), /18\.581 m²/);
+    }
     const markup = await (await page.request.get(url + route)).text();
     assert.ok(
       markup.includes("<math") &&

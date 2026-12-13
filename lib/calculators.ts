@@ -7,6 +7,7 @@ import {
 import { fenceTakeoff } from "./fence-takeoff";
 import {
   dimensions,
+  fieldBounds,
   n,
   pos,
   count,
@@ -358,6 +359,7 @@ export function calculate(id: string, input: Inputs): CalculationReport {
   function check(fs: Field[], d: Data, prefix = "") {
     for (const f of fs) {
       if (!visible(id, f.key, d)) continue;
+      const { min, max } = fieldBounds(f, input.system);
       const raw =
           d[f.key] ??
           (id === "fence" && ["bearing", "end", "waste"].includes(f.key)
@@ -371,8 +373,8 @@ export function calculate(id: string, input: Inputs): CalculationReport {
             ? !raw.trim()
             : raw.trim() === "" ||
               !Number.isFinite(x) ||
-              x < (f.min ?? 0) ||
-              x > (f.max ?? 1e12) ||
+              x < min ||
+              x > max ||
               (f.integer && !Number.isInteger(x))
       )
         throw Error(
@@ -387,12 +389,12 @@ export function calculate(id: string, input: Inputs): CalculationReport {
                   ? "enter a value."
                   : f.integer && !Number.isInteger(x)
                     ? "enter a whole number."
-                    : x < (f.min ?? 0)
-                      ? f.min === 1e-9
+                    : x < min
+                      ? f.min === 1e-9 && x <= 0
                         ? "enter a value greater than zero."
-                        : "minimum is " + f.min + "."
-                      : x > (f.max ?? 1e12)
-                        ? "maximum is " + f.max + "."
+                        : "minimum is " + readable(min) + "."
+                      : x > max
+                        ? "maximum is " + readable(max) + "."
                         : "enter a finite number."),
         );
     }
@@ -1130,6 +1132,9 @@ export function diagramFor(id: string, input: Inputs): Diagram {
 export function formatResult(r: Result) {
   if (r.display !== undefined) return r.display;
   if (r.value === null) return "Undefined";
+  if (r.unit !== "$" && Math.abs(r.value) > 0 && Math.abs(r.value) < 0.0005) {
+    return readable(r.value) + (r.unit ? " " + r.unit : "");
+  }
   const formatted = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: r.unit === "$" ? 2 : 3,
     ...(r.unit === "$" ? { style: "currency", currency: "USD" } : {}),

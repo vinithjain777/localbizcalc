@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import { CircleHelp } from "lucide-react";
 import { unit, type Field, type System } from "@/lib/calculators";
 import { guidance } from "@/lib/calculator-settings";
+import { fieldBounds } from "@/lib/calc-fields";
 export function CalculatorField({
   tool,
   field,
@@ -24,6 +25,7 @@ export function CalculatorField({
     u = unit(field, system),
     label = field.label + (u ? " (" + u + ")" : ""),
     tip = guidance(tool, field);
+  const { min, max } = fieldBounds(field, system);
   const display =
     !editing && field.dim && raw.trim() && Number.isFinite(+raw)
       ? String(Number(Number(raw).toPrecision(7)))
@@ -64,8 +66,8 @@ export function CalculatorField({
           id={id}
           type={field.text ? "text" : "number"}
           value={display}
-          min={field.min}
-          max={field.max}
+          min={field.text ? undefined : min}
+          max={field.text ? undefined : max}
           step={field.integer ? 1 : "any"}
           maxLength={300}
           onFocus={() => setEditing(true)}

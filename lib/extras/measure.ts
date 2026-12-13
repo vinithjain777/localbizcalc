@@ -1540,10 +1540,10 @@ const roofPitch: ExtraCalc = {
   spec: {
     fields: [
       select("mode", "Known measurement", [RP_RR, RP_PITCH, RP_ANGLE]),
-      pos("rise", "Rise", 6, "length"),
+      n("rise", "Rise", 6, "length"),
       pos("run", "Run", 12, "length"),
-      pos("pitch", "Pitch (inches of rise per 12 in of run)", 6),
-      n("angle", "Roof angle (degrees)", 30, undefined, 0.000000001, 89.99),
+      n("pitch", "Pitch (inches of rise per 12 in of run)", 6),
+      n("angle", "Roof angle (degrees)", 30, undefined, 0, 89.99),
       pos("half", "Horizontal run of one slope (half the span)", 12, "length"),
     ],
     tip: "Rise and run only need the same unit; the ratio is what sets the pitch.",
