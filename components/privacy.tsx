@@ -10,6 +10,7 @@ declare global {
   }
 }
 type Clarity = ((...args: unknown[]) => void) & { q?: unknown[][] };
+const clarityOptOutKey = "tradekit:clarity-opt-out";
 const analytics = Boolean(
     /^G-[A-Z0-9]+$/.test(brand.ga) || /^GTM-[A-Z0-9]+$/.test(brand.gtm),
   ),
@@ -39,7 +40,8 @@ export function PrivacyControls() {
   const [ask, setAsk] = useState(false);
   useEffect(() => {
     try {
-      if (clarityEnabled && localStorage.getItem(consentKey) !== "no") allowClarity();
+      if (clarityEnabled && localStorage.getItem(clarityOptOutKey) !== "yes" &&
+          localStorage.getItem(consentKey) !== "no") allowClarity();
     } catch {
       // Browser storage may be unavailable.
     }
@@ -128,13 +130,12 @@ export function DataActions() {
       >
         Delete all browser drafts
       </button>
-      {(hasOptionalServices || clarityEnabled) && (
+      {clarityEnabled && (
         <button
           className="btn"
           onClick={() => {
             try {
-              if (clarityEnabled && !hasOptionalServices) localStorage.setItem(consentKey, "no");
-              else localStorage.removeItem(consentKey);
+              localStorage.setItem(clarityOptOutKey, "yes");
               window.clarity?.("consentv2", {
                 ad_Storage: "denied",
                 analytics_Storage: "denied",
@@ -145,7 +146,22 @@ export function DataActions() {
             }
           }}
         >
-          {clarityEnabled && !hasOptionalServices ? "Stop Clarity analytics on this device" : "Change privacy preferences"}
+          Stop Clarity analytics on this device
+        </button>
+      )}
+      {hasOptionalServices && (
+        <button className="btn" onClick={() => {
+          try {
+            if (clarityEnabled && localStorage.getItem(consentKey) === "no") {
+              localStorage.setItem(clarityOptOutKey, "yes");
+            }
+            localStorage.removeItem(consentKey);
+            location.reload();
+          } catch {
+            setMsg("Browser storage unavailable.");
+          }
+        }}>
+          Change privacy preferences
         </button>
       )}
       <span role="status">{msg}</span>

@@ -7,7 +7,7 @@ import { formulas } from "../lib/formulas";
 import { planners } from "../lib/planners";
 import { docPresets, roadmapTemplates } from "../lib/doc-presets";
 import { roadmapGenerators } from "../lib/doc-generator-packs";
-import { docSchema, newDoc, validateDoc, totals } from "../lib/documents";
+import { cashRate, docSchema, newDoc, round, validateDoc, totals } from "../lib/documents";
 import { calcGuides } from "../lib/calc-guides";
 import { tools } from "../lib/registry";
 import { paths } from "../lib/routes";
@@ -164,4 +164,22 @@ test("discount precedes tax, deductions and invoice payments", () => {
   assert.equal(totals(d, "change-order").at(-1)?.[1], 811);
   d.logo = "data:image/svg+xml,<svg/>";
   assert.equal(docSchema.safeParse(d).success, false);
+});
+test("document line totals round half cents and unit rates retain precision", () => {
+  assert.equal(round(10.075), 10.08);
+  assert.equal(round(-10.075), -10.08);
+  assert.equal(round(10.0749), 10.07);
+  assert.equal(round(0.1 * 100.75), 10.08);
+  assert.equal(round(-0.001), 0);
+  assert.equal(cashRate(0.225, "USD"), "$0.225");
+  const receipt = newDoc({
+    ...docPresets["receipt-generator"],
+    items: [
+      { description: "Parts", quantity: 1000, price: 0.225 },
+      { description: "Delivery", quantity: 1, price: 10.075 },
+    ],
+  });
+  const lines = Object.fromEntries(totals(receipt, "receipt"));
+  assert.equal(lines.Total, 235.08);
+  assert.equal(lines["Amount received"], 235.08);
 });

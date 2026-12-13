@@ -18,6 +18,7 @@ import {
   currencies,
   quantityOnlyKinds,
   cash,
+  cashRate,
   round,
   totals,
   docSchema,
@@ -651,7 +652,7 @@ export function DocumentPreview({ d, p }: { d: Doc; p: DocPreset }) {
                     <b>{i.itemName}</b>
                     <p>{i.description}</p>
                   </td>
-                  <td>{cash(i.price, d.currency)}</td>
+                  <td>{cashRate(i.price, d.currency)}</td>
                 </>
               ) : quantityOnlyKinds.has(p.kind) ? (
                 <>
@@ -662,7 +663,7 @@ export function DocumentPreview({ d, p }: { d: Doc; p: DocPreset }) {
                 <>
                   <td>{i.description}</td>
                   <td>{i.quantity}</td>
-                  <td>{cash(i.price, d.currency)}</td>
+                  <td>{cashRate(i.price, d.currency)}</td>
                   <td>{cash(round(i.quantity * i.price), d.currency)}</td>
                 </>
               )}

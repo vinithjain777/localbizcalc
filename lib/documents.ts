@@ -93,11 +93,17 @@ export function newDoc(p: DocPreset): Doc {
     discount: 0,
     paid: 0,
     original: 0,
-    received: p.items.reduce((s, i) => s + i.quantity * i.price, 0),
+    received: round(p.items.reduce((s, i) => s + round(i.quantity * i.price), 0)),
   };
 }
-export const round = (n: number) =>
-  (Math.sign(n) * Math.round((Math.abs(n) + Number.EPSILON) * 100)) / 100;
+export function round(n: number) {
+  const cents = Math.abs(n) * 100;
+  const halfway = Math.floor(cents) + 0.5;
+  // Recover a half cent displaced by floating-point arithmetic.
+  const nearHalf = Math.abs(cents - halfway) <= Math.min(0.25, Number.EPSILON * cents);
+  const magnitude = Math.round(nearHalf ? halfway : cents) / 100;
+  return magnitude === 0 ? 0 : Math.sign(n) * magnitude;
+}
 export function totals(d: Doc, kind: string) {
   const subtotal = round(
       d.items.reduce((s, i) => s + round(i.quantity * i.price), 0),
@@ -121,8 +127,10 @@ export function totals(d: Doc, kind: string) {
     );
   return lines;
 }
-export const cash = (n: number, currency: string) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency }).format(n);
+export function cash(n: number, currency: string, maximumFractionDigits = 2) {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits }).format(n);
+}
+export const cashRate = (n: number, currency: string) => cash(n, currency, 20);
 export function validateDoc(d: Doc, kind: string) {
   if (!docSchema.safeParse(d).success)
     return "Check the document fields and numeric limits.";

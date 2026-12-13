@@ -79,6 +79,7 @@ try {
       ["consentv2", { ad_Storage: "denied", analytics_Storage: "denied" }],
     ]);
     await page.getByRole("button", { name: "Stop Clarity analytics on this device" }).click();
+    await page.waitForFunction(() => localStorage.getItem("tradekit:clarity-opt-out") === "yes");
     await go("/privacy-policy/");
     assert.equal(requests, 1);
   }
@@ -264,7 +265,17 @@ try {
       (await page.locator(".paper").innerText()).includes("Field Office"),
     );
     await pdf(route);
-    if (route.includes("estimate-generator")) await audit("document builder");
+    if (route === "/estimate-generator/") {
+      await audit("document builder");
+      const item = page.locator(".paper tbody tr").first();
+      await page.getByLabel("Quantity", { exact: true }).first().fill("1000");
+      await page.getByLabel("Unit price", { exact: true }).first().fill("0.225");
+      assert.deepEqual((await item.locator("td").allTextContents()).slice(-2), ["$0.225", "$225.00"]);
+      await page.getByLabel("Quantity", { exact: true }).first().fill("1");
+      await page.getByLabel("Unit price", { exact: true }).first().fill("10.075");
+      assert.deepEqual((await item.locator("td").allTextContents()).slice(-2), ["$10.075", "$10.08"]);
+      await pdf("estimate with a fractional unit rate");
+    }
     await page.getByRole("button", { name: "Delete saved draft" }).click();
     console.log("Draft and PDF OK " + route);
   }

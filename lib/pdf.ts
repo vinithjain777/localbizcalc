@@ -61,12 +61,12 @@ export async function downloadDocument(d: Doc, p: DocPreset) {
   write([d.address, d.email, d.phone].filter(Boolean).join("\n"));
   write(p.partyLabel, 11, d.accent);
   write([d.customer, d.customerAddress].filter(Boolean).join("\n"));
-  const money = (n: number) =>
+  const money = (n: number, maximumFractionDigits = 2) =>
     d.currency +
     " " +
     n.toLocaleString("en-US", {
       minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      maximumFractionDigits,
     });
   for (const f of d.fields)
     if (f.value.trim()) {
@@ -88,14 +88,14 @@ export async function downloadDocument(d: Doc, p: DocPreset) {
         ? [
             i.category || "General",
             [i.itemName, i.description].filter(Boolean).join("\n"),
-            money(i.price),
+            money(i.price, 20),
           ]
         : quantityOnlyKinds.has(p.kind)
           ? [i.description, String(i.quantity)]
         : [
             i.description,
             String(i.quantity),
-            money(i.price),
+            money(i.price, 20),
             money(round(i.quantity * i.price)),
           ],
     ),
