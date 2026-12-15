@@ -36,7 +36,11 @@ export function HomePreview() {
             <PanelsTopLeft size={18} />
           </span>
           <div>
-            <strong>Drywall calculator</strong>
+            <a className="preview-link" href="/drywall-calculator/">
+              <strong>
+                Drywall calculator<span aria-hidden="true"> ↗</span>
+              </strong>
+            </a>
             <label className="room-select">
               <select
                 aria-label="Preview room dimensions"

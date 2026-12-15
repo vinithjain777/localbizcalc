@@ -107,6 +107,11 @@ const icons = {
   "pool-volume": Waves,
   "roof-pitch": Triangle,
   "pipe-volume": Cylinder,
+  "tank-volume": Cylinder,
+  "water-pressure": Droplets,
+  "pipe-flow-rate": Droplets,
+  "septic-tank-size": Cylinder,
+  "septic-tank-installation-cost": Cylinder,
   "cost-per-square-foot": DollarSign,
 };
 export function ToolIcon({ name, size = 20 }: { name: string; size?: number }) {

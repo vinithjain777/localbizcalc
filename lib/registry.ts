@@ -304,6 +304,7 @@ const templateCalculator: Record<string, string> = {
   "pressure-washing": "square-footage", siding: "siding", tile: "tile",
 };
 const businessTemplateLinks: Record<string, string[]> = {
+  "plumbing-invoice-template": ["plumbing-estimate-template", "work-order-generator", "receipt-generator"],
   "work-estimate-template": ["labor-cost-calculator", "estimate-generator"],
   "contractor-estimate-template": ["project-cost-calculator", "change-order-generator"],
   "job-estimate-template": ["cost-per-square-foot-calculator", "estimate-generator"],

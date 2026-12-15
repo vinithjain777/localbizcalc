@@ -88,6 +88,14 @@ try {
   await audit("home");
   await page.getByLabel("Preview room dimensions").selectOption("20,16");
   assert.match(await page.locator(".preview-number").innerText(), /20/);
+  await page.keyboard.press("Control+k");
+  const finder = page.locator(".search-dialog input");
+  await finder.fill("driveway gravel");
+  assert.equal(
+    await page.locator(".search-dialog [role=option]").first().getAttribute("href"),
+    "/gravel-driveway-calculator/",
+  );
+  await finder.press("Escape");
   await page.getByLabel("Search all tools").fill("flooring");
   await page.getByRole("button", { name: "Search tools" }).click();
   await page.waitForFunction(
@@ -104,6 +112,9 @@ try {
       /-(calculator|generator|maker|template|chart|formula)\/$/.test(p),
     );
   assert.equal(await page.locator(".tool-card").count(), toolRoutes.length);
+  await page.getByRole("button", { name: "List view" }).click();
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await page.locator(".compact-tools .tool-card").count(), toolRoutes.length);
   for (const route of paths.filter((p) => p.endsWith("-calculator/"))) {
     await go(route);
     const first = page.locator(".workspace input[type=number]:visible").first(),
@@ -117,6 +128,14 @@ try {
     );
     await first.fill(old);
     assert.ok((await page.locator(".result-line").count()) > 0);
+    if (route === "/tank-volume-calculator/") {
+      await page.locator(".workspace select").first().selectOption("Horizontal cylinder");
+      const depth = page.getByLabel("Liquid depth from bottom (ft)", { exact: true });
+      await depth.fill("6");
+      await page.locator(".error").first().waitFor();
+      await depth.fill("1");
+      assert.match(await page.locator(".calculator-figure").innerText(), /19\.55/);
+    }
     if (route === "/drywall-calculator/") {
       await page.getByRole("button", { name: "Metric", exact: true }).click();
       await page.getByLabel("Length (m)", { exact: true }).waitFor();
@@ -247,6 +266,14 @@ try {
     /-(generator|maker|template)\/$/.test(p),
   )) {
     await go(route);
+    if (route === "/templates/plumbing-invoice-template/") {
+      await page.setViewportSize({ width: 360, height: 800 });
+      await page.getByLabel("Amount paid", { exact: true }).fill("50");
+      await page.getByRole("button", { name: "Preview", exact: true }).click();
+      await page.locator(".doc-totals").waitFor();
+      assert.match(await page.locator(".doc-totals").innerText(), /180\.00/);
+      await page.setViewportSize({ width: 1440, height: 1000 });
+    }
     if (/\/(delivery-note|packing-slip|job-completion-certificate|progress-report|project-schedule)-generator\/$/.test(route)) {
       assert.equal(await page.locator(".paper table th").count(), 2, route + " should be quantity-only");
       assert.equal(await page.locator(".doc-totals").count(), 0, route + " should omit money totals");

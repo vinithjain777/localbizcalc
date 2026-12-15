@@ -31,6 +31,33 @@ function Label({
 }
 const stroke = { stroke: blue, strokeWidth: 1.4, strokeLinejoin: "round" } as const;
 
+function Tank({ d }: { d: Diagram }) {
+  const mask = useId();
+  const y = 140 - 116 * clamp(d.ratios[0], 0, 1);
+  const section = d.variant === "round"
+    ? <circle cx={89} cy={82} r={58} />
+    : <rect x={31} y={24} width={116} height={116} rx={2} />;
+  return (
+    <>
+      <defs><clipPath id={mask}>{section}</clipPath></defs>
+      <g fill="white">{section}</g>
+      <g clipPath={"url(#" + mask + ")"}>
+        <rect x={31} y={y} width={116} height={140 - y} fill="#87c9fb" />
+        <path d={`M31 ${y}h116`} stroke={blue} strokeWidth={2} />
+      </g>
+      <g {...stroke} fill="none">{section}</g>
+      <path d="M161 24v116 M156 24h10 M156 140h10" stroke={muted} />
+      <path d={`M161 ${y}l9 -4v8Z`} fill={blue} />
+      <Label x={236} y={40}>Liquid depth</Label>
+      <Label x={236} y={56}>{d.labels[0]}</Label>
+      <Label x={236} y={90}>Volume filled</Label>
+      <Label x={236} y={106}>{d.labels[1]}</Label>
+      <rect x={190} y={115} width={92} height={7} fill={pale} />
+      <rect x={190} y={115} width={92 * d.ratios[1]} height={7} fill={blue} />
+    </>
+  );
+}
+
 function Prism({ d }: { d: Diagram }) {
   const [L, W, D] = d.ratios.map(safe),
     m = Math.max(L, W),
@@ -274,6 +301,7 @@ function Bars({ d }: { d: Diagram }) {
 export function ExtraDrawing({ diagram: d }: { diagram: Diagram }) {
   const uid = useId();
   const body = {
+    tank: <Tank d={d} />,
     "bolt-circle": <BoltCircle d={d} />,
     prism: <Prism d={d} />,
     plan: <Plan d={d} />,

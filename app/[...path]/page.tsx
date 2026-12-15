@@ -66,7 +66,7 @@ function resolve(parts: string[]) {
       (key === "tools"
         ? "Search all " +
           tools.length +
-          " free calculators, document generators and editable trade templates."
+          " free calculators, documents, templates, charts and formulas."
         : "Practical guides to measuring jobs, pricing work and preparing customer documents.");
   return { path, key, tool, category, article, industry, industryIndex, title, description };
 }
@@ -132,18 +132,6 @@ export default async function Page({ params }: Props) {
           <div className="tool-grid">{industryTools(industry).map((item) => <ToolCard key={item.slug} tool={item} />)}</div>
         </section>
       )}
-      {(industry || key === "tools") && toolWorkflows[key]?.map((workflow) => (
-        <section className="more-links" key={workflow.title}>
-          <h2>{workflow.title}</h2>
-          <p>{workflow.description}</p>
-          <ul>
-            {workflow.slugs.map((slug) => {
-              const item = findTool(slug)!;
-              return <li key={slug}><a href={item.path + "/"}>{item.name}</a></li>;
-            })}
-          </ul>
-        </section>
-      ))}
       {(category || key === "tools") && (
         <>
           <Directory category={category ? key : undefined} />
@@ -161,6 +149,18 @@ export default async function Page({ params }: Props) {
           </section>
         </>
       )}
+      {(industry || key === "tools") && toolWorkflows[key]?.map((workflow) => (
+        <section className="more-links" key={workflow.title}>
+          <h2>{workflow.title}</h2>
+          <p>{workflow.description}</p>
+          <ul>
+            {workflow.slugs.map((slug) => {
+              const item = findTool(slug)!;
+              return <li key={slug}><a href={item.path + "/"}>{item.name}</a></li>;
+            })}
+          </ul>
+        </section>
+      ))}
       {key === "resources" && (
         <div className="tool-grid">
           {guideSlugs.map((s) => (

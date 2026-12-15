@@ -1066,6 +1066,35 @@ const tradeTemplates: Record<string, DocPreset> = Object.fromEntries(
 );
 
 const businessTemplates: Record<string, DocPreset> = {
+  "plumbing-invoice-template": {
+    kind: "invoice", title: "Plumbing invoice", partyLabel: "Bill to", deadlineLabel: "Payment due date",
+    fields: [
+      section("Service address", ""),
+      section("Visit date and work order", "WO-104"),
+      section("Work completed", "Replaced two worn faucet supply lines in the upstairs bathroom."),
+      section("Service notes", "Customer reviewed the completed work at the end of the visit."),
+    ],
+    items: [
+      item("Service call and travel", 1, 65),
+      item("Plumber labor, hour", 1.5, 90),
+      item("Faucet supply line, each", 2, 15),
+    ],
+    notes: "Replace the sample work, quantities and charges with the actual service record.",
+    terms: "Please quote the invoice number with payment.",
+    intro: "Bill a plumbing visit with a service call, labor hours, replacement parts and a payment credit.",
+    steps: [
+      "Enter the billing contact and service address, then reference the work order and visit date.",
+      "Record the completed repair. Replace the example rates, time and installed parts.",
+      "Apply any prior payment once, confirm the due date and check the PDF balance.",
+    ],
+    example: "A $65 call plus 1.5 hours at $90 and two $15 lines totals $230. With no discount or tax, a $50 deposit leaves $180 due.",
+    audience: "Plumbers and service teams billing a completed visit to a homeowner, landlord or property manager.",
+    faq: [
+      ["What if the call fee includes the first hour?", "Describe the included time on the service line and bill only additional hours separately."],
+      ["Where do I put a deposit?", "Record it under Amount paid. Avoid adding the same payment as a negative parts or labor line."],
+      ["How do I bill a landlord for a tenant visit?", "Put the responsible payer under Bill to and the repair location in Service address."],
+    ],
+  },
   "work-estimate-template": estimateTemplate({
     title: "Work estimate",
     fields: [section("Work requested", "Adjust two sticking interior doors and replace one damaged hinge."), section("Visit assumptions", "Customer provides clear access to the doors."), section("Completion target", "One visit after the hardware is confirmed.")],

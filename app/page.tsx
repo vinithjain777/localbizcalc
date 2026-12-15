@@ -1,6 +1,5 @@
 import {
   Grid2X2,
-  FilePlus2,
   LockKeyhole,
   Download,
   ScanLine,
@@ -12,7 +11,7 @@ import { brand } from "@/lib/config";
 import { metadata as makeMetadata } from "@/lib/seo";
 import { tools, categories, activeCategories, popular } from "@/lib/registry";
 import { HomePreview } from "@/components/home-preview";
-import { HomeSearch } from "@/components/directory";
+import { ToolSearch } from "@/components/tool-search";
 import { CardDrawing } from "@/components/illustrations";
 import { FAQ, JsonData } from "@/components/shared";
 import { ToolIcon } from "@/components/icons";
@@ -39,45 +38,53 @@ export default function Home() {
           <div className="hero-copy">
             <div className="hero-kicker">
               <span />
-              Contractor & business toolkit
+              {tools.length} free tools · No sign-up
             </div>
             <h1>
-              Free Tools to Run Your Business and <em>Price Your Projects</em>
+              Tools for contractors <br />
+              and <em>small businesses</em>
             </h1>
             <p>
-              Calculate materials, estimate project costs and create
-              professional business documents. Free to use, with no registration
-              required.
+              Calculate materials, price a job, or create a professional
+              estimate and invoice.
             </p>
-            <div className="btn-row">
-              <a className="btn primary" href="/tools/">
-                <Grid2X2 size={17} />
-                Explore Free Tools
-              </a>
-              <a className="btn" href="/estimate-generator/">
-                <FilePlus2 size={17} />
-                Create an Estimate
-              </a>
+            <ToolSearch
+              items={tools.map(({ name, path, category, description }) => ({
+                name,
+                path,
+                category,
+                description,
+              }))}
+            />
+            <div className="quick-links">
+              <a href="/feet-and-inches-calculator/">Feet &amp; inches</a>
+              <a href="/concrete-calculator/">Concrete</a>
+              <a href="/estimate-generator/">Create an estimate</a>
             </div>
           </div>
           <HomePreview />
         </div>
       </section>
       <div className="wrap">
-        <div className="search-strip">
-          <HomeSearch />
-          <div className="quick-links">
-            <span>Quick access</span>
-            <a href="/drywall-calculator/">Drywall</a>
-            <a href="/markup-calculator/">Markup</a>
-            <a href="/invoice-generator/">Invoice</a>
-          </div>
-        </div>
+        <nav className="tool-shortcuts" aria-label="Browse tools by category">
+          {Object.entries(activeCategories).map(([key, category]) => (
+            <a key={key} href={"/" + key + "/"}>
+              <span className={"square-icon " + key}>
+                <ToolIcon name={key} />
+              </span>
+              <span>
+                {category.short}
+                <small>
+                  {tools.filter((tool) => tool.category === key).length} tools
+                </small>
+              </span>
+            </a>
+          ))}
+        </nav>
         <section className="popular-section">
           <div className="section-heading">
             <div>
               <h2>Most popular tools</h2>
-              <p>A starting point for everyday estimating and pricing.</p>
             </div>
             <a className="view-link" href="/tools/">
               View all tools

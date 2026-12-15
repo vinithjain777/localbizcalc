@@ -97,7 +97,7 @@ p {
 .nav-inner {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 20px;
   height: 70px;
 }
 .brand {
@@ -130,7 +130,7 @@ p {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 34px);
+  gap: clamp(14px, 1.6vw, 24px);
   font-size: 0.88rem;
   color: #36455a;
   font-weight: 550;
@@ -395,13 +395,7 @@ p {
   font-size: 0.71rem;
   color: var(--muted);
 }
-.search-strip {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  border-bottom: 1px solid var(--line);
-  padding: 20px 0;
-}
+
 .home-search,
 .directory-search {
   display: flex;
@@ -425,27 +419,14 @@ p {
   height: 37px;
   outline: none;
 }
-.home-search button {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.73rem;
-  border-radius: 4px;
-  background: #f6f8fb;
-  color: #586a7d;
-  border: 1px solid #e0e5eb;
-  padding: 3px 6px;
-}
+
 .quick-links {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 0.78rem;
 }
-.quick-links span {
-  color: var(--muted);
-  margin-right: 3px;
-}
+
 .quick-links a {
   background: #eff3f8;
   border-radius: 5px;
@@ -766,7 +747,8 @@ footer {
   max-width: 75ch;
 }
 .directory-search {
-  max-width: 650px;
+  flex: 1;
+  min-width: 0;
 }
 .filters,
 .segmented {
@@ -1191,9 +1173,7 @@ legend {
   .nav {
     gap: 13px;
   }
-  .home-link {
-    display: none;
-  }
+
   .hero-grid {
     gap: 24px;
   }
@@ -1203,9 +1183,7 @@ legend {
   .quick-links {
     gap: 5px;
   }
-  .quick-links span {
-    display: none;
-  }
+
   .category-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1277,12 +1255,7 @@ legend {
   .workbench-bottom {
     padding: 11px 15px;
   }
-  .quick-links {
-    display: none;
-  }
-  .search-strip {
-    padding-block: 15px;
-  }
+
   .popular-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -1379,12 +1352,7 @@ legend {
   .hero .btn-row {
     gap: 8px;
   }
-  .home-search button span {
-    display: none;
-  }
-  .home-search input {
-    font-size: 0.84rem;
-  }
+
   .popular-body h3 {
     font-size: 1rem;
   }

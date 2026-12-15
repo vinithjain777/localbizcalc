@@ -14,6 +14,7 @@ import {
 } from "./takeoff-math";
 
 export type DiagramKind =
+  | "tank"
   | "bolt-circle"
   | "prism"
   | "plan"
@@ -28,6 +29,7 @@ export type DiagramKind =
 // one length unit unless noted) and labels are the captions printed beside the
 // shape. Empty label strings hide that caption.
 //   prism : ratios [length, width, depth]   labels [length, width, depth]
+//   tank  : ratios [depth fraction, volume fraction]  labels [depth, volume filled]
 //   plan  : ratios [length, width]          labels [length, width, inside text]
 //   wall  : ratios [length, height, stud/column spacing (0 none), course height (0 none)]
 //           labels [length, height, spacing note]

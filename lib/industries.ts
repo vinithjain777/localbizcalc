@@ -3,7 +3,20 @@ import { findTool } from "./registry";
 type Industry = { name: string; description: string; slugs: string[] };
 export const industries: Record<string, Industry> = {
   roofing: { name: "Roofing", description: "Measure roof slopes and areas, estimate bundles and prepare a roofing quote.", slugs: ["roofing-calculator", "roof-pitch-calculator", "roof-pitch-chart", "roof-area-formula", "roof-pitch-formula", "roofing-estimate-template", "gutter-calculator"] },
-  plumbing: { name: "Plumbing", description: "Estimate pipe capacity, convert pressure and flow, and prepare plumbing work documents.", slugs: ["rolling-offset-calculator", "pvc-pipe-sizes-chart", "copper-pipe-sizes-chart", "pipe-volume-calculator", "pipe-volume-formula", "pipe-size-chart", "water-flow-calculator", "rainwater-collection-calculator", "pressure-conversion-calculator", "flow-rate-conversion-calculator", "gallons-to-liters-chart", "plumbing-estimate-template", "work-order-generator"] },
+  plumbing: {
+    name: "Plumbing",
+    description: "Calculate tank volume, pipe flow and static pressure, compare pipe sizes, budget septic work and invoice completed visits.",
+    slugs: [
+      "tank-volume-calculator", "pipe-flow-rate-calculator", "water-pressure-calculator",
+      "plumbing-invoice-template", "plumbing-estimate-template", "work-order-generator",
+      "septic-tank-size-calculator", "septic-tank-installation-cost-calculator",
+      "npt-thread-dimensions-chart", "pex-tubing-size-chart", "hdpe-pipe-dimensions-chart",
+      "pipe-size-chart", "pvc-pipe-sizes-chart", "copper-pipe-sizes-chart",
+      "rolling-offset-calculator", "pipe-volume-calculator", "pipe-volume-formula",
+      "water-flow-calculator", "rainwater-collection-calculator", "pressure-conversion-calculator",
+      "flow-rate-conversion-calculator", "gallons-to-liters-chart",
+    ],
+  },
   flooring: { name: "Flooring", description: "Measure rooms, plan flooring and tile quantities, and prepare installation estimates.", slugs: ["flooring-calculator", "tile-calculator", "carpet-calculator", "square-footage-calculator", "flooring-waste-formula", "tile-quantity-formula", "flooring-estimate-template", "tile-estimate-template"] },
   electrical: { name: "Electrical", description: "Estimate electrical energy costs, convert power to current and explore basic DC divider calculations.", slugs: ["watts-to-amps-calculator", "voltage-divider-calculator", "electricity-cost-calculator", "electrical-estimate-template", "labor-cost-calculator"] },
   hvac: { name: "HVAC", description: "Convert temperatures and airflow, estimate dew point and prepare HVAC job documents.", slugs: ["insulation-r-value-chart", "pulley-calculator", "dew-point-calculator", "air-changes-per-hour-calculator", "air-changes-per-hour-formula", "temperature-conversion-calculator", "flow-rate-conversion-calculator", "temperature-conversion-chart", "insulation-calculator", "hvac-estimate-template"] },
