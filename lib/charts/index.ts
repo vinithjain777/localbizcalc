@@ -7,6 +7,7 @@ import { charts as conversions } from "./conversions";
 import { charts as priority } from "./priority";
 import { charts as fastenerSizes } from "./fastener-sizes";
 import { pipeSizeChart } from "./pipe-size";
+import { materials } from "./materials";
 
 export const charts: Chart[] = [
   ...fasteners,
@@ -17,6 +18,7 @@ export const charts: Chart[] = [
   ...priority,
   ...fastenerSizes,
   pipeSizeChart,
+  ...materials,
 ];
 export const chartById: Record<string, Chart> = Object.fromEntries(
   charts.map((c) => [c.id, c]),

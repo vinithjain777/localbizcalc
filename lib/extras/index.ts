@@ -1,4 +1,7 @@
 import type { ExtraCalc } from "./types";
+import { calcs as siteOrders } from "./packs/site-orders";
+import { calcs as finishOrders } from "./packs/finish-orders";
+import { calcs as layoutMath } from "./packs/layout-math";
 import { gravel, sand, topsoil, mulch, riverRock, landscapeRock, asphalt } from "./landscape";
 import { cement, concreteSlab } from "./concrete";
 import { pieceCalcs } from "./pieces";
@@ -69,6 +72,9 @@ export const extras: ExtraCalc[] = [
   ...pieceCalcs,
   ...measureCalcs,
   ...packs.flatMap((p) => p.calcs),
+  ...siteOrders,
+  ...finishOrders,
+  ...layoutMath,
 ];
 /** Roadmap ids that were merged into another calculator, by pack. */
 export const extraCovers: Record<string, string> = Object.assign(

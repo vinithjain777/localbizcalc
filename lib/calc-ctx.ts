@@ -14,6 +14,7 @@ import {
 } from "./takeoff-math";
 
 export type DiagramKind =
+  | "bolt-circle"
   | "prism"
   | "plan"
   | "wall"

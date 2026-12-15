@@ -54,7 +54,7 @@ export const dimensions: Record<Dimension, [string, string, number]> = {
   yardPrice: ["$/yd³", "$/m³", 1 / 0.764554857984],
   tonnage: ["ton", "tonne", 0.90718474],
   tonPrice: ["$/ton", "$/tonne", 1 / 0.90718474],
-  density: ["lb/ft³", "kg/m³", 16.01846337396],
+  density: ["lb/ft³", "kg/m³", 0.45359237 / 0.3048 ** 3],
   weight: ["lb", "kg", 0.45359237],
   flow: ["gal/min", "L/min", 3.785411784],
   thousandGalPrice: ["$/1,000 gal", "$/m³", 1 / 3.785411784],

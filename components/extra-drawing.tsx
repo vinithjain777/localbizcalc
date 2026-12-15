@@ -229,6 +229,29 @@ function Gutter({ d }: { d: Diagram }) {
   );
 }
 
+function BoltCircle({ d }: { d: Diagram }) {
+  const [count, start, selected] = d.ratios;
+  const indices = count > 100 ? [selected] : Array.from({ length: count }, (_, i) => i + 1);
+  return (
+    <g>
+      <circle cx={160} cy={76} r={59} fill={paler} {...stroke} strokeDasharray="4 3" />
+      <path d="M82 76H238 M160 8V144" stroke={pale} />
+      {indices.map(index => {
+        const angle = (start + 360 * (index - 1) / count) * Math.PI / 180;
+        const x = 160 + 59 * Math.cos(angle), y = 76 - 59 * Math.sin(angle);
+        return (
+          <g key={index}>
+            {selected === index && <line x1={160} y1={76} x2={x} y2={y} stroke={blue} />}
+            <circle cx={x} cy={y} r={selected === index ? 5 : Math.min(4, 140 / count)}
+              fill={selected === index ? blue : "white"} stroke={blue} />
+          </g>
+        );
+      })}
+      <Label x={160} y={158}>Diameter {d.labels[0]}</Label>
+    </g>
+  );
+}
+
 function Bars({ d }: { d: Diagram }) {
   const vals = d.ratios.slice(0, 6).map((v) => (Number.isFinite(v) ? Math.abs(v) : 0)),
     max = Math.max(...vals, 1e-9),
@@ -251,6 +274,7 @@ function Bars({ d }: { d: Diagram }) {
 export function ExtraDrawing({ diagram: d }: { diagram: Diagram }) {
   const uid = useId();
   const body = {
+    "bolt-circle": <BoltCircle d={d} />,
     prism: <Prism d={d} />,
     plan: <Plan d={d} />,
     wall: <Wall d={d} />,
