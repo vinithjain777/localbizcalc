@@ -9,8 +9,12 @@ export function wholeUnits(quantity: number) {
 const measureFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 4,
 });
+const smallMeasureFormatter = new Intl.NumberFormat("en-US", {
+  maximumSignificantDigits: 5,
+});
 export function readable(value: number) {
   if (value !== 0 && Math.abs(value) < 0.0001) return value.toExponential(3);
+  if (Math.abs(value) < 0.1) return smallMeasureFormatter.format(value);
   return measureFormatter.format(value);
 }
 export type CostRow = {

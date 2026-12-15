@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculate } from "../lib/calculators";
+import { calculate, diagramFor } from "../lib/calculators";
 import { extraCovers } from "../lib/extras";
 import { close, inputs, line } from "./helpers";
 
@@ -20,6 +20,11 @@ test("commission, deposit and gross profit use their stated bases", () => {
 });
 
 test("break-even rounds whole units up and rejects nonpositive contribution", () => {
+  const penny = inputs("break-even", { fixed: "1", price: "10", variable: "9.99" });
+  assert.equal(calculate("break-even", penny).amount, 100);
+  assert.equal(diagramFor("break-even", penny).ratios[1], 1000);
+  penny.values.fixed = "1.00001";
+  assert.equal(calculate("break-even", penny).amount, 101);
   close(line("break-even", inputs("break-even"), "Whole units to break even"), 50);
   close(line("break-even", inputs("break-even", { variable: "20" }), "Whole units to break even"), 34);
   assert.throws(() => calculate("break-even", inputs("break-even", { variable: "50" })), /must exceed/);

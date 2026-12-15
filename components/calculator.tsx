@@ -26,6 +26,7 @@ import { CalculatorField } from "./calculator-field";
 import { CalculatorReport } from "./calculator-report";
 import { settings } from "@/lib/calculator-settings";
 import { readable } from "@/lib/takeoff-math";
+import { round } from "@/lib/documents";
 import type { Tool } from "@/lib/registry";
 import { goWith, take } from "@/lib/storage";
 import { track } from "@/lib/events";
@@ -147,10 +148,7 @@ export function Calculator({ tool }: { tool: Tool }) {
       goWith(slug, {
         type: "result",
         label: tool.name.replace(" Calculator", "") + " estimate",
-        value:
-          Math.round(
-            (value + (id === "labor-cost" ? Number(carry) : 0)) * 100,
-          ) / 100,
+        value: round(value + (id === "labor-cost" ? Number(carry) : 0)),
       });
     } catch {
       setMessage(
@@ -262,7 +260,7 @@ export function Calculator({ tool }: { tool: Tool }) {
               </button>
             </div>
           ))}
-          {config.advanced.length > 0 && (
+          {config.advanced.some((key) => visible(id, key, input.values)) && (
             <details className="advanced-inputs">
               <summary>Advanced inputs and pricing</summary>
               <div className="form-grid">

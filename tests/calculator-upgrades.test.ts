@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   calculate,
+  formatResult,
   defaults,
   convert,
   visible,
@@ -14,6 +15,18 @@ import { reportText } from "../lib/report-export";
 import { businessMethods } from "../lib/business-methods";
 import { constructionMethods } from "../lib/construction-methods";
 import katex from "katex";
+import { settings } from "../lib/calculator-settings";
+test("summary cards show distinct results for every calculator", () => {
+  for (const [id, config] of Object.entries(settings)) {
+    const report = calculate(id, defaults(id));
+    assert.notEqual(report.primary, config.secondary, id);
+    assert.ok(report.lines.some(line => line.label === config.secondary), id);
+  }
+});
+test("small measurements retain useful significant digits", () => {
+  assert.equal(formatResult({ label: "Current", value: 0.00051, unit: "A" }), "0.00051 A");
+  assert.equal(formatResult({ label: "Slope", value: -0.00125, unit: "%" }), "-0.00125 %");
+});
 function close(a: number, b: number) {
   assert.ok(Math.abs(a - b) <= Math.max(1, Math.abs(b)) * 1e-12, a + " ≠ " + b);
 }

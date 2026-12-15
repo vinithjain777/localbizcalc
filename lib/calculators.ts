@@ -1132,7 +1132,7 @@ export function diagramFor(id: string, input: Inputs): Diagram {
 export function formatResult(r: Result) {
   if (r.display !== undefined) return r.display;
   if (r.value === null) return "Undefined";
-  if (r.unit !== "$" && Math.abs(r.value) > 0 && Math.abs(r.value) < 0.0005) {
+  if (r.unit !== "$" && Math.abs(r.value) > 0 && Math.abs(r.value) < 0.1) {
     return readable(r.value) + (r.unit ? " " + r.unit : "");
   }
   const formatted = new Intl.NumberFormat("en-US", {

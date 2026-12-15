@@ -7,7 +7,10 @@ export const covers: Record<string, string> = {};
 const source = { title: "NIST Guide to the SI, Appendix B: conversion factors", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors" };
 type Unit = [string, number];
 type Converter = { id: string; label: string; units: Unit[]; description: string; note: string; related: string[]; exampleValue: number };
-const nice = (x: number) => Number(x.toPrecision(10)).toLocaleString("en-US", { maximumFractionDigits: 8 });
+const conversionFormat = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 12 });
+const nice = (x: number) => Math.abs(x) > 0 && Math.abs(x) < 1e-8
+  ? x.toExponential(8)
+  : conversionFormat.format(x);
 function linear(t: Converter): ExtraCalc {
   const name = t.label + " Calculator";
   const names = t.units.map(([unit]) => unit);
@@ -25,17 +28,22 @@ function linear(t: Converter): ExtraCalc {
     settings: { advanced: [], secondary: "Input value", estimate: false, measure: `Enter a value in the selected ${t.label.toLowerCase()} source unit, then choose a target unit.`, scope: `${t.note} The converter changes units only; it does not certify a material or design.` },
     compute: (c) => {
       const value = c.num("value"), from = c.v.from, to = c.v.to, k = factor(from, to), result = value * k;
-      c.line("Input value", value, from); c.main("Converted value", result, to); c.line("Conversion factor", k, `${to}/${from}`);
-      c.step(`${c.f(value)} ${from} × ${c.f(k)} ${to}/${from} = ${c.f(result)} ${to}.`);
-      c.step(`Reverse check: ${c.f(result)} ${to} ÷ ${c.f(k)} = ${c.f(value)} ${from}.`);
+      c.line("Input value", value, from, `${nice(value)} ${from}`);
+      c.main("Converted value", result, to, `${nice(result)} ${to}`);
+      c.line("Conversion factor", k, `${to}/${from}`, `${nice(k)} ${to}/${from}`);
+      c.step(`${nice(value)} ${from} × ${nice(k)} ${to}/${from} = ${nice(result)} ${to}.`);
+      c.step(`Reverse check: ${nice(result)} ${to} ÷ ${nice(k)} = ${nice(value)} ${from}.`);
     },
-    diagram: (c) => { const value = c.num("value"), k = factor(c.v.from, c.v.to); return { kind: "bars", title: `${t.label} unit comparison`, description: "The same measured quantity written in two units.", caption: "Bar heights show numeric values in their labeled units, not different physical quantities.", labels: [`${c.f(value)} ${c.v.from}`, `${c.f(value * k)} ${c.v.to}`], ratios: [value, value * k] }; },
+    diagram: (c) => { const value = c.num("value"), k = factor(c.v.from, c.v.to); return { kind: "bars", title: `${t.label} unit comparison`, description: "The same measured quantity written in two units.", caption: "Bar heights show numeric values in their labeled units, not different physical quantities.", labels: [`${nice(value)} ${c.v.from}`, `${nice(value * k)} ${c.v.to}`], ratios: [value, value * k] }; },
     guide: {
       formula: `Express each unit using the shared reference unit, then divide the source-unit factor by the target-unit factor. ${t.note}`,
       example: `${nice(t.exampleValue)} ${first} × ${nice(factor(first, second))} = ${nice(sample)} ${second}. The reverse conversion divides by the same factor.`,
       steps: ["Enter a nonnegative measured value.", `Select its source unit and the ${t.label.toLowerCase()} unit you need.`, "Read the converted amount and factor, retaining suitable measurement precision."],
       limits: `${t.note} This is a unit conversion, so it does not add waste, tolerances or material-specific assumptions.`,
-      faq: [["Can I reverse the conversion?", "Yes. Swap the source and target unit selectors; the new factor is the reciprocal."], ["Why might the last decimal differ from a printed chart?", "Charts often round displayed factors, while this converter retains the defined factor during calculation."]],
+      faq: [
+        [`How do I convert ${first} to ${second}?`, `Multiply the value in ${first} by ${nice(factor(first, second))}. For example, ${nice(t.exampleValue)} ${first} converts to approximately ${nice(sample)} ${second}.`],
+        [`How do I convert ${second} back to ${first}?`, `Choose ${second} as the source and ${first} as the target. The reverse multiplier is approximately ${nice(factor(second, first))}. Keep the full original reading until the final step.`],
+      ],
     },
     method: {
       equations: [["Convert through reference units", String.raw`y=x\frac{f_{\mathrm{from}}}{f_{\mathrm{to}}}`], ["Reverse conversion", String.raw`x=y\frac{f_{\mathrm{to}}}{f_{\mathrm{from}}}`]],
@@ -65,7 +73,18 @@ const temperature: ExtraCalc = {
   spec: { fields: [n("value", "Temperature", 68, undefined, -459.67, 1e9), select("from", "Convert from", ["°F", "°C", "K"]), { ...select("to", "Convert to", ["°F", "°C", "K"]), initial: "°C" }], tip: "Choose both temperature scales. A temperature reading differs from a temperature difference." },
   help: { value: "Temperature reading in the selected source scale, at or above absolute zero.", from: "Temperature scale used for the entered reading.", to: "Scale used for the converted reading." },
   settings: { advanced: [], secondary: "Input value", estimate: false, measure: "Read a temperature from the instrument and select its scale before converting.", scope: "Converts temperature readings using exact scale offsets. It does not check material application or process requirements." },
-  compute: (c) => { const value = c.num("value"), k = kelvin(value, c.v.from); if (k < -1e-9) throw Error("Temperature cannot be below absolute zero."); const result = fromKelvin(k, c.v.to); c.line("Input value", value, c.v.from); c.main("Converted value", result, c.v.to); c.line("Temperature in kelvin", k, "K"); c.step(`Convert ${c.f(value)} ${c.v.from} to ${c.f(k)} K using the source scale offset.`); c.step(`Convert ${c.f(k)} K to ${c.f(result)} ${c.v.to} using the target scale offset.`); },
+  compute: (c) => {
+    const value = c.num("value"), from = c.v.from, to = c.v.to;
+    const minimum = from === "K" ? 0 : from === "°C" ? -273.15 : -459.67;
+    if (value < minimum) throw Error("Temperature cannot be below absolute zero.");
+    const k = value === minimum ? 0 : kelvin(value, from);
+    const result = from === to ? value : fromKelvin(k, to);
+    c.line("Input value", value, from, `${nice(value)} ${from}`);
+    c.main("Converted value", result, to, `${nice(result)} ${to}`);
+    c.line("Temperature in kelvin", k, "K", `${nice(k)} K`);
+    c.step(`Convert ${nice(value)} ${from} to ${nice(k)} K using the source scale offset.`);
+    c.step(`Convert ${nice(k)} K to ${nice(result)} ${to} using the target scale offset.`);
+  },
   diagram: (c) => { const k = kelvin(c.num("value"), c.v.from); return { kind: "bars", title: "Temperature scale comparison", description: "One temperature reading expressed in source and target scales.", caption: "Numeric bar heights use different scale origins; use the labeled result for comparison.", labels: [`${c.f(c.num("value"))} ${c.v.from}`, `${c.f(fromKelvin(k, c.v.to))} ${c.v.to}`], ratios: [Math.abs(c.num("value")), Math.abs(fromKelvin(k, c.v.to))] }; },
   guide: { formula: "Convert the source reading to kelvin, then convert kelvin to the target scale. Fahrenheit and Celsius require zero offsets, so they cannot be converted by multiplication alone.", example: "68 °F becomes (68 − 32) × 5/9 = 20 °C and 20 + 273.15 = 293.15 K.", steps: ["Enter a temperature reading.", "Choose its source scale and the target scale.", "Check the converted reading and absolute-zero validation."], limits: "Applies to temperature readings. For temperature differences, the 32 and 273.15 offsets cancel; use the scale ratio instead.", faq: [["Is −40 °F equal to −40 °C?", "Yes. That is the point where the two scales have the same numeric reading."], ["Can kelvin be negative?", "No. Absolute temperature below 0 K is rejected."]] },
   method: { equations: [["Fahrenheit to Celsius", String.raw`C=(F-32)\frac{5}{9}`], ["Celsius to kelvin", String.raw`K=C+273.15`], ["Kelvin to Fahrenheit", String.raw`F=(K-273.15)\frac{9}{5}+32`]], variables: [["F", "Temperature reading in degrees Fahrenheit."], ["C", "Temperature reading in degrees Celsius."], ["K", "Absolute temperature reading in kelvin."]], interpretation: "The result expresses the same thermal state on another scale; instrument error and physical conditions are separate.", referenceTitle: "Common temperature equivalents", referenceHeaders: ["°F", "°C"], referenceRows: [["32", "0"], ["68", "20"], ["212", "100"]], mistakes: ["Multiplying a Fahrenheit reading by 5/9 without first subtracting 32.", "Adding 273.15 to Fahrenheit rather than Celsius.", "Using reading offsets when converting a temperature difference."], sources: [{ title: "NIST SI Units: exact temperature conversion", url: "https://www.nist.gov/pml/owm/si-units-temperature" }] },

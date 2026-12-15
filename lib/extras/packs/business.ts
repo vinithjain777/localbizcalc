@@ -9,11 +9,32 @@ export const covers: Record<string, string> = {
 };
 type Entry = {
   id: string; description: string; secondary: string; fields: Field[]; help: Record<string, string>;
+  faq: [string, string][];
   related: string[]; formula: string; equation: string; variables: [string, string][];
   example: string; limits: string; interpretation: string; mistakes: string[];
   examples: [string, string][]; compute: (c: Ctx) => void;
   visual: (c: Ctx) => { labels: string[]; ratios: number[] };
 };
+// Subtract and divide in a common decimal scale so a one-cent margin
+// cannot introduce a phantom extra sale at an exact break-even point.
+function breakEven(c: Ctx) {
+  const parts = ["fixed", "price", "variable"].map((key) => {
+    const [mantissa, exponent = "0"] = String(c.num(key)).split("e");
+    const [whole, fraction = ""] = mantissa.split(".");
+    return { digits: BigInt(whole + fraction), places: fraction.length - Number(exponent) };
+  });
+  const places = Math.max(0, ...parts.map((part) => part.places));
+  const [fixed, price, variable] = parts.map(
+    (part) => part.digits * 10n ** BigInt(places - part.places),
+  );
+  const margin = price - variable;
+  if (margin <= 0n) throw Error("Price per unit must exceed variable cost per unit.");
+  const units = Number((fixed + margin - 1n) / margin);
+  if (!Number.isSafeInteger(units)) throw Error("Break-even quantity exceeds the supported range.");
+  const contribution = Number(margin) / 10 ** places;
+  return { units, contribution, revenue: units * c.num("price") };
+}
+
 function define(e: Entry): ExtraCalc {
   const name = e.id.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ") + " Calculator";
   const specialSource: Record<string, [string, string]> = {
@@ -31,7 +52,7 @@ function define(e: Entry): ExtraCalc {
   return {
     id: e.id, name, category: "business-calculators", group: "Business & estimating",
     keyword: name.toLowerCase(), description: e.description,
-    snippet: `${e.description} Review a formula, worked example and detailed result breakdown.`,
+    snippet: e.description,
     related: e.related, spec: { fields: e.fields, tip: e.formula }, help: e.help,
     settings: {
       advanced: e.fields.slice(2).map((f) => f.key), secondary: e.secondary,
@@ -48,7 +69,7 @@ function define(e: Entry): ExtraCalc {
       formula: e.formula, example: e.example,
       steps: ["Enter the first amount for the transaction or period.", "Enter the remaining rate or cost inputs.", "Review the breakdown and check the assumptions before using the result."],
       limits: e.limits,
-      faq: [["Does the calculator supply local rates?", "No. Enter rates that apply to your transaction."], ["Are intermediate values rounded?", "No. Only displayed amounts are rounded for readability."]],
+      faq: e.faq,
     },
     method: {
       equations: e.equation.split(",\\quad ").map((part, i) => [i ? "Related result" : "Primary formula", part]), variables: e.variables,
@@ -61,7 +82,11 @@ function define(e: Entry): ExtraCalc {
 }
 export const calcs: ExtraCalc[] = [
   define({
-    id: "discount", description: "Find the sale price and savings after one percentage discount.", secondary: "Original price",
+    id: "discount", description: "Enter the original price and discount percentage to see how much you save and the sale price before tax.", secondary: "Discount amount",
+    faq: [
+      ["How do I combine two discounts?","Apply the second discount to the reduced price. Two successive 10% discounts take $100 to $90 and then $81, for a combined 19% discount."],
+      ["How do I calculate the cash saving?","Multiply the original price by the discount percentage divided by 100. Subtract that saving from the original price to get the sale price."],
+    ],
     fields: [pos("price", "Original price ($)", 100), pct("rate", "Discount (%)", 20)],
     help: { price: "Price before discount, tax and shipping.", rate: "Percentage removed from the original price." },
     related: ["markup", "sales-tax"],
@@ -77,7 +102,11 @@ export const calcs: ExtraCalc[] = [
     compute: (c) => { const p = c.num("price"), d = p * c.num("rate") / 100; c.money("Original price", p); c.money("Discount amount", d); c.total("Sale price before tax", p - d); c.step(`${c.f(p)} × ${c.f(c.num("rate"))}% = ${c.f(d)} saved; ${c.f(p)} − ${c.f(d)} = ${c.f(p - d)}.`); },
   }),
   define({
-    id: "sales-tax", description: "Add an entered sales tax rate to a taxable subtotal.", secondary: "Taxable subtotal",
+    id: "sales-tax", description: "Calculate sales tax and the total including tax from a taxable subtotal and your local percentage rate.", secondary: "Calculated sales tax",
+    faq: [
+      ["Which amount goes in the taxable subtotal?","Enter the portion of the sale subject to the rate you selected, before adding tax. Calculate items with different rates separately."],
+      ["How can I check a tax-inclusive price?","Divide the total by one plus the decimal rate. At 8%, a $108 total contains a $100 base and $8 tax."],
+    ],
     fields: [pos("subtotal", "Taxable subtotal ($)", 100), pct("rate", "Sales tax rate (%)", 8.5)],
     help: { subtotal: "Only the amount subject to the entered tax rate.", rate: "Combined percentage for this transaction; verify independently." },
     related: ["discount", "material-cost"],
@@ -93,7 +122,11 @@ export const calcs: ExtraCalc[] = [
     compute: (c) => { const b = c.num("subtotal"), t = b * c.num("rate") / 100; c.money("Taxable subtotal", b); c.money("Calculated sales tax", t); c.total("Total including tax", b + t); c.step(`${c.f(b)} × ${c.f(c.num("rate"))}% = ${c.f(t)} tax; total = ${c.f(b + t)}.`); },
   }),
   define({
-    id: "commission", description: "Calculate flat sales commission and revenue remaining after commission.", secondary: "Eligible sales",
+    id: "commission", description: "Calculate flat sales commission and revenue remaining after commission.", secondary: "Commission",
+    faq: [
+      ["What counts as eligible sales?","Use the sales amount defined in your commission agreement. Deduct returns or discounts first if the agreement excludes them."],
+      ["How do I handle tiered commissions?","For a marginal tier plan, calculate each portion of sales at its own rate and add the commissions."],
+    ],
     fields: [pos("sales", "Eligible sales ($)", 1000), pct("rate", "Commission rate (%)", 10)],
     help: { sales: "Sales eligible under your commission agreement.", rate: "Flat commission percentage of eligible sales." },
     related: ["gross-profit", "markup"],
@@ -109,7 +142,11 @@ export const calcs: ExtraCalc[] = [
     compute: (c) => { const s = c.num("sales"), v = s * c.num("rate") / 100; c.money("Eligible sales", s); c.money("Commission", v); c.total("Revenue after commission", s - v); c.step(`${c.f(s)} × ${c.f(c.num("rate"))}% = ${c.f(v)} commission.`); },
   }),
   define({
-    id: "deposit", description: "Split a contract price into an upfront deposit and remaining balance.", secondary: "Contract price",
+    id: "deposit", description: "Split a contract price into an upfront deposit and remaining balance.", secondary: "Deposit due",
+    faq: [
+      ["How much is left after the deposit?","Subtract the upfront payment from the contract total. A 30% deposit leaves 70% of the price outstanding."],
+      ["Can I use this for several deposits?","For payments based on the same original price, add their percentages and enter the combined percentage. Payments based on the remaining balance need separate calculations."],
+    ],
     fields: [pos("contract", "Contract price ($)", 5000), pct("rate", "Deposit (%)", 25)],
     help: { contract: "Agreed contract amount on which the deposit is based.", rate: "Deposit percentage agreed with the customer." },
     related: ["project-cost", "invoice-generator"],
@@ -125,7 +162,11 @@ export const calcs: ExtraCalc[] = [
     compute: (c) => { const p = c.num("contract"), d = p * c.num("rate") / 100; c.money("Contract price", p); c.money("Deposit due", d); c.total("Remaining balance", p - d); c.step(`${c.f(p)} × ${c.f(c.num("rate"))}% = ${c.f(d)} deposit; balance = ${c.f(p - d)}.`); },
   }),
   define({
-    id: "gross-profit", description: "Subtract direct cost from revenue and calculate gross margin.", secondary: "Revenue",
+    id: "gross-profit", description: "Enter sales revenue and direct costs to calculate gross profit in dollars and gross margin as a percentage.", secondary: "Gross margin",
+    faq: [
+      ["Why does gross margin use revenue?","Gross margin measures the share of each sales dollar left after direct costs. Dividing profit by direct cost gives markup."],
+      ["What does negative gross profit mean?","Direct costs exceed sales revenue. The difference is the loss before overhead and other expenses."],
+    ],
     fields: [pos("revenue", "Revenue ($)", 1200), n("cost", "Direct cost ($)", 800)],
     help: { revenue: "Sales for the same scope and period as direct cost.", cost: "Direct costs attributable to the revenue." },
     related: ["profit-margin", "markup"],
@@ -142,6 +183,10 @@ export const calcs: ExtraCalc[] = [
   }),
   define({
     id: "break-even", description: "Find whole units needed to cover fixed costs from unit contribution.", secondary: "Contribution per unit",
+    faq: [
+      ["Why round break-even units up?","If each sale contributes $30 toward $1,000 of fixed costs, 33 sales cover only $990. The 34th sale covers the remaining $10."],
+      ["What happens if the selling price equals the variable cost?","Each sale contributes zero toward fixed costs. With positive fixed costs, no sales volume can cover them at that price."],
+    ],
     fields: [pos("fixed", "Fixed costs ($)", 1000), pos("price", "Price per unit ($)", 50), n("variable", "Variable cost per unit ($)", 30)],
     help: { fixed: "Fixed costs over the planned period.", price: "Selling price per unit before tax.", variable: "Cost per unit; must be less than the price." },
     related: ["gross-profit", "markup"],
@@ -153,11 +198,26 @@ export const calcs: ExtraCalc[] = [
     interpretation: "This is the first whole-unit level whose contribution covers entered fixed costs.",
     mistakes: ["Dividing fixed cost by selling price rather than contribution.", "Mixing monthly fixed cost with annual sales assumptions."],
     examples: [["$1,000 fixed; $20 contribution", "50 units"], ["$1,000 fixed; $30 contribution", "34 units"]],
-    visual: (c) => { const margin = c.num("price") - c.num("variable"); return { labels: ["Fixed costs", "Sales at break-even"], ratios: [c.num("fixed"), margin > 0 ? Math.ceil(c.num("fixed") / margin) * c.num("price") : 0] }; },
-    compute: (c) => { const f = c.num("fixed"), p = c.num("price"), v = c.num("variable"), m = p - v; if (m <= 0) throw Error("Price per unit must exceed variable cost per unit."); const u = c.ceil(f / m); c.money("Contribution per unit", m); c.line("Unrounded break-even units", f / m); c.main("Whole units to break even", u, "units"); c.money("Revenue at break-even units", u * p); c.step(`${c.f(f)} ÷ (${c.f(p)} − ${c.f(v)}) = ${c.f(f / m)}; round up to ${u}.`); },
+    visual: (c) => ({
+      labels: ["Fixed costs", "Sales at break-even"],
+      ratios: [c.num("fixed"), breakEven(c).revenue],
+    }),
+    compute: (c) => {
+      const { units, contribution, revenue } = breakEven(c);
+      const exact = c.num("fixed") / contribution;
+      c.money("Contribution per unit", contribution);
+      c.line("Unrounded break-even units", exact);
+      c.main("Whole units to break even", units, "units");
+      c.money("Revenue at break-even units", revenue);
+      c.step(`${c.f(c.num("fixed"))} ÷ (${c.f(c.num("price"))} − ${c.f(c.num("variable"))}) = ${c.f(exact)}. Round up to ${units} whole units.`);
+    },
   }),
   define({
     id: "revenue", description: "Multiply whole units sold by their selling price to estimate gross sales.", secondary: "Units sold",
+    faq: [
+      ["How do I combine products with different prices?","Multiply units sold by the actual selling price for each product and add the sales amounts."],
+      ["Does gross sales revenue tell me how much I earned?","Gross sales measure sales before costs. Subtract direct costs for gross profit and account for overhead and other expenses when estimating net profit."],
+    ],
     fields: [count("units", "Units sold", 50), pos("price", "Price per unit ($)", 30)],
     help: { units: "Whole units expected to sell.", price: "Selling price per unit before returns, discounts and tax." },
     related: ["gross-profit", "break-even"],
@@ -173,7 +233,11 @@ export const calcs: ExtraCalc[] = [
     compute: (c) => { const q = c.num("units"), p = c.num("price"); c.line("Units sold", q, "units"); c.money("Price per unit", p); c.total("Gross sales revenue", q * p); c.step(`${c.f(q)} units × ${c.f(p)} per unit = ${c.f(q * p)}.`); },
   }),
   define({
-    id: "net-profit", description: "Subtract direct costs, overhead and tax from revenue to estimate net profit.", secondary: "Revenue",
+    id: "net-profit", description: "Subtract direct costs, overhead and tax from revenue to estimate net profit.", secondary: "Net margin",
+    faq: [
+      ["What does a 12% net margin mean?","For each $100 of revenue, $12 remains after the costs and tax expense you entered."],
+      ["Why is my profit different from my bank balance?","Unpaid invoices, supplier payment dates and loan repayments can change cash on hand independently of profit for the period."],
+    ],
     fields: [pos("revenue", "Revenue ($)", 5000), n("direct", "Direct costs ($)", 2500), n("overhead", "Overhead ($)", 750), n("tax", "Tax expense ($)", 250)],
     help: { revenue: "Revenue for the same accounting period as all entered expenses.", direct: "Costs directly attributable to this revenue.", overhead: "Allocated operating expense for this period.", tax: "Tax expense amount supplied from your own records, not a tax rate." },
     related: ["gross-profit", "profit-margin"],
@@ -190,6 +254,10 @@ export const calcs: ExtraCalc[] = [
   }),
   define({
     id: "payback-period", description: "Estimate simple investment payback time from steady annual net cash inflow.", secondary: "Annual net cash inflow",
+    faq: [
+      ["Should I enter sales or cash inflow?","Use the extra cash the investment generates each year after its related cash expenses. Gross sales alone can make recovery appear too fast."],
+      ["How do I handle uneven yearly inflows?","Track cumulative net cash inflows year by year until they cover the investment. The simple payback formula assumes equal yearly amounts."],
+    ],
     fields: [pos("investment", "Initial investment ($)", 10000), pos("annual", "Annual net cash inflow ($)", 2500)],
     help: { investment: "Initial cash outlay to recover.", annual: "Expected net cash inflow per year after operating costs, assumed constant." },
     related: ["roi", "project-cost"],
@@ -206,6 +274,10 @@ export const calcs: ExtraCalc[] = [
   }),
   define({
     id: "roi", description: "Calculate simple return on investment from proceeds and total cost.", secondary: "Net gain or loss",
+    faq: [
+      ["What should I include in investment cost?","Use the costs associated with the proceeds you entered. Count each fee once, either as a cost or as a reduction in proceeds."],
+      ["Is a two-year ROI an annual return?","The result covers the full holding period. A 21% gain over two years corresponds to 10% a year compounded if there are no interim cash flows."],
+    ],
     fields: [pos("proceeds", "Total proceeds ($)", 1300), pos("investment", "Investment cost ($)", 1000)],
     help: { proceeds: "Total value received over the measured period.", investment: "Full original cost basis, greater than zero." },
     related: ["gross-profit", "payback-period"],

@@ -289,6 +289,15 @@ try {
   assert.ok(
     page.url().includes("/quotation-generator") && !page.url().includes("?"),
   );
+  await go("/markup-calculator/");
+  await page.getByLabel("Cost ($)", { exact: true }).fill("10.075");
+  await page.getByLabel("Desired markup (%)", { exact: true }).fill("0");
+  assert.match(await page.locator(".summary-cards").innerText(), /\$10\.08/);
+  await Promise.all([
+    page.waitForURL(url + "/estimate-generator/", { waitUntil: "networkidle" }),
+    page.getByRole("button", { name: "Add to estimate", exact: true }).click(),
+  ]);
+  assert.equal(await page.getByLabel("Unit price", { exact: true }).first().inputValue(), "10.08");
   await go("/flooring-calculator/");
   await page.getByRole("button", { name: "Review material costs" }).click();
   await page.getByLabel("Unit price ($)", { exact: true }).waitFor();
