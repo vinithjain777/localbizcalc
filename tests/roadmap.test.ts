@@ -37,6 +37,9 @@ test("only reviewed roadmap resources enter the tool registry", () => {
     "pipe-flow-rate-calculator", "septic-tank-size-calculator", "septic-tank-installation-cost-calculator",
     "pex-tubing-size-chart", "npt-thread-dimensions-chart", "hdpe-pipe-dimensions-chart",
     "plumbing-invoice-template",
+    "gross-annual-income-calculator", "dilution-ratio-calculator", "retaining-wall-calculator",
+    "seer-savings-calculator", "metal-gauge-chart", "weld-symbol-chart",
+    "bolt-grade-chart", "an-fitting-size-chart", "c-channel-size-chart",
   ]);
   for (const slug of explicitlyRequested) assert.ok(tools.some((tool) => tool.slug === slug), "missing requested tool " + slug);
   for (const tool of tools) assert.ok(roadmapSlugs.has(tool.slug) || explicitlyRequested.has(tool.slug), "registered tool is absent from roadmap and explicit requests: " + tool.slug);

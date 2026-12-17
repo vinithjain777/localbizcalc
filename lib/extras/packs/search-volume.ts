@@ -16,6 +16,8 @@ export const covers: Record<string, string> = {
   "fence-post": "fence",
   "water-tank-volume": "tank-volume",
   "pipe-flow": "pipe-flow-rate",
+  "retaining-wall-block": "retaining-wall",
+  "seer-energy-savings": "seer-savings",
   "fence-picket": "fence",
   "drywall-cost": "drywall",
   "wall-area": "square-footage",

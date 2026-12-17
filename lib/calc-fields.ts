@@ -11,6 +11,7 @@ export type Dimension =
   | "area"
   | "volume"
   | "liquid"
+  | "fluidOunce"
   | "coverage"
   | "areaPrice"
   | "volumePrice"
@@ -46,6 +47,7 @@ export const dimensions: Record<Dimension, [string, string, number]> = {
   area: ["ft²", "m²", 0.09290304],
   volume: ["ft³", "m³", 0.028316846592],
   liquid: ["gal", "L", 3.785411784],
+  fluidOunce: ["US fl oz", "mL", 29.5735295625],
   coverage: ["ft²/gal", "m²/L", 0.09290304 / 3.785411784],
   areaPrice: ["$/ft²", "$/m²", 1 / 0.09290304],
   volumePrice: ["$/ft³", "$/m³", 1 / 0.028316846592],

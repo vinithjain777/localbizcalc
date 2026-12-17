@@ -1,5 +1,6 @@
 import type { ExtraCalc } from "./types";
 import { waterTools } from "./packs/water-tools";
+import { tradeCalculators } from "./packs/trade-tools";
 import { calcs as siteOrders } from "./packs/site-orders";
 import { calcs as finishOrders } from "./packs/finish-orders";
 import { calcs as layoutMath } from "./packs/layout-math";
@@ -77,6 +78,7 @@ export const extras: ExtraCalc[] = [
   ...finishOrders,
   ...layoutMath,
   ...waterTools,
+  ...tradeCalculators,
 ];
 /** Roadmap ids that were merged into another calculator, by pack. */
 export const extraCovers: Record<string, string> = Object.assign(

@@ -7,6 +7,14 @@ export type SearchItem = Pick<Tool, "name" | "path" | "category"> & {
 };
 
 const aliases: Record<string, string> = {
+  "retaining-wall-calculator": "cost blocks caps price landscaping",
+  "weld-symbol-chart": "welding symbols fillet groove",
+  "metal-gauge-chart": "sheet aluminum stainless thickness",
+  "gross-annual-income-calculator": "salary paycheck wages yearly",
+  "seer-savings-calculator": "seer2 hvac energy air conditioning",
+  "bolt-grade-chart": "sae markings strength",
+  "c-channel-size-chart": "steel sizes dimensions",
+  "horsepower-calculator": "hp torque rpm",
   "tank-volume-calculator": "water gallons capacity horizontal cylinder",
   "pipe-size-chart": "steel pipe schedule 10 40 80 comparison",
   "pex-tubing-size-chart": "pex pipe sizes diameters",

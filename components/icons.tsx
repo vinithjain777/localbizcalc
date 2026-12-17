@@ -48,6 +48,11 @@ import {
   DollarSign,
 } from "lucide-react";
 const icons = {
+  "gross-annual-income": DollarSign,
+  "dilution-ratio": Droplets,
+  "retaining-wall": BrickWall,
+  horsepower: Hammer,
+  "seer-savings": Thermometer,
   drywall: PanelsTopLeft,
   markup: TrendingUp,
   estimate: FileText,
