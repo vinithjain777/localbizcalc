@@ -1,4 +1,4 @@
 :HL["/_next/static/css/58b80378e5e8ac1b.css","style"]
 :HL["/localbizcalc-logo.png","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"VYZqPznnlNCpyQ6arvTxr","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"j94sRYWuqhWXFBUqYo32G","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
