@@ -7,6 +7,13 @@ export type SearchItem = Pick<Tool, "name" | "path" | "category"> & {
 };
 
 const aliases: Record<string, string> = {
+  "google-review-qr-code-generator": "reviews sign feedback google maps link",
+  "barcode-label-generator": "batch inventory labels code 128 code 39 printing",
+  "pdf417-barcode-generator": "pdf 417 stacked barcode",
+  "local-business-schema-generator": "json ld markup structured data",
+  "bolt-to-wrench-size-chart": "socket hex wrench sizes",
+  "janka-wood-hardness-chart": "flooring rating scale hardwood",
+  "v-belt-size-chart": "drive belts profiles",
   "retaining-wall-calculator": "cost blocks caps price landscaping",
   "weld-symbol-chart": "welding symbols fillet groove",
   "metal-gauge-chart": "sheet aluminum stainless thickness",

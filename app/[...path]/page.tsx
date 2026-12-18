@@ -14,6 +14,8 @@ import { docPresets } from "@/lib/doc-presets";
 import { Directory } from "@/components/directory";
 import { Calculator } from "@/components/calculator";
 import { DocumentEditor } from "@/components/document-editor";
+import { BusinessGenerator } from "@/components/business-generator";
+import { generatorById } from "@/lib/business-generators";
 import { ReferenceChart } from "@/components/reference-chart";
 import { FormulaBody } from "@/components/formula-guide";
 import { chartById } from "@/lib/charts";
@@ -91,6 +93,7 @@ export default async function Page({ params }: Props) {
       : [];
   const guide = calcGuides[key],
     doc = docPresets[key],
+    generator = generatorById[key],
     chart = chartById[key],
     formula = formulaById[key],
     planner = plannerById[key];
@@ -98,7 +101,7 @@ export default async function Page({ params }: Props) {
     ? [
         ...new Set([
           ...tool.related,
-          ...(tool.category === "document-generators"
+          ...(tool.category === "document-generators" && !generator
             ? ["construction-estimate-template", "change-order-template"]
             : []),
         ]),
@@ -251,6 +254,8 @@ export default async function Page({ params }: Props) {
             </>
           ) : planner ? (
             <PlannerView id={key} />
+          ) : generator ? (
+            <BusinessGenerator slug={key} key={key} />
           ) : formula ? null : (
             <DocumentEditor slug={key} preset={doc} />
           )}
@@ -284,6 +289,15 @@ export default async function Page({ params }: Props) {
                 </>
               ) : planner ? (
                 <p>{planner.description}</p>
+                ) : generator ? (
+                  <>
+                    <h2>How to use the {generator.name}</h2>
+                    <ol>{generator.steps.map(s=><li key={s}>{s}</li>)}</ol>
+                    <h2>Example</h2>
+                    <p>{generator.example}</p>
+                    <h2>References</h2>
+                    <ul>{generator.sources.map(s=><li key={s.url}><a href={s.url}>{s.title}</a></li>)}</ul>
+                  </>
               ) : (
                 <>
                   <h2>How to create your {doc.title.toLowerCase()}</h2>
@@ -302,7 +316,7 @@ export default async function Page({ params }: Props) {
               <div id="questions">
                 <FAQ
                   entries={
-                    (guide || chart || formula || doc || { faq: [] }).faq
+                    (guide || chart || formula || generator || doc || { faq: [] }).faq
                   }
                 />
               </div>

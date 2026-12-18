@@ -4,6 +4,7 @@ import { formulas } from "./formulas";
 import { planners } from "./planners";
 import { roadmapTemplates } from "./doc-presets";
 import { roadmapGenerators } from "./doc-generator-packs";
+import { businessGenerators } from "./business-generators";
 export const categories = {
   "construction-calculators": {
     name: "Construction Calculators",
@@ -21,7 +22,7 @@ export const categories = {
     name: "Document Generators",
     short: "Documents",
     description:
-      "Prepare professional, itemized documents with a live preview and a free PDF download.",
+      "Prepare business documents, create printable signs and barcode labels, or generate local business schema.",
   },
   templates: {
     name: "Editable Templates",
@@ -292,6 +293,7 @@ const resourceTool = (
   related: r.related,
 });
 const resourceTools: Tool[] = [
+  ...businessGenerators.map(g=>resourceTool({...g,group:"Business & marketing"},"document-generators","/","estimate")),
   ...charts.map((c) => resourceTool(c, "reference-charts", "/charts/", "chart")),
   ...formulas.map((f) =>
     resourceTool(f, "formula-guides", "/formulas/", "formula"),

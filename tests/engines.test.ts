@@ -7,6 +7,7 @@ import { formulas } from "../lib/formulas";
 import { planners } from "../lib/planners";
 import { docPresets, roadmapTemplates } from "../lib/doc-presets";
 import { roadmapGenerators } from "../lib/doc-generator-packs";
+import { businessGenerators, generatorById } from "../lib/business-generators";
 import { cashRate, docSchema, newDoc, round, validateDoc, totals } from "../lib/documents";
 import { calcGuides } from "../lib/calc-guides";
 import { tools } from "../lib/registry";
@@ -18,12 +19,12 @@ function near(actual: number, expected: number) {
   );
 }
 test("unique tools, complete guides, presets and routes", () => {
-  assert.equal(tools.length, 36 + extras.length + charts.length + formulas.length + planners.length + Object.keys(roadmapTemplates).length + Object.keys(roadmapGenerators).length);
+  assert.equal(tools.length, 36 + businessGenerators.length + extras.length + charts.length + formulas.length + planners.length + Object.keys(roadmapTemplates).length + Object.keys(roadmapGenerators).length);
   assert.equal(coreIds.length, 16);
   assert.equal(Object.keys(docPresets).length, 20 + Object.keys(roadmapTemplates).length + Object.keys(roadmapGenerators).length);
   assert.equal(new Set(paths).size, paths.length);
   for (const t of tools) {
-    assert.ok(calcGuides[t.slug] || docPresets[t.slug] || charts.some((c) => c.id === t.slug) || formulas.some((f) => f.id === t.slug) || planners.some((p) => p.id === t.slug));
+    assert.ok(calcGuides[t.slug] || generatorById[t.slug] || docPresets[t.slug] || charts.some((c) => c.id === t.slug) || formulas.some((f) => f.id === t.slug) || planners.some((p) => p.id === t.slug));
     assert.ok(paths.includes(t.path + "/"));
     for (const s of t.related) assert.ok(tools.some((r) => r.slug === s));
   }

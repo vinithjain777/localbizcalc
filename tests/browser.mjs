@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { businessBrowser } from "./business-browser.mjs";
 import fs from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -266,6 +267,11 @@ try {
     /-(generator|maker|template)\/$/.test(p),
   )) {
     await go(route);
+    if (await page.locator(".code-work").count()) {
+      await businessBrowser(page,route);
+      await audit(route);
+      continue;
+    }
     if (route === "/templates/plumbing-invoice-template/") {
       await page.setViewportSize({ width: 360, height: 800 });
       await page.getByLabel("Amount paid", { exact: true }).fill("50");
