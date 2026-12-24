@@ -15,12 +15,13 @@ type Conversion = {
 };
 function linear(c: Conversion): Chart {
   const result = (x: number) => fmt(x * c.factor);
+  const factor = c.id === "cubic-feet-to-cubic-yards" ? "(1/27)" : String(c.factor);
   return {
     id: c.id + "-chart", name: c.name + " Chart", group: "Units & measurements",
     keyword: c.name.toLowerCase() + " chart", description: c.description,
-    snippet: `${c.description} See common values, conversion factors and a downloadable reference table.`,
+    snippet: `${c.description} Download the table or check the formula.`,
     related: c.related,
-    intro: `${c.description} Multiply the ${c.from} value by ${fmt(c.factor)} to obtain ${c.to}. The table shows rounded display values; keep the full factor for intermediate calculations.`,
+    intro: `${c.description} Multiply the ${c.from} value by ${factor} to obtain ${c.to}. Round only the final result.`,
     scope: {
       region: "International; US customary values use the international foot and US liquid gallon where relevant.",
       standard: "NIST Guide to the SI, Appendix B conversion factors.",
@@ -30,14 +31,14 @@ function linear(c: Conversion): Chart {
     tables: [{
       title: `${c.from} to ${c.to}`, headers: [`Input (${c.from})`, `Output (${c.to})`],
       rows: c.inputs.map((v) => [fmt(v), result(v)]),
-      note: `Formula: ${c.to} = ${c.from} × ${fmt(c.factor)}. ${c.note}`,
+      note: `Formula: ${c.to} = ${c.from} × ${factor}. ${c.note}`,
     }],
     howTo: [
       `Find your ${c.from} value in the first column or multiply it by the stated factor.`,
       `Read the matching ${c.to} value in the second column; round only to the precision your measurement supports.`,
     ],
     faq: [
-      [`How do I convert ${c.to} back to ${c.from}?`, `Divide the ${c.to} value by ${fmt(c.factor)}.`],
+      [`How do I convert ${c.to} back to ${c.from}?`, `Divide the ${c.to} value by ${factor}.`],
       ["Why might a calculator display a slightly different last digit?", "The table rounds to six decimal places, while calculation code can retain more digits."],
     ],
     sources: [nist],

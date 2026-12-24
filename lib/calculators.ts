@@ -5,6 +5,7 @@ import {
   type CostRow,
 } from "./takeoff-math";
 import { fenceTakeoff } from "./fence-takeoff";
+import { round } from "./round";
 import {
   dimensions,
   fieldBounds,
@@ -297,9 +298,15 @@ export function convert(id: string, input: Inputs, system: System): Inputs {
     for (const f of fs)
       if (f.dim && v[f.key] !== "" && Number.isFinite(+v[f.key])) {
         const factor = dimensions[f.dim][2];
-        v[f.key] = String(
-          system === "Metric" ? +v[f.key] * factor : +v[f.key] / factor,
-        );
+          const raw = +v[f.key];
+          const source = fieldBounds(f, input.system);
+          const target = fieldBounds(f, system);
+          // Multiplication followed by division can cross a validation limit by one ULP.
+          v[f.key] = String(
+            raw === source.min ? target.min :
+            raw === source.max ? target.max :
+            system === "Metric" ? raw * factor : raw / factor,
+          );
       }
     return v;
   }
@@ -848,8 +855,8 @@ export function calculate(id: string, input: Inputs): CalculationReport {
     }
     case "material-cost": {
       const subtotal = sum(rows.items, (r) => {
-        const cost = +r.qty * +r.price * (1 + +r.waste / 100);
         const qty = +r.qty * (1 + +r.waste / 100);
+          const cost = qty * +r.price;
         detail(r.name, qty, r.unit, +r.price);
         step(
           r.name +
@@ -1138,6 +1145,6 @@ export function formatResult(r: Result) {
   const formatted = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: r.unit === "$" ? 2 : 3,
     ...(r.unit === "$" ? { style: "currency", currency: "USD" } : {}),
-  }).format(r.value);
+  }).format(r.unit === "$" ? round(r.value) : r.value);
   return formatted + (r.unit && r.unit !== "$" ? " " + r.unit : "");
 }

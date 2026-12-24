@@ -1,6 +1,6 @@
-:HL["/_next/static/css/58b80378e5e8ac1b.css","style"]
-:HL["/_next/static/css/6e7615aa6a02f104.css","style"]
+:HL["/_next/static/css/91331fcc9afdf722.css","style"]
+:HL["/_next/static/css/b7a56bd9954af040.css","style"]
 :HL["/localbizcalc-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":{"n":"path","t":"c","k":"linear-feet-calculator","s":["_not-found","_global-error","fonts","icon.svg","robots.txt","sitemap.xml","social.png"]},"h":65600,"c":"$Q2"}]]
-0:{"b":"yaNTbIrB2JIbS_xo2uGAI","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+1:[["children",{"s":{"n":"path","t":"c","k":"linear-feet-calculator","s":["_not-found","_global-error","apple-icon.png","favicon.ico","fonts","icon.svg","robots.txt","sitemap.xml","social.png"]},"h":65600,"c":"$Q2"}]]
+0:{"b":"sOuCX2f7ZHo6QwBaIdENU","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

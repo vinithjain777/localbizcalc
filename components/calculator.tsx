@@ -12,6 +12,7 @@ import {
   specs,
   defaults,
   calculate,
+  formatResult,
   convert,
   unit,
   rowDefaults,
@@ -62,6 +63,7 @@ export function Calculator({ tool }: { tool: Tool }) {
     }
   }, [id, tool.slug]);
   function edit(next: Inputs) {
+    setMessage("");
     if (!started.current) {
       track("calculation_started", tool.slug);
       started.current = true;
@@ -156,6 +158,15 @@ export function Calculator({ tool }: { tool: Tool }) {
       );
     }
   }
+  function focusError() {
+    const invalid = document.querySelector<HTMLElement>(
+      '#calculator .calc-field [aria-invalid="true"]',
+    );
+    const group = invalid?.closest("details");
+    if (group) group.open = true;
+    (invalid ?? document.getElementById("calculator"))?.focus();
+  }
+  const primary = result?.lines.findLast((line) => line.label === result.primary);
   const estimable = config.estimate !== false,
     hasUnits = spec.fields.some((f) => f.dim) ||
       spec.groups?.some((group) => group.fields.some((f) => f.dim));
@@ -164,7 +175,7 @@ export function Calculator({ tool }: { tool: Tool }) {
     : id === "feet-and-inches" ? "US customary inputs"
     : result?.lines.some((line) => line.unit === "$") ? "USD" : "Units as shown";
   return (
-    <div className="workspace calculator-workspace" id="calculator">
+    <div className="workspace calculator-workspace" id="calculator" tabIndex={-1}>
       <section className="panel">
         <div className="panel-head">
           <h2>
@@ -187,9 +198,9 @@ export function Calculator({ tool }: { tool: Tool }) {
         <div className="panel-body">
           <p className="measurement-note">{config.measure}</p>
           {error && (
-            <a className="field-error" href="#results">
+            <button type="button" className="field-error" onClick={focusError}>
               {error}
-            </a>
+            </button>
           )}
           <h3 className="input-heading">Basic inputs</h3>
           <div className="form-grid">
@@ -296,6 +307,12 @@ export function Calculator({ tool }: { tool: Tool }) {
           >
             <RotateCcw size={14} /> Reset inputs
           </button>
+          {primary && (
+            <a className="mobile-answer" href="#results">
+              <span>{primary.label}<strong>{formatResult(primary)}</strong></span>
+              <span>View results ↓</span>
+            </a>
+          )}
           {result && (
             <div className="calculator-figure">
               <CalculatorDrawing id={id} input={input} lines={result.lines} />
@@ -303,15 +320,17 @@ export function Calculator({ tool }: { tool: Tool }) {
           )}
         </div>
       </section>
-      <aside className="panel result-panel" id="results">
+      <aside className="panel result-panel" id="results" tabIndex={-1}>
         <div className="panel-head">
           <h2>Calculation results</h2>
+          <a className="edit-inputs" href="#calculator">Edit inputs ↑</a>
         </div>
         <div className="panel-body">
           {error ? (
-            <p className="error" role="alert">
+            <div className="error" role="alert">
               {error}
-            </p>
+              <button type="button" className="text-btn" onClick={focusError}>Review inputs</button>
+            </div>
           ) : (
             result && (
               <>

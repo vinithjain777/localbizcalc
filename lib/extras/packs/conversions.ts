@@ -21,7 +21,7 @@ function linear(t: Converter): ExtraCalc {
   return {
     id: t.id, name, group: "Measurements & conversions", category: "construction-calculators",
     keyword: name.toLowerCase(), description: t.description,
-    snippet: `${t.description} Choose source and target units, see the conversion factor and check a worked example.`,
+    snippet: `${t.description} Check the conversion factor and a worked example.`,
     related: t.related,
     spec: { fields: [n("value", "Measured value", t.exampleValue), select("from", "Convert from", names), { ...select("to", "Convert to", names), initial: second }], tip: "Choose the source and target units explicitly. Enter the measured value without rounding it first." },
     help: { value: "Nonnegative quantity to convert. Keep its original measurement precision in mind.", from: "Unit used for the input measurement.", to: "Unit you want in the result." },

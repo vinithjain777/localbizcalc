@@ -264,7 +264,7 @@
   border-color: #b13b3d;
 }
 .calc-field .field-error,
-.panel-body > a.field-error {
+.panel-body > button.field-error {
   display: block;
   color: #9d2632;
   font-size: 0.8rem;
@@ -272,6 +272,52 @@
 }
 .calc-field [hidden] {
   display: none;
+}
+.panel-body > button.field-error {
+  text-align: left;
+  text-decoration: underline;
+  padding: 8px 0;
+}
+.calculator-workspace [aria-invalid="true"] {
+  scroll-margin-block: 7rem;
+}
+.mobile-answer, .edit-inputs {
+  display: none;
+}
+@media screen and (max-width: 760px) {
+  .mobile-answer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    background: #eef4ff;
+    color: #174594;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+  .mobile-answer strong {
+    display: block;
+    font-size: 1.15rem;
+    color: #122a4a;
+  }
+  .mobile-answer span:last-child, .edit-inputs {
+    display: inline-block;
+    flex-shrink: 0;
+    color: #174594;
+    font-size: .85rem;
+    text-decoration: underline;
+    padding-block: 10px;
+  }
+  .calculator-workspace .field-label button {
+    padding: 9px;
+  }
+  .calc-field input, .calc-field select {
+    font-size: 16px;
+    min-height: 44px;
+  }
 }
 
 .scope-box {

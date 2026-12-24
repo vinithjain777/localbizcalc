@@ -450,6 +450,10 @@ p {
   margin-top: 5px;
   font-size: 0.94rem;
 }
+.related-panel .view-link {
+  display: block;
+  padding-block: 6px;
+}
 .view-link {
   color: #1c54bd;
   font-size: 0.85rem;

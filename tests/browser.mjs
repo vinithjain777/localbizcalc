@@ -122,6 +122,8 @@ try {
       old = await first.inputValue();
     await first.fill("");
     await page.locator(".error").waitFor();
+    await page.locator(".panel-body > button.field-error").click();
+    assert.ok(await first.evaluate(el => el === document.activeElement), route);
     assert.equal(
       await first.getAttribute("aria-invalid"),
       "true",
@@ -171,6 +173,13 @@ try {
         report.includes(Buffer.from("%%EOF")),
     );
     await page.setViewportSize({ width: 360, height: 780 });
+    const answer = page.locator(".mobile-answer");
+    assert.equal(await answer.locator("strong").innerText(),
+      await page.locator(".summary-cards strong").first().innerText(), route);
+    await answer.click();
+    assert.equal(new URL(page.url()).hash, "#results");
+    await page.locator(".edit-inputs").click();
+    assert.equal(new URL(page.url()).hash, "#calculator");
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

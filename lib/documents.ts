@@ -1,3 +1,4 @@
+import { round } from "./round";
 import { z } from "zod";
 import type { DocPreset } from "./doc-presets";
 const short = z.string().max(500),
@@ -96,14 +97,7 @@ export function newDoc(p: DocPreset): Doc {
     received: round(p.items.reduce((s, i) => s + round(i.quantity * i.price), 0)),
   };
 }
-export function round(n: number) {
-  const cents = Math.abs(n) * 100;
-  const halfway = Math.floor(cents) + 0.5;
-  // Recover a half cent displaced by floating-point arithmetic.
-  const nearHalf = Math.abs(cents - halfway) <= Math.min(0.25, Number.EPSILON * cents);
-  const magnitude = Math.round(nearHalf ? halfway : cents) / 100;
-  return magnitude === 0 ? 0 : Math.sign(n) * magnitude;
-}
+export { round };
 export function totals(d: Doc, kind: string) {
   const subtotal = round(
       d.items.reduce((s, i) => s + round(i.quantity * i.price), 0),

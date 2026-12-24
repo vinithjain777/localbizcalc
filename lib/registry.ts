@@ -322,7 +322,7 @@ const roadmapTemplateTools: Tool[] = Object.entries(roadmapTemplates).map(([slug
     slug, path: "/templates/" + slug, name, category: "templates",
     group: businessLinks ? "Business templates" : "Trade estimate templates", icon: "estimate", description: preset.intro,
     seoTitle: name,
-    seoDescription: preset.intro + " Edit scope, line items and rates, then download a PDF.",
+    seoDescription: preset.intro + " Customize and download a PDF.",
     keyword: name.toLowerCase(), related: businessLinks ?? [templateCalculator[trade] + "-calculator", "estimate-generator"],
   };
 });

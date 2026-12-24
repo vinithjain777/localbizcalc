@@ -334,6 +334,24 @@ export default async function Page({ params }: Props) {
               <a className="view-link" href={"/" + tool.category + "/"}>
                 Browse {categories[tool.category].short.toLowerCase()}
               </a>
+              {Object.entries(industries)
+                .filter(([, item]) => item.slugs.includes(tool.slug))
+                .slice(0, 3)
+                .map(([slug, item]) => (
+                  <a className="view-link" key={slug} href={`/industries/${slug}/`}>
+                    {item.name} tools
+                  </a>
+                ))}
+              {["flooring", "square-footage", "baseboard", "drywall", "paint", "tile", "countertop"].includes(key.replace(/-calculator$/, "")) && (
+                <a className="view-link" href="/resources/measuring-materials/">
+                  How to measure a room and list materials
+                </a>
+              )}
+              {["estimate-generator", "invoice-generator", "work-estimate-template", "plumbing-invoice-template", "job-costing-calculator"].includes(tool.slug) && (
+                <a className="view-link" href="/resources/estimate-to-invoice/">
+                  Turn an approved estimate into an invoice
+                </a>
+              )}
               <Ad place="sidebar" />
             </aside>
           </div>
