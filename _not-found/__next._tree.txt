@@ -1,5 +1,5 @@
-:HL["/_next/static/css/58b80378e5e8ac1b.css","style"]
+:HL["/_next/static/css/91331fcc9afdf722.css","style"]
 :HL["/localbizcalc-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"yaNTbIrB2JIbS_xo2uGAI","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"sOuCX2f7ZHo6QwBaIdENU","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
