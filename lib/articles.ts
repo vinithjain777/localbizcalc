@@ -129,7 +129,7 @@ export const articles: Record<string, Article> = {
   "terms-of-use": {
     title: "Terms of use",
     intro:
-      "Draft for review before publication. These terms describe use of the free calculators, templates and document generators.",
+      "Draft for review before publication. These terms describe use of the calculators, templates and document generators.",
     sections: [
       {
         heading: "Using the tools",

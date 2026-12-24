@@ -243,7 +243,7 @@ const coreTools: Tool[] = groups.flatMap(([category, keys]) =>
       group: coreGroups[key],
       icon: key,
       description,
-      seoTitle: "Free " + name,
+      seoTitle: name,
       seoDescription: category.endsWith("-calculators")
         ? calculatorSnippets[key]
         : description +
@@ -261,7 +261,7 @@ const extraTools: Tool[] = extras.map((x) => ({
   group: x.group,
   icon: x.id,
   description: x.description,
-  seoTitle: "Free " + x.name,
+  seoTitle: x.name,
   seoDescription: x.snippet,
   keyword: x.keyword,
   related: [...x.related, "estimate-generator"],
@@ -321,7 +321,7 @@ const roadmapTemplateTools: Tool[] = Object.entries(roadmapTemplates).map(([slug
   return {
     slug, path: "/templates/" + slug, name, category: "templates",
     group: businessLinks ? "Business templates" : "Trade estimate templates", icon: "estimate", description: preset.intro,
-    seoTitle: "Free " + name,
+    seoTitle: name,
     seoDescription: preset.intro + " Edit scope, line items and rates, then download a PDF.",
     keyword: name.toLowerCase(), related: businessLinks ?? [templateCalculator[trade] + "-calculator", "estimate-generator"],
   };
@@ -341,7 +341,7 @@ const generatorRelated: Record<string, string> = {
 const roadmapGeneratorTools: Tool[] = Object.entries(roadmapGenerators).map(([slug, preset]) => ({
   slug, path: "/" + slug, name: title(slug), category: "document-generators",
   group: "Business documents", icon: "estimate", description: preset.intro,
-  seoTitle: "Free " + title(slug),
+  seoTitle: title(slug),
   seoDescription: preset.intro + " Edit the example, save a draft and download a PDF.",
   keyword: title(slug).toLowerCase(),
   related: [generatorRelated[slug], "estimate-generator"],

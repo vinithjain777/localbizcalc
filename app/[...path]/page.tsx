@@ -61,14 +61,14 @@ function resolve(parts: string[]) {
       (key === "tools" ? "All Tools" : "Resources"),
     description =
       industry?.description ||
-      (industryIndex ? "Browse free calculators, templates and reference resources for construction trades and small businesses." : undefined) ||
+      (industryIndex ? "Browse calculators, templates and reference resources for construction trades and small businesses." : undefined) ||
       tool?.description ||
       category?.description ||
       article?.intro ||
       (key === "tools"
         ? "Search all " +
           tools.length +
-          " free calculators, documents, templates, charts and formulas."
+          " calculators, documents, templates, charts and formulas."
         : "Practical guides to measuring jobs, pricing work and preparing customer documents.");
   return { path, key, tool, category, article, industry, industryIndex, title, description };
 }

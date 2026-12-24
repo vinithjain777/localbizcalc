@@ -16,10 +16,10 @@ import { CardDrawing } from "@/components/illustrations";
 import { FAQ, JsonData } from "@/components/shared";
 import { ToolIcon } from "@/components/icons";
 export const metadata = makeMetadata(
-  "Free Contractor Calculators & Business Tools",
+  "Contractor Calculators & Business Tools",
   "Calculate materials, price your projects and create professional estimates and invoices. Explore " +
     tools.length +
-    " free browser-based contractor and business tools.",
+    " browser-based contractor and business tools.",
   "/",
 );
 export default function Home() {
@@ -38,7 +38,7 @@ export default function Home() {
           <div className="hero-copy">
             <div className="hero-kicker">
               <span />
-              {tools.length} free tools · No sign-up
+              {tools.length} tools · No sign-up
             </div>
             <h1>
               Tools for contractors <br />
@@ -194,7 +194,7 @@ export default function Home() {
           entries={[
             [
               "Do I need an account?",
-              "All calculators, templates and PDF downloads are free to use without registration.",
+              "No. You can use the calculators, edit templates and download PDFs without an account.",
             ],
             [
               "Can I use metric measurements?",

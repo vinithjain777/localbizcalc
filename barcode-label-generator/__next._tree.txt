@@ -3,4 +3,4 @@
 :HL["/localbizcalc-logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"path","t":"c","k":"barcode-label-generator","s":["_not-found","_global-error","fonts","icon.svg","robots.txt","sitemap.xml","social.png"]},"h":65600,"c":"$Q2"}]]
-0:{"b":"j94sRYWuqhWXFBUqYo32G","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"yaNTbIrB2JIbS_xo2uGAI","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

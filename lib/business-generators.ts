@@ -17,7 +17,7 @@ export const businessGenerators: {
     description:
       "Turn your Google review link into a QR code and printable counter sign.",
     snippet:
-      "Create a free Google review QR code from your Business Profile link. Personalize a printable sign with your business name and download the QR image or PDF.",
+      "Create a Google review QR code from your Business Profile link. Personalize a printable sign with your business name and download the QR image or PDF.",
     related: [
       "local-business-schema-generator",
       "receipt-generator",

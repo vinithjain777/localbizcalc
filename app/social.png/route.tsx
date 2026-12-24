@@ -25,7 +25,7 @@ export function GET() {
           maxWidth: 1000,
         }}
       >
-        Free contractor and business tools
+        Contractor and business tools
       </div>
       <div style={{ fontSize: 32, color: "#bdd7fb" }}>
         Calculators · Documents · Trade templates

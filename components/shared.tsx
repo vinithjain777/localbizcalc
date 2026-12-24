@@ -71,7 +71,7 @@ export function Footer() {
               <Mark />
             </a>
             <p>
-              Free tools for the jobsite
+              Tools for the jobsite
               <br />
               and the back office.
             </p>
